@@ -284,3 +284,21 @@ this explicit in docs.
   `/tags/<t>/1/` are separate sitemap entries with self‑canonical URLs.
 - Verified with a temporary 2027‑dated draft: page + sitemap entry are generated while
   the post is hidden from the index/RSS — i.e. scheduled posts are publicly reachable.
+
+---
+
+## Status (2026-11-30)
+
+TL;DR items **1-5 are done** in commit `fix: address review items 1-5`.
+
+| # | Item | Result |
+| --- | --- | --- |
+| 1 | Dependencies/security | Astro `4.2.1 → 4.16.19`; rss `4.0.19`, sitemap `3.5.1` (last version that works with the Astro 4 build hook), tailwind `6.0.2`, jampack `0.35`, satori `0.64`, fuse `7.5`, prettier `3.10`, eslint-plugin-astro `1.7`. Audit went from **2 critical / 30 high** to **1 critical / 7 high**; what remains has **no fix in the 4.x line** (it needs the Astro 5→7 upgrade below). |
+| 2 | Tags | Canonical tag map (`src/utils/slugify.ts`) fixes casing (`iA`, `IBDP`, `Math AI`) and merges duplicates; breadcrumbs use labels; tags are required; 21 messy tags → 17 canonical ones; three posts that silently fell into `others` now have real tags. |
+| 3 | Social/OG metadata | Broken `ogImage:` strings removed and the schema now rejects non-URL/non-image values; added `og:type`, `og:site_name`, `og:locale`, twitter image alt, `initial-scale=1`, theme-color pair, real descriptions, footer copyright. Generated OG images and `og:image` URLs both key on the entry slug. Sitemap got `lastmod` and lost the `/1/` duplicates; future-dated posts are no longer built/listed early. |
+| 4 | Join page | Forms embedded via `iframe` + `embed.js` with a "open in a new tab" fallback to `tally.so/r/…`. |
+| 5 | Hygiene/perf | Self-hosted IBM Plex Mono (runtime **and** build time — OG generation no longer needs the network); images re-encoded (803 KB → 150 KB, 557 KB → 71 KB OG, PNGs → WebP) with alt text and intrinsic dimensions; search ships fewer fields and hydrates on idle; post scripts re-bind on `astro:page-load`; dead assets and two no-op workflows removed; CI now runs `astro check` + eslint + prettier and builds via `npm run build`; `tsconfig.json` is valid JSON; `.nvmrc`/`engines` added; dev server accepts proxied preview hosts. |
+
+Still open (the "Next/Then/Later" rows above): the Astro 5→7 migration, Tailwind 4,
+pruning the unused `public/` leftovers inside `Breadcrumbs`-only layouts, and
+deleting the AstroPaper default favicon in favour of a brand icon.

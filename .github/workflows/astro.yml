@@ -74,12 +74,14 @@ jobs:
         working-directory: ${{ env.BUILD_PATH }}
 
       - name: Build with Astro
-        # Runs the package.json build script so the deployed output (including
-        # Jampack) is identical to a local `npm run build`.
+        # Same two steps as `npm run build`, but with the Pages site/base passed
+        # to Astro directly (npm would append extra args to the end of the
+        # script, i.e. to `jampack`, which rejects them).
         run: |
-          ${{ steps.detect-package-manager.outputs.manager }} run build -- \
+          ${{ steps.detect-package-manager.outputs.runner }} astro build \
             --site "${{ steps.pages.outputs.origin }}" \
             --base "${{ steps.pages.outputs.base_path }}"
+          ${{ steps.detect-package-manager.outputs.runner }} jampack ./dist
         working-directory: ${{ env.BUILD_PATH }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

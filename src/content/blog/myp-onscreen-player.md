@@ -7,9 +7,9 @@ slug: myp-onscreen-assessment-player
 featured: false
 draft: false
 tags:
-  - myp
-  - eassessments
-  - apps
+  - MYP
+  - eAssessments
+  - Apps
 description: onscreen e-assessment software/app link for MYP exams
 ---
 ## Onscreen assessment player

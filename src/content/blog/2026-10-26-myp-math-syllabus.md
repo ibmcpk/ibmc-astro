@@ -7,10 +7,10 @@ slug: myp-math-syllabus
 featured: false
 draft: false
 tags:
-  - math
-  - syllabus
-  - myp
-description: syllabus for myp math eassessment
+  - Math
+  - Syllabus
+  - MYP
+description: Download the official IB MYP mathematics syllabus (standard and extended) plus a one-page summary of the eAssessment topics.
 ---
 ### **MYP math syllabus**
 

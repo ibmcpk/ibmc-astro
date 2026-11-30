@@ -1,13 +1,16 @@
-# Ignore everything
+# Ignore everything by default
 /*
-
-# Except these files & folders
-!/src
-!/public
 !/.github
-!tsconfig.json
-!astro.config.ts
-!package.json
-!.prettierrc
-!.eslintrc.js
-!README.md
+!/.pages.yml
+!/.prettierrc
+!/.eslintrc.js
+!/.markdownlint.json
+!/astro.config.ts
+!/tailwind.config.cjs
+!/package.json
+!/tsconfig.json
+!/README.md
+!/src
+
+# Content is authored in Pages CMS, so leave it exactly as the CMS writes it.
+/src/content

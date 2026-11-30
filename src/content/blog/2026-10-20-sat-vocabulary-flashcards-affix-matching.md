@@ -7,6 +7,11 @@ slug: sat-vocabulary-affix-matching
 featured: false
 draft: false
 description: sat vocabulary game allowing for focused practice on pre and post fix words
+tags:
+  - SAT
+  - Apps
+  - Vocabulary
+
 ---
 [https://ibmcpk.github.io/dsatapps/affix-sat-vocabulary-flashcards.html](https://ibmcpk.github.io/dsatapps/affix-sat-vocabulary-flashcards.html)
 

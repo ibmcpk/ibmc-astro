@@ -8,6 +8,11 @@ featured: false
 draft: false
 description: use simple estimate to replace a bad guess of area or volume, like
   what is the cost of transporting one tomatoe
+tags:
+  - iA
+  - Investigation
+  - Math
+
 ---
 ## Cost of Transporting Tomatoes: Replacing bad guesses
 

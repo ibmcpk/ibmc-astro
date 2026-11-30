@@ -7,8 +7,8 @@ slug: math-ia-checklist
 featured: true
 draft: false
 tags:
-  - ibdp
-  - checklist
+  - IBDP
+  - Checklist
   - iA
 description: ibdp math internal assessment (iA) checklist for each of the criteria
 ---

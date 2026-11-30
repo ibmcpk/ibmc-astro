@@ -9,14 +9,17 @@ const blog = defineCollection({
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
+      // NOTE: `slug` is reserved by Astro in content-collection schemas and is
+      // read straight from frontmatter (falling back to the filename), so it is
+      // intentionally not declared here. It is still editable in .pages.yml.
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
-      tags: z.array(z.string()).default(["others"]),
+      tags: z.array(z.string()).min(1).default(["others"]),
       ogImage: image()
         .refine(img => img.width >= 1200 && img.height >= 630, {
           message: "OpenGraph image must be at least 1200 X 630 pixels!",
         })
-        .or(z.string())
+        .or(z.string().url({ message: "ogImage must be an image import or an absolute URL" }))
         .optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),

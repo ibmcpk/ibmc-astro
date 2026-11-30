@@ -1,4 +1,5 @@
 ---
+import { SITE } from "@config";
 import Hr from "./Hr.astro";
 import Socials from "./Socials.astro";
 
@@ -16,9 +17,9 @@ const { noMarginTop = false } = Astro.props;
   <div class="footer-wrapper">
     <Socials centered />
     <div class="copyright-wrapper">
-      <span>&#x263E; 1448</span>
+      <span>&copy; {currentYear} {SITE.title}</span>
       <span class="separator">&nbsp;|&nbsp;</span>
-      <span>All rights available.</span>
+      <span>Lahore, Pakistan</span>
     </div>
   </div>
 </footer>

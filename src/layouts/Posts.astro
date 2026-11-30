@@ -17,9 +17,18 @@ export interface Props {
 const { currentPage, totalPages, paginatedPosts } = Astro.props;
 ---
 
-<Layout title={`Posts | ${SITE.title}`}>
+<Layout
+  title={`Posts${currentPage > 1 ? ` (page ${currentPage})` : ""} | ${SITE.title}`}
+  canonicalURL={new URL(
+    currentPage > 1 ? `/posts/${currentPage}/` : "/posts/",
+    Astro.site
+  ).href}
+>
   <Header activeNav="posts" />
-  <Main pageTitle="Posts" pageDesc="All the articles I've posted.">
+  <Main
+    pageTitle="Posts"
+    pageDesc="Every resource we have shared: formula booklets, syllabus documents, checklists and investigation ideas."
+  >
     <ul>
       {
         paginatedPosts.map(({ data, slug }) => (
@@ -32,7 +41,7 @@ const { currentPage, totalPages, paginatedPosts } = Astro.props;
   <Pagination
     {currentPage}
     {totalPages}
-    prevUrl={`/posts${currentPage - 1 !== 1 ? "/" + (currentPage - 1) : ""}/`}
+    prevUrl={currentPage - 1 > 1 ? `/posts/${currentPage - 1}/` : "/posts/"}
     nextUrl={`/posts/${currentPage + 1}/`}
   />
 

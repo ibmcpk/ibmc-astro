@@ -8,4 +8,9 @@ const postFilter = ({ data }: CollectionEntry<"blog">) => {
   return !data.draft && (import.meta.env.DEV || isPublishTimePassed);
 };
 
+/** Draft filter for route generation: a scheduled (future-dated) post must not
+ *  be reachable at its own URL or listed in the sitemap before it is published. */
+export const isPublished = ({ data }: CollectionEntry<"blog">) =>
+  postFilter({ data } as CollectionEntry<"blog">);
+
 export default postFilter;

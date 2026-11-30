@@ -7,10 +7,10 @@ slug: myp-math-formula-booklet
 featured: false
 draft: false
 tags:
-  - myp
-  - formula booklet
-  - resources
-description: myp mathematics formula booklet
+  - MYP
+  - Formula booklet
+  - Resources
+description: Download the MYP mathematics formula booklet for standard and extended maths, plus links to the MYP maths syllabus.
 ---
 MYP math formula booklet pdf
 

@@ -7,8 +7,8 @@ slug: math-ai-formula-booklet
 featured: false
 draft: false
 tags:
-  - formula booklet
-  - Math Ai
+  - Formula booklet
+  - Math AI
   - IBDP
 description: IBDP math Ai formula booklet for both SL and HL courses
 ---

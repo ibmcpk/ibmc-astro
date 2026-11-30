@@ -5,6 +5,7 @@ import getUniqueTags from "@utils/getUniqueTags";
 import getPostsByTag from "@utils/getPostsByTag";
 import getPageNumbers from "@utils/getPageNumbers";
 import getPagination from "@utils/getPagination";
+import postFilter from "@utils/postFilter";
 
 export interface Props {
   post: CollectionEntry<"blog">;
@@ -13,7 +14,7 @@ export interface Props {
 }
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("blog", postFilter);
 
   const tags = getUniqueTags(posts);
 
@@ -21,17 +22,20 @@ export async function getStaticPaths() {
     const tagPosts = getPostsByTag(posts, tag);
     const totalPages = getPageNumbers(tagPosts.length);
 
-    return totalPages.map(page => ({
-      params: { tag, page },
-      props: { tag, tagName },
-    }));
+    // Page 1 lives at /tags/<tag>/ itself; only generate /tags/<tag>/2/, ...
+    return totalPages
+      .filter(page => page > 1)
+      .map(page => ({
+        params: { tag, page },
+        props: { tag, tagName },
+      }));
   });
 }
 
 const { page } = Astro.params;
 const { tag, tagName } = Astro.props;
 
-const posts = await getCollection("blog", ({ data }) => !data.draft);
+const posts = await getCollection("blog", postFilter);
 
 const postsByTag = getPostsByTag(posts, tag);
 

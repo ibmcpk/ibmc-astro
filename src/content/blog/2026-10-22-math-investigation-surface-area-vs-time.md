@@ -8,8 +8,8 @@ featured: false
 draft: false
 tags:
   - iA
-  - investigation
-  - math
+  - Investigation
+  - Math
 description: use surface area and time to run a math investigation
 ---
 This investigation looks at how surface area changes the time something takes. You change the surface area and measure the time. Then you plot the data and fit a line to find the pattern. Many processes, like cooling or drying, follow a power rule. This method helps you see if the data match the rule you expected.

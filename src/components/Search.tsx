@@ -1,12 +1,12 @@
 import Fuse from "fuse.js";
 import { useEffect, useRef, useState, useMemo } from "react";
 import Card from "@components/Card";
-import type { CollectionEntry } from "astro:content";
 
 export type SearchItem = {
   title: string;
   description: string;
-  data: CollectionEntry<"blog">["data"];
+  pubDatetime: string | Date;
+  modDatetime?: string | Date | null;
   slug: string;
 };
 
@@ -83,10 +83,7 @@ export default function SearchBar({ searchList }: Props) {
           <span className="sr-only">Search</span>
         </span>
         <input
-          className="block w-full rounded border border-skin-fill 
-        border-opacity-40 bg-skin-fill py-3 pl-10
-        pr-3 placeholder:italic placeholder:text-opacity-75 
-        focus:border-skin-accent focus:outline-none"
+          className="block w-full rounded border border-skin-fill border-opacity-40 bg-skin-fill py-3 pl-10 pr-3 placeholder:italic placeholder:text-opacity-75 focus:border-skin-accent focus:outline-none"
           placeholder="Search for anything..."
           type="text"
           name="search"
@@ -113,7 +110,12 @@ export default function SearchBar({ searchList }: Props) {
           searchResults.map(({ item, refIndex }) => (
             <Card
               href={`/posts/${item.slug}/`}
-              frontmatter={item.data}
+              frontmatter={{
+                title: item.title,
+                description: item.description,
+                pubDatetime: item.pubDatetime,
+                modDatetime: item.modDatetime ?? null,
+              }}
               key={`${refIndex}-${item.slug}`}
             />
           ))}

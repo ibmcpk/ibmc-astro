@@ -3,13 +3,12 @@ author: M.
 pubDatetime: 2026-11-26
 modDatetime: 2026-11-26
 title: MYP official chemistry periodic table
-ogImage: MYP official chemistry periodic table
 slug: myp-chemistry-periodic-table
 featured: false
 draft: false
 tags:
-  - myp
-  - data booklet
+  - MYP
+  - Data booklet
 description: Official myp periodic table used in the MYP onscreen eassessments
 ---
 [Official chemistry periodic table download](https://drive.google.com/file/d/1IEfB8y8XStqKCszslxYyOgSsIIvhvxyB/view)

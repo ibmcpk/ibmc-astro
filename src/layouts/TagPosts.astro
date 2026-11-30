@@ -19,7 +19,13 @@ export interface Props {
 const { currentPage, totalPages, paginatedPosts, tag, tagName } = Astro.props;
 ---
 
-<Layout title={`Tag: ${tagName} | ${SITE.title}`}>
+<Layout
+  title={`${tagName}${currentPage > 1 ? ` (page ${currentPage})` : ""} | ${SITE.title}`}
+  canonicalURL={new URL(
+    currentPage > 1 ? `/tags/${tag}/${currentPage}/` : `/tags/${tag}/`,
+    Astro.site
+  ).href}
+>
   <Header activeNav="tags" />
   <Main
     pageTitle={[`Tag:`, `${tagName}`]}
@@ -39,9 +45,9 @@ const { currentPage, totalPages, paginatedPosts, tag, tagName } = Astro.props;
   <Pagination
     {currentPage}
     {totalPages}
-    prevUrl={`/tags/${tag}${
-      currentPage - 1 !== 1 ? "/" + (currentPage - 1) : ""
-    }/`}
+    prevUrl={currentPage - 1 > 1
+      ? `/tags/${tag}/${currentPage - 1}/`
+      : `/tags/${tag}/`}
     nextUrl={`/tags/${tag}/${currentPage + 1}/`}
   />
 

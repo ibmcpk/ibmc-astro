@@ -7,10 +7,10 @@ slug: math-resource-list
 featured: false
 draft: false
 tags:
-  - math
-  - myp
-  - ibdp
-description: general mathematics resources
+  - Math
+  - MYP
+  - IBDP
+description: "A running list of the maths resources we recommend, including workbook banks with video solutions."
 ---
 ### **1000s of Math practice questions**
 

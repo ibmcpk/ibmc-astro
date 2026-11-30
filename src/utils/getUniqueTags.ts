@@ -1,4 +1,4 @@
-import { slugifyStr } from "./slugify";
+import { canonicalTag } from "./slugify";
 import type { CollectionEntry } from "astro:content";
 import postFilter from "./postFilter";
 
@@ -11,12 +11,12 @@ const getUniqueTags = (posts: CollectionEntry<"blog">[]) => {
   const tags: Tag[] = posts
     .filter(postFilter)
     .flatMap(post => post.data.tags)
-    .map(tag => ({ tag: slugifyStr(tag), tagName: tag }))
+    .map(canonicalTag)
     .filter(
       (value, index, self) =>
         self.findIndex(tag => tag.tag === value.tag) === index
     )
-    .sort((tagA, tagB) => tagA.tag.localeCompare(tagB.tag));
+    .sort((tagA, tagB) => tagA.tagName.localeCompare(tagB.tagName));
   return tags;
 };
 

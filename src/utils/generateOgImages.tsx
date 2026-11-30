@@ -1,26 +1,19 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import satori, { type SatoriOptions } from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { type CollectionEntry } from "astro:content";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
 
-const fetchFonts = async () => {
-  // Regular Font
-  const fontFileRegular = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.regular.ttf"
-  );
-  const fontRegular: ArrayBuffer = await fontFileRegular.arrayBuffer();
-
-  // Bold Font
-  const fontFileBold = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.bold.ttf"
-  );
-  const fontBold: ArrayBuffer = await fontFileBold.arrayBuffer();
-
-  return { fontRegular, fontBold };
-};
-
-const { fontRegular, fontBold } = await fetchFonts();
+// Fonts are committed under src/assets/fonts so OG images are generated
+// deterministically: no network request during `astro build`, works in CI and
+// offline. Resolved from the project root because this module is bundled.
+const fontDir = path.join(process.cwd(), "src", "assets", "fonts");
+const [fontRegular, fontBold] = await Promise.all([
+  fs.readFile(path.join(fontDir, "IBMPlexMono-Regular.ttf")),
+  fs.readFile(path.join(fontDir, "IBMPlexMono-SemiBold.ttf")),
+]);
 
 const options: SatoriOptions = {
   width: 1200,

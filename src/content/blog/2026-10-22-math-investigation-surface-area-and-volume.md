@@ -8,6 +8,11 @@ featured: false
 draft: false
 description: maps used for surface area and volume of a lake or reservoir using
   coordinates, area volume formulas
+tags:
+  - iA
+  - Investigation
+  - Math
+
 ---
 This investigation can model the surface area and volume of a lake or reservoir. Two methods can be used. The first treats the lake as one simple shape. The second splits it into smaller shapes. The results are checked against published values. This shows how good a simple math model works, and how adding detail changes the answer. The work uses coordinates, area formulas, and volume formulas, all tied to real map data.
 

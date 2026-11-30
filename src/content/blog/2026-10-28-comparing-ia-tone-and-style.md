@@ -8,8 +8,8 @@ featured: false
 draft: false
 tags:
   - iA
-  - ibdp
-  - writing style
+  - IBDP
+  - Writing style
 description: comparing ibdp iA writing style using qorma cooking videos as comparison
 ---
 If you are looking to cook qorma, for any random reason, then Pyaz (onion) is an essential part of the process. 
@@ -24,13 +24,13 @@ One where the student has done excellent math with everything labeled and stated
 
 [https://youtu.be/9jOH3TEB-NI?t=6](https://youtu.be/9jOH3TEB-NI?t=6)
 
-![image.png](/image-2.png)
+![Still from the Qorma A cooking video showing sliced onions being fried](/post-img/qorma-a-food-fusion-onions.webp)
 
 ### Qorma B - Kun foods (17/20)
 
 [https://youtu.be/qRW-dZK4CGI?t=40](https://youtu.be/qRW-dZK4CGI?t=41)
 
-![image.png](/image.png)
+![Still from the Qorma B cooking video showing sliced onions being fried](/post-img/qorma-b-kun-foods-onions.webp)
 
 ### Reflection
 

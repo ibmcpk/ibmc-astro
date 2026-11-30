@@ -7,16 +7,19 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import SearchBar from "@components/Search";
 import getSortedPosts from "@utils/getSortedPosts";
+import postFilter from "@utils/postFilter";
 
 // Retrieve all published articles
-const posts = await getCollection("blog", ({ data }) => !data.draft);
+const posts = await getCollection("blog", postFilter);
 const sortedPosts = getSortedPosts(posts);
 
 // List of items to search in
+// Only ship the fields the search UI renders, not whole frontmatter objects.
 const searchList = sortedPosts.map(({ data, slug }) => ({
   title: data.title,
   description: data.description,
-  data,
+  pubDatetime: data.pubDatetime,
+  modDatetime: data.modDatetime ?? null,
   slug,
 }));
 ---
@@ -24,7 +27,7 @@ const searchList = sortedPosts.map(({ data, slug }) => ({
 <Layout title={`Search | ${SITE.title}`}>
   <Header activeNav="search" />
   <Main pageTitle="Search" pageDesc="Search any article ...">
-    <SearchBar client:load searchList={searchList} />
+    <SearchBar client:idle searchList={searchList} />
   </Main>
   <Footer />
 </Layout>

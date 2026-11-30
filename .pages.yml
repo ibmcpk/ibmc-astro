@@ -7,32 +7,74 @@ content:
     type: collection
     path: src/content/blog
     view:
-      fields: [ title, draft, date ]
+      fields: [title, pubDatetime, draft]
+      primary: title
+      default:
+        sort: pubDatetime
+        order: desc
     fields:
-      - { name: author, label: Author, type: string }
-      - { name: pubDatetime, label: Date, type: date }
-      - { name: modDatetime, label: Date, type: date }
       - { name: title, label: Title, type: string, required: true }
-      - { name: ogImage, label: Title, type: string }
-      - { name: slug, label: Slug, type: string }
-      - { name: featured, label: Featured, type: boolean }
-      - { name: draft, label: Draft, type: boolean }
-      - { name: tags, label: Tags, type: string, list: true }
-      - { name: description, label: Description, type: string }
-      - { name: body, label: Body, type: rich-text }
+      - { name: pubDatetime, label: Published, type: date, required: true }
+      - { name: modDatetime, label: Updated, type: date }
+      - { name: author, label: Author, type: string, default: "M." }
+      - {
+          name: slug,
+          label: Slug (optional URL),
+          type: string,
+          description: "Lower-case, dash separated. Leave empty to use the file name.",
+        }
+      - {
+          name: description,
+          label: Description,
+          type: text,
+          required: true,
+          description: "One or two sentences, 120-155 characters. Used for search results and cards.",
+        }
+      - {
+          name: tags,
+          label: Tags,
+          type: string,
+          list: true,
+          required: true,
+          description: "Reuse existing tags where you can, e.g. myp, ibdp, iA, math, SAT.",
+        }
+      - { name: featured, label: Featured, type: boolean, default: false }
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - {
+          name: ogImage,
+          label: Social image (optional),
+          type: image,
+          description: "Only set this to override the auto-generated preview. Must be at least 1200x630.",
+        }
+      - { name: body, label: Body, type: rich-text, options: { media: false } }
   - name: about
     label: About
     type: file
     path: src/pages/about.md
     fields:
-      - { name: layout, type: string, hidden: true, default: "../layouts/AboutLayout.astro" }
+      - {
+          name: layout,
+          type: string,
+          hidden: true,
+          default: "../layouts/AboutLayout.astro",
+        }
       - { name: title, label: Title, type: string }
-      - { name: body, label: Body, type: rich-text, options: { input: public/assets, output: /assets } }
+      - {
+          name: body,
+          label: Body,
+          type: rich-text,
+          options: { input: public/assets, output: /assets },
+        }
   - name: join
     label: Join
     type: file
     path: src/pages/join.md
     fields:
-      - { name: layout, type: string, hidden: true, default: "../layouts/JoinLayout.astro" }
+      - {
+          name: layout,
+          type: string,
+          hidden: true,
+          default: "../layouts/JoinLayout.astro",
+        }
       - { name: title, label: Title, type: string }
-      - { name: body, label: Body, type: rich-text, options: { input: public/assets, output: /assets } }
+      - { name: body, label: Body, type: rich-text }

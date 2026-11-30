@@ -1,10 +1,19 @@
 ---
+import { canonicalTag } from "@utils/slugify";
+
 // Remove current url path and remove trailing slash if exists
 const currentUrlPath = Astro.url.pathname.replace(/\/+$/, "");
 
 // Get url array from path
 // eg: /tags/tailwindcss => ['tags', 'tailwindcss']
 const breadcrumbList = currentUrlPath.split("/").slice(1);
+
+// Show the proper tag label (iA, IBDP, Math AI) instead of the URL slug.
+if (breadcrumbList[0] === "tags" && breadcrumbList[1]) {
+  breadcrumbList[1] = canonicalTag(
+    decodeURIComponent(breadcrumbList[1])
+  ).tagName;
+}
 
 // if breadcrumb is Home > Posts > 1 <etc>
 // replace Posts with Posts (page number)

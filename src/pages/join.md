@@ -3,36 +3,26 @@ layout: ../layouts/JoinLayout.astro
 title: Join IBMC
 ---
 
+## How it works
+
+1. Pick a form — **book a demo** if you are new, or **register** if you are ready
+   to start regular tuition.
+2. Fill it in (about a minute). It opens in a new tab, so this page stays open.
+3. We reply on WhatsApp or email within one working day, with meeting details
+   sent through Google Calendar.
+
 ### Join a demo class
 
-<iframe
-  class="tally-embed"
-  data-tally-src="https://tally.so/embed/mO6JBK?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-  title="Join a demo class"
-  loading="lazy"
-  width="100%"
-  height="700"
-  frameborder="0"
-></iframe>
-
-- after signing up for a demo, you'll receive email/whatsapp confirmation message
-- meeting details will be shared through google calendar
-- incase you don't receive a message in one working day, please feel free to get in touch using whatsapp
+A free, no-obligation lesson so you can meet the tutor and see how a session
+runs. Use the **Book a demo class** button above.
 
 ### Register for tuition
 
-<iframe
-  class="tally-embed"
-  data-tally-src="https://tally.so/embed/n0vQgZ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-  title="Register for tuition"
-  loading="lazy"
-  width="100%"
-  height="700"
-  frameborder="0"
-></iframe>
+Regular tuition is booked per subject and level (MYP, IBDP or A Level). Use the
+**Register for tuition** button above.
 
----
+## Questions first?
 
-Prefer to fill the form in a new tab?
-[Open the demo class form](https://tally.so/r/mO6JBK) or
-[open the tuition registration form](https://tally.so/r/n0vQgZ).
+Message us on [WhatsApp](https://wa.me/923399999050) or email
+[ibmc.pk@gmail.com](mailto:ibmc.pk@gmail.com) — we are happy to suggest the right
+starting point before you sign up.

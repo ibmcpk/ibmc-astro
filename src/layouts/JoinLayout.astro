@@ -1,5 +1,5 @@
 ---
-import { SITE } from "@config";
+import { LINKS, SITE } from "@config";
 import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
@@ -21,19 +21,68 @@ const { frontmatter } = Astro.props;
   <main id="main-content">
     <section id="join" class="prose mb-28 max-w-3xl prose-img:border-0">
       <h1 class="text-2xl tracking-wider sm:text-3xl">{frontmatter.title}</h1>
+
+      <p>Both forms open in a new tab and take about a minute to complete.</p>
+
+      <p class="cta-group">
+        <a
+          class="cta-button"
+          href={LINKS.demoForm}
+          target="_blank"
+          rel="noopener noreferrer">Book a demo class →</a
+        >
+        <a
+          class="cta-button cta-button--secondary"
+          href={LINKS.registerForm}
+          target="_blank"
+          rel="noopener noreferrer">Register for tuition →</a
+        >
+      </p>
+
       <slot />
     </section>
   </main>
   <Footer />
 </Layout>
 
-<script async src="https://tally.so/widgets/embed.js"></script>
-
 <style is:global>
-  .tally-embed {
-    width: 100%;
-    min-height: 640px;
-    margin-block: 1rem 2rem;
-    border: 0;
+  /* Call-to-action buttons for the two Tally forms (URLs live in src/config.ts). */
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 1.25rem 2rem;
+  }
+  .cta-group .cta-button {
+    margin: 0;
+  }
+  .cta-button {
+    display: inline-block;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid rgb(var(--color-accent));
+    border-radius: 0.25rem;
+    background-color: rgb(var(--color-accent));
+    color: rgb(var(--color-fill));
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      opacity 150ms,
+      background-color 150ms,
+      color 150ms;
+  }
+  .cta-button--secondary {
+    background-color: transparent;
+    color: rgb(var(--color-accent));
+  }
+  .cta-button:hover,
+  .cta-button:focus-visible {
+    opacity: 0.85;
+    text-decoration: none;
+  }
+  .cta-button--secondary:hover,
+  .cta-button--secondary:focus-visible {
+    background-color: rgb(var(--color-accent));
+    color: rgb(var(--color-fill));
+    opacity: 1;
   }
 </style>

@@ -16,6 +16,12 @@ export const LOCALE = {
   langTag: ["en-GB"], // BCP 47 Language Tags. Set this empty [] to use the environment default
 } as const;
 
+/** External forms. Both open in a new tab from the Join page. */
+export const LINKS = {
+  demoForm: "https://tally.so/r/mO6JBK",
+  registerForm: "https://tally.so/r/n0vQgZ",
+} as const;
+
 export const LOGO_IMAGE = {
   enable: false,
   svg: true,

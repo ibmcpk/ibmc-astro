@@ -77,4 +77,7 @@ content:
           default: "../layouts/JoinLayout.astro",
         }
       - { name: title, label: Title, type: string }
-      - { name: body, label: Body, type: rich-text }
+      - name: body
+        label: Body
+        type: rich-text
+        description: "The two form buttons above the body are set in the layout; edit their URLs in src/config.ts (LINKS)."

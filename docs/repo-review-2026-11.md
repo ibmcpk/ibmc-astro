@@ -19,7 +19,8 @@ checked from this sandbox, it is flagged.
    `og:image` URLs that 404. There is no `og:type` anywhere, and per‑post generated OG
    images have broken names for posts that set a front‑matter `slug`.
 4. **The Join page doesn't work.** It links to `https://tally.so/embed/...` with visible
-   literal `++` markers instead of embedding the form or linking the public form URL.
+   literal `++` markers — visitors land on a bare embed shell instead of a form.
+   *(Fixed: both forms now open in a new tab from proper buttons.)*
 5. **Content integrity isn't enforced.** No CI for `astro check`/lint; `./image.png` and
    `./image-2.png` are generic, half‑megabyte PNGs; one filename ends in `.md.md`.
 
@@ -232,15 +233,13 @@ this explicit in docs.
 
 ## 6. UX and content
 
-- **Join page is broken** (highest‑impact reader bug). `src/pages/join.md`:
-  ```
-  ++**[https://tally.so/embed/mO6JBK](https://tally.so/embed/mO6JBK)**++
-  ```
-  The `++` is literal text, and `/embed/` URLs are meant for `<iframe>`, so a visitor is
-  sent to a bare embed shell. Replace with either the real `<iframe src="https://tally.so/embed/mO6JBK?…">`
-  in a small Astro component, or the public form link (`https://tally.so/r/mO6JBK`).
-  Since Pages CMS owns this file, also make the CMS description warn not to paste embeds
-  (or add a dedicated `bookDemoUrl`/`registerUrl` pair in `SITE`).
+- ~~**Join page is broken**~~ **Fixed.** `src/pages/join.md` linked
+  `https://tally.so/embed/...` with literal `++` around it, sending visitors to a bare
+  embed shell. It now links the public form URLs (`tally.so/r/mO6JBK`, `tally.so/r/n0vQgZ`)
+  from two call-to-action buttons rendered by `JoinLayout.astro`, with the URLs in
+  `LINKS` (`src/config.ts`) so editing the body in Pages CMS cannot break them. Buttons
+  open in a new tab with `rel="noopener noreferrer"`; no embed script or Tally domain
+  allowlisting is required.
 - ~~**`SITE` still ships theme placeholders.**~~ **Done.** `SOCIALS` was 15 entries
   pointing at `github.com/satnaing/astro-paper`; it is now the four live accounts
   (Instagram, LinkedIn, YouTube, WhatsApp) plus an email entry, each with a real
@@ -297,7 +296,7 @@ TL;DR items **1-5 are done** in commit `fix: address review items 1-5`.
 | 1 | Dependencies/security | Astro `4.2.1 → 4.16.19`; rss `4.0.19`, sitemap `3.5.1` (last version that works with the Astro 4 build hook), tailwind `6.0.2`, jampack `0.35`, satori `0.64`, fuse `7.5`, prettier `3.10`, eslint-plugin-astro `1.7`. Audit went from **2 critical / 30 high** to **1 critical / 7 high**; what remains has **no fix in the 4.x line** (it needs the Astro 5→7 upgrade below). |
 | 2 | Tags | Canonical tag map (`src/utils/slugify.ts`) fixes casing (`iA`, `IBDP`, `Math AI`) and merges duplicates; breadcrumbs use labels; tags are required; 21 messy tags → 17 canonical ones; three posts that silently fell into `others` now have real tags. |
 | 3 | Social/OG metadata | Broken `ogImage:` strings removed and the schema now rejects non-URL/non-image values; added `og:type`, `og:site_name`, `og:locale`, twitter image alt, `initial-scale=1`, theme-color pair, real descriptions, footer copyright. Generated OG images and `og:image` URLs both key on the entry slug. Sitemap got `lastmod` and lost the `/1/` duplicates; future-dated posts are no longer built/listed early. |
-| 4 | Join page | Forms embedded via `iframe` + `embed.js` with a "open in a new tab" fallback to `tally.so/r/mO6JBK` (demo) and `tally.so/r/n0vQgZ` (registration). Both form IDs and the `ibmc.pk@gmail.com` / WhatsApp contact details are confirmed live. |
+| 4 | Join page | Forms now open in a new tab from two call-to-action buttons (`tally.so/r/mO6JBK` for the demo, `tally.so/r/n0vQgZ` for registration), each with `target="_blank"` and `rel="noopener noreferrer"`. Embedding was dropped deliberately: it needs Tally to allowlist `ibmc.pk` and adds `widgets/embed.js` for auto-height. URLs live in `src/config.ts` (`LINKS`), not in the CMS body. Both form IDs and the `ibmc.pk@gmail.com` / WhatsApp contact details are confirmed live. |
 | 5 | Hygiene/perf | Self-hosted IBM Plex Mono (runtime **and** build time — OG generation no longer needs the network); images re-encoded (803 KB → 150 KB, 557 KB → 71 KB OG, PNGs → WebP) with alt text and intrinsic dimensions; search ships fewer fields and hydrates on idle; post scripts re-bind on `astro:page-load`; dead assets and two no-op workflows removed; CI now runs `astro check` + eslint + prettier and builds via `npm run build`; `tsconfig.json` is valid JSON; `.nvmrc`/`engines` added; dev server accepts proxied preview hosts. |
 
 Still open (the "Next/Then/Later" rows above): the Astro 5→7 migration, Tailwind 4,

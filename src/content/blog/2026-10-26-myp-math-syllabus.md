@@ -10,7 +10,7 @@ description: >-
 resource:
   href: https://drive.google.com/file/d/1E9fe-L8bn4AjCnXPqte_a25qrfWCx1hT/view?usp=sharing
   title: MYP Math syllabus
-  meta: standard mathematics
+  meta: standard and extended mathematics
 tags:
   - Math
   - Syllabus

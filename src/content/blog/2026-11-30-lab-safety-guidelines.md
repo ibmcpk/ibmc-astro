@@ -9,7 +9,7 @@ tags:
   - MYP
   - Sciences
   - Safety
-description: "The Laboratory Safety Institute's 40 suggestions for a safer lab, as the IB sciences guide sets them out for MYP schools. Free PDF."
+description: "The Laboratory Safety Institute's 40 suggestions for a safer lab, as the IB sciences guide sets them out, and what students must do. Free PDF."
 resource:
   href: "/post-pdfs/lab-safety-guidelines.pdf"
   title: "Laboratory Safety Checklist"
@@ -19,6 +19,8 @@ resource:
 The IB sciences guide sets four expectations for practical work: assess and manage the risk of potential hazards, keep laboratories safe and well equipped, make sure everyone involved knows the correct safety codes and procedures, and limit risk through class size and supervision.
 
 It then offers a checklist to meet them — the Laboratory Safety Institute's 40 suggestions for a safer lab, developed with the International Council of Associations for Science Education (ICASE) Safety Committee. They are split by cost, because most of the difference is made by things that cost nothing.
+
+The checklist is written for schools, so some items are about budgets and storage. But several are about you: they are the rules that decide what a laboratory lesson looks like, and they are worth knowing before a teacher has to say them twice.
 
 ## Steps requiring minimal expense
 
@@ -69,6 +71,17 @@ It then offers a checklist to meet them — the Laboratory Safety Institute's 40
 ## Why the list is ordered by cost
 
 Items 1–21 are free. They cost a meeting, a signature, a habit. Items 22–40 cost money. A department that has not done the free half has not earned the right to ask for the expensive half, and an inspector tends to ask the free questions first.
+
+## The rules that apply to students
+
+Four items from the list cover almost everything expected of you:
+
+- **Item 13** — every pre-lab discussion includes health and safety.
+- **Item 15** — nobody works alone in a laboratory, and nobody works without a staff member knowing.
+- **Item 18** — no smoking, eating or drinking in the laboratory.
+- **Item 21** — good housekeeping in all work areas.
+
+Read alongside the [CLP hazard symbols](/posts/clp-hazard-symbols), that is the practical version of the whole document: know what the label says, never work unsupervised, and leave the bench as you found it.
 
 ## What belongs in the pre-lab talk
 

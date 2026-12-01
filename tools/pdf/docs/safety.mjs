@@ -21,8 +21,8 @@ export function buildSafety(outPath) {
   let y = titleBlock(doc, {
     kicker: "IBMC · MYP Sciences",
     title: "Laboratory Safety in MYP Science",
-    lead: "The Laboratory Safety Institute’s 40 suggestions for a safer lab, reproduced as the IB sciences guide sets them out for schools.",
-    meta: "For teachers and laboratory technicians · print A4 · two sides",
+    lead: "The Laboratory Safety Institute’s 40 suggestions for a safer lab, reproduced as the IB sciences guide sets them out — and the ones students are expected to follow.",
+    meta: "For MYP years 1–5 · print A4 · two sides",
   });
 
   y = note(
@@ -41,6 +41,13 @@ export function buildSafety(outPath) {
   y = MARGIN.top;
   y = heading(doc, "Steps requiring moderate expense · 22–40", y);
   y = renderList(doc, SAFETY_MODERATE, y, 22, { maxBottom: y + 330 });
+
+  y = note(
+    doc,
+    "What this means for you",
+    "Items 13, 15, 18 and 21 are the ones students meet every lesson: health and safety belongs in every pre-lab discussion, nobody works alone in a laboratory, no eating or drinking at the bench, and every work area is left as you would want to find it. Learn the labels, read the label, and ask before you mix anything.",
+    y
+  );
 
   sourceNote(doc, y, {
     pages: "pp. 28–30",

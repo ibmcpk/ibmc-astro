@@ -73,9 +73,9 @@ const layoutProps = {
       className="my-2"
     />
     <article id="article" role="article" class="prose mx-auto mt-8 max-w-3xl">
-      <Content />
-
       {
+        /* Above the body: a reader who came for the printable file should not
+           have to scroll nine screens of reference tables to find it. */
         resource && (
           <ResourceDownload
             href={resource.href}
@@ -84,6 +84,8 @@ const layoutProps = {
           />
         )
       }
+
+      <Content />
     </article>
 
     <ul class="my-8">

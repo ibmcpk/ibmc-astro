@@ -38,7 +38,7 @@ const { href, title, meta = "A4 PDF · ibmc.pk", label = "PDF" } = Astro.props;
 
 <style>
   .resource-download {
-    margin: 1.9rem 0 0.4rem;
+    margin: 0.35rem 0 1.9rem;
   }
 
   .resource-download__link {
@@ -50,7 +50,9 @@ const { href, title, meta = "A4 PDF · ibmc.pk", label = "PDF" } = Astro.props;
     border-left: 3px solid rgb(var(--color-accent));
     border-radius: 0.4rem;
     background: rgb(var(--color-fill));
-    text-decoration: none;
+    /* the panel sits inside .prose, whose link styles would underline it */
+    text-decoration: none !important;
+    color: inherit;
     transition:
       border-color 0.15s ease,
       background-color 0.15s ease;

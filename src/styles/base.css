@@ -153,3 +153,28 @@
     @apply outline-2 outline-offset-1 outline-skin-fill focus-visible:no-underline focus-visible:outline-dashed;
   }
 }
+
+/* Tables inside posts (reference sheets, topic lists). The prose classes
+   already supply borders; this only fixes width and scrolling on phones. */
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .prose table {
+    display: table;
+  }
+}
+
+.prose thead th {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prose tbody td {
+  vertical-align: top;
+}

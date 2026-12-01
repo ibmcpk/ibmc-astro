@@ -7,6 +7,7 @@ import Datetime from "@components/Datetime";
 import type { CollectionEntry } from "astro:content";
 import { canonicalTag, slugifyStr } from "@utils/slugify";
 import ShareLinks from "@components/ShareLinks.astro";
+import ResourceDownload from "@components/ResourceDownload.astro";
 import { SITE } from "@config";
 
 export interface Props {
@@ -24,6 +25,7 @@ const {
   pubDatetime,
   modDatetime,
   tags,
+  resource,
 } = post.data;
 
 const { Content } = await post.render();
@@ -72,6 +74,16 @@ const layoutProps = {
     />
     <article id="article" role="article" class="prose mx-auto mt-8 max-w-3xl">
       <Content />
+
+      {
+        resource && (
+          <ResourceDownload
+            href={resource.href}
+            title={resource.title}
+            meta={resource.meta}
+          />
+        )
+      }
     </article>
 
     <ul class="my-8">

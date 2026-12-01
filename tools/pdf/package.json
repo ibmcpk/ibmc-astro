@@ -1,0 +1,12 @@
+{
+  "name": "ibmc-pdf",
+  "private": true,
+  "type": "module",
+  "description": "Builds the printable IBMC resource PDFs in public/post-pdfs.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "pdfkit": "^0.15.1"
+  }
+}

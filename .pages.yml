@@ -31,6 +31,18 @@ content:
           description: "One or two sentences, 120-155 characters. Used for search results and cards.",
         }
       - {
+          name: resource,
+          label: Downloadable PDF,
+          type: object,
+          description: "Optional printable companion. Set href to a file in public/post-pdfs, plus a title and a one-line meta description.",
+          fields:
+            [
+              { name: href, label: File path, type: string, required: true },
+              { name: title, label: Panel title, type: string, required: true },
+              { name: meta, label: Meta line, type: string },
+            ],
+        }
+      - {
           name: tags,
           label: Tags,
           type: string,

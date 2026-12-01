@@ -23,6 +23,14 @@ const blog = defineCollection({
         .optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),
+      /** Printable companion file, offered at the end of a resource post. */
+      resource: z
+        .object({
+          href: z.string(),
+          title: z.string(),
+          meta: z.string().optional(),
+        })
+        .optional(),
     }),
 });
 

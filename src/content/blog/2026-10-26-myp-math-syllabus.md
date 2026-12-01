@@ -1,16 +1,22 @@
 ---
-author: M.
+title: MYP math syllabus
 pubDatetime: 2026-10-26
 modDatetime: 2026-10-26
-title: MYP math syllabus
+author: M.
 slug: myp-math-syllabus
-featured: false
-draft: false
+description: >-
+  Download the official IB MYP mathematics syllabus (standard and extended) plus
+  a one-page summary of the eAssessment topics.
+resource:
+  href: https://drive.google.com/file/d/1E9fe-L8bn4AjCnXPqte_a25qrfWCx1hT/view?usp=sharing
+  title: MYP Math syllabus
+  meta: standard mathematics
 tags:
   - Math
   - Syllabus
   - MYP
-description: Download the official IB MYP mathematics syllabus (standard and extended) plus a one-page summary of the eAssessment topics.
+featured: false
+draft: false
 ---
 ### **MYP math syllabus**
 

@@ -12,7 +12,7 @@ tags:
   - Formula booklet
 description: "The official IB Mathematics: applications and interpretation SL formula booklet, free to download, with what is in it topic by topic and what it does not contain."
 resource:
-  href: "/post-pdfs/dp-math-ai-sl-formula-booklet.pdf"
+  href: "/post-pdfs/ib-math-ai-sl-formula-booklet_ibmc.pk.pdf"
   title: "Mathematics: applications and interpretation SL formula booklet"
   meta: "8 pages · official IB edition, version 1.0"
 ---

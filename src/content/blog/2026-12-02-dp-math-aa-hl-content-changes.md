@@ -14,7 +14,7 @@ tags:
   - Exam prep
 description: "Every change to DP Mathematics: analysis and approaches HL in the 2027 curriculum: proof by counterexample, Bayes with three events and Euler's method all leave before 2029."
 resource:
-  href: "/post-pdfs/dp-math-aa-hl-content-changes.pdf"
+  href: "/post-pdfs/ib-math-aa-hl-content-changes_ibmc.pk.pdf"
   title: "AA HL — content changes for first assessment 2029"
   meta: "1 page · withdrawn, added and reworded"
 ---

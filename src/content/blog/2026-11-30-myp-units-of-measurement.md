@@ -11,7 +11,7 @@ tags:
   - Exam prep
 description: "The SI units, metric prefixes and derived units the IB expects in MYP science, plus its rounding rules. Free printable PDF."
 resource:
-  href: "/post-pdfs/units-of-measurement.pdf"
+  href: "/post-pdfs/myp-units-of-measurement_ibmc.pk.pdf"
   title: "MYP Units of Measurement"
   meta: "2 pages · A4 · prefixes, units and notation rules"
 ---

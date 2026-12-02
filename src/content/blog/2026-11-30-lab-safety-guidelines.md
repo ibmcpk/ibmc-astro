@@ -11,7 +11,7 @@ tags:
   - Safety
 description: "The Laboratory Safety Institute's 40 suggestions for a safer lab, as the IB sciences guide sets them out, and what students must do. Free PDF."
 resource:
-  href: "/post-pdfs/lab-safety-guidelines.pdf"
+  href: "/post-pdfs/lab-safety-guidelines_ibmc.pk.pdf"
   title: "Laboratory Safety Checklist"
   meta: "2 pages · A4 · the 40 suggestions"
 ---

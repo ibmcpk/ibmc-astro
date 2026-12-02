@@ -229,7 +229,7 @@ export const CLP_MEANINGS = [
 ];
 
 /* ---------------------------------------------------------------- *
- * Quotes — selected from the Contentions archive, credited to S. Hakim Murad.
+ * Quotes — selected from the Contentions archive, credited to S. Abdul Hakim.
  * Only the secular lines are used; every one is verbatim from the archive.
  * ---------------------------------------------------------------- */
 export const QUOTES = {
@@ -260,6 +260,32 @@ export const QUOTES = {
   clp: [
     "‘Blessing’ is a large word, but do not be slow to use it.",
     "Transcendence is merciful insofar as it is preparatory.",
+  ],
+  // DP mathematics — current guides
+  dpSyllabus: [
+    "Truth is stronger than faction.",
+    "The voracious cannot be veracious.",
+  ],
+  dpBooklet: [
+    "Formalism is an excuse.",
+    "Only the guilt-edged makes us take stock.",
+  ],
+  // DP mathematics — 2027 curriculum
+  dpTransition: [
+    "We would change the world, did it not entertain us so.",
+    "Life is vocation, not vacation.",
+  ],
+  dpIA: [
+    "Compliance is no excuse for strictness.",
+    "The worst arrogance is the one that yields a sort of humility.",
+  ],
+  dpChangesAA: [
+    "The zealot is wrong, even when he is right.",
+    "Some drink deeply at the Fountain of Life; others merely gargle.",
+  ],
+  dpChangesAI: [
+    "There is justice, and there is just-us.",
+    "What can modernity tell those who dislike shopping?",
   ],
   safety: [
     "It is not your heart that keeps you alive, it is watching it.",

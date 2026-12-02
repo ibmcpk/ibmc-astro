@@ -12,7 +12,7 @@ tags:
   - Formula booklet
 description: "The official IB Mathematics: applications and interpretation HL formula booklet: matrices, Markov chains, the Poisson distribution and hypothesis tests, page by page."
 resource:
-  href: "/post-pdfs/dp-math-ai-hl-formula-booklet.pdf"
+  href: "/post-pdfs/ib-math-ai-hl-formula-booklet_ibmc.pk.pdf"
   title: "Mathematics: applications and interpretation HL formula booklet"
   meta: "13 pages · official IB edition, version 1.0"
 ---

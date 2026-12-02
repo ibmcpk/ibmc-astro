@@ -12,7 +12,7 @@ tags:
   - Formula booklet
 description: "The official IB Mathematics: analysis and approaches SL formula booklet, page by page: the 28 sub-topic codes it covers, the standard integrals, and how to use it under exam pressure."
 resource:
-  href: "/post-pdfs/dp-math-aa-sl-formula-booklet.pdf"
+  href: "/post-pdfs/ib-math-aa-sl-formula-booklet_ibmc.pk.pdf"
   title: "Mathematics: analysis and approaches SL formula booklet"
   meta: "10 pages · official IB edition, version 1.0"
 ---

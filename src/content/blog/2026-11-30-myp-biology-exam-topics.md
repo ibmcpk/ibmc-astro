@@ -13,7 +13,7 @@ tags:
   - eAssessments
 description: "The nine biology topic areas the IB names for MYP on-screen examinations, in full, with what the exam provides. Free printable PDF."
 resource:
-  href: "/post-pdfs/biology-exam-topics.pdf"
+  href: "/post-pdfs/myp-biology-exam-topics_ibmc.pk.pdf"
   title: "MYP Biology Exam Topic List"
   meta: "1 page · A4 · all nine topic areas"
 ---

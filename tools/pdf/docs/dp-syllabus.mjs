@@ -4,6 +4,7 @@
  */
 import fs from "node:fs";
 import { createDoc, finish, MARGIN, CONTENT_W, CONTENT_BOTTOM, COLOR, hr, table, stampFooter, titleBox, heading, para, note, bulletList, mixedText } from "../lib.mjs";
+import { QUOTES } from "../content.mjs";
 
 
 const TOPIC_NAMES = {
@@ -71,7 +72,8 @@ export function buildSyllabusList({ course, rows, outPath }) {
     title: `DP ${cfg.code} ${cfg.level} syllabus topic list`,
     subject: `IB DP mathematics ${cfg.code} ${cfg.level} syllabus overview`,
     keywords: "IB DP maths, syllabus, topic list, AA, AI",
-    quotes: [],
+    quotes: QUOTES.dpSyllabus,
+    outputPath: outPath,
   });
   doc.pipe(fs.createWriteStream(outPath));
 

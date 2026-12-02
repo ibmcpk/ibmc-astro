@@ -14,7 +14,7 @@ tags:
   - Exam prep
 description: "Every change to DP Mathematics: applications and interpretation HL in the 2027 curriculum: the loss of complex numbers, Poisson, Kruskal and second-order differential equations."
 resource:
-  href: "/post-pdfs/dp-math-ai-hl-content-changes.pdf"
+  href: "/post-pdfs/ib-math-ai-hl-content-changes_ibmc.pk.pdf"
   title: "AI HL — content changes for first assessment 2029"
   meta: "3 pages · withdrawn, added and reworded"
 ---

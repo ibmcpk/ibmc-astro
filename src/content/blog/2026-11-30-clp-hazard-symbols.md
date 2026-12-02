@@ -12,7 +12,7 @@ tags:
   - Chemistry
 description: "What all nine CLP hazard pictograms mean, what each asks you to do in the lab, and how to use them in an MYP investigation. Free PDF."
 resource:
-  href: "/post-pdfs/clp-hazard-symbols.pdf"
+  href: "/post-pdfs/clp-hazard-symbols_ibmc.pk.pdf"
   title: "CLP Hazard Symbols"
   meta: "2 pages · A4 · all nine pictograms"
 ---

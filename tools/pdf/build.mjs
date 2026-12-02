@@ -22,6 +22,7 @@ import { buildTransition } from "./docs/dp-transition.mjs";
 import { buildIA } from "./docs/dp-ia.mjs";
 import { buildContentChanges } from "./docs/dp-changes.mjs";
 import { changesFor } from "./docs/dp-changes-data.mjs";
+import { NAMES } from "./names.mjs";
 
 
 
@@ -34,26 +35,26 @@ const OUT_DIR = path.resolve(HERE, "../../public/post-pdfs");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const JOBS = [
-  ["physics-formula-sheet.pdf", buildPhysicsFormulas],
-  ["integrated-sciences-formula-sheet.pdf", buildIntegrated],
-  ["units-of-measurement.pdf", buildUnits],
-  ["chemistry-exam-topics.pdf", out => buildTopicList("chemistry", out)],
-  ["physics-exam-topics.pdf", out => buildTopicList("physics", out)],
-  ["biology-exam-topics.pdf", out => buildTopicList("biology", out)],
-  ["clp-hazard-symbols.pdf", buildClp],
-  ["lab-safety-guidelines.pdf", buildSafety],
+  [NAMES["myp-physics-formula-sheet"], buildPhysicsFormulas],
+  [NAMES["myp-integrated-science-formula-sheet"], buildIntegrated],
+  [NAMES["myp-units-of-measurement"], buildUnits],
+  [NAMES["myp-chemistry-exam-topics"], out => buildTopicList("chemistry", out)],
+  [NAMES["myp-physics-exam-topics"], out => buildTopicList("physics", out)],
+  [NAMES["myp-biology-exam-topics"], out => buildTopicList("biology", out)],
+  [NAMES["clp-hazard-symbols"], buildClp],
+  [NAMES["lab-safety-guidelines"], buildSafety],
   // DP mathematics (current guides, first assessment 2021)
-  ["dp-math-aa-sl-syllabus.pdf", out => buildSyllabusList({ course: "aa-sl", rows: SYLLABUS.AA, outPath: out })],
-  ["dp-math-aa-hl-syllabus.pdf", out => buildSyllabusList({ course: "aa-hl", rows: SYLLABUS.AA, outPath: out })],
-  ["dp-math-ai-sl-syllabus.pdf", out => buildSyllabusList({ course: "ai-sl", rows: SYLLABUS.AI, outPath: out })],
-  ["dp-math-ai-hl-syllabus.pdf", out => buildSyllabusList({ course: "ai-hl", rows: SYLLABUS.AI, outPath: out })],
+  [NAMES["dp-math-syllabus-topic-list"]["aa-sl"], out => buildSyllabusList({ course: "aa-sl", rows: SYLLABUS.AA, outPath: out })],
+  [NAMES["dp-math-syllabus-topic-list"]["aa-hl"], out => buildSyllabusList({ course: "aa-hl", rows: SYLLABUS.AA, outPath: out })],
+  [NAMES["dp-math-syllabus-topic-list"]["ai-sl"], out => buildSyllabusList({ course: "ai-sl", rows: SYLLABUS.AI, outPath: out })],
+  [NAMES["dp-math-syllabus-topic-list"]["ai-hl"], out => buildSyllabusList({ course: "ai-hl", rows: SYLLABUS.AI, outPath: out })],
   // DP mathematics (2027 teaching, first assessment 2029)
-  ["dp-math-transition-2027-2029.pdf", buildTransition],
-  ["dp-math-ia-criteria-2029.pdf", buildIA],
-  ["dp-math-aa-sl-content-changes.pdf", out => buildContentChanges({ course: "AA", level: "SL", changes: changesFor("AA", "SL"), outPath: out })],
-  ["dp-math-aa-hl-content-changes.pdf", out => buildContentChanges({ course: "AA", level: "HL", changes: changesFor("AA", "HL"), outPath: out })],
-  ["dp-math-ai-sl-content-changes.pdf", out => buildContentChanges({ course: "AI", level: "SL", changes: changesFor("AI", "SL"), outPath: out })],
-  ["dp-math-ai-hl-content-changes.pdf", out => buildContentChanges({ course: "AI", level: "HL", changes: changesFor("AI", "HL"), outPath: out })],
+  [NAMES["dp-math-transition-2027-2029"], buildTransition],
+  [NAMES["dp-math-ia-criteria-2029"], buildIA],
+  [NAMES["dp-math-aa-sl-content-changes"], out => buildContentChanges({ course: "AA", level: "SL", changes: changesFor("AA", "SL"), outPath: out })],
+  [NAMES["dp-math-aa-hl-content-changes"], out => buildContentChanges({ course: "AA", level: "HL", changes: changesFor("AA", "HL"), outPath: out })],
+  [NAMES["dp-math-ai-sl-content-changes"], out => buildContentChanges({ course: "AI", level: "SL", changes: changesFor("AI", "SL"), outPath: out })],
+  [NAMES["dp-math-ai-hl-content-changes"], out => buildContentChanges({ course: "AI", level: "HL", changes: changesFor("AI", "HL"), outPath: out })],
 ];
 
 /** Wait for the write stream behind PDFKit to finish before reporting. */

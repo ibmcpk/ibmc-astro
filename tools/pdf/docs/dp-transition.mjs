@@ -4,13 +4,15 @@
  */
 import fs from "node:fs";
 import { createDoc, finish, MARGIN, CONTENT_W, CONTENT_BOTTOM, COLOR, hr, table, stampFooter, titleBox, heading, para, note, bulletList, mixedText } from "../lib.mjs";
+import { QUOTES } from "../content.mjs";
 
 export function buildTransition(outPath) {
   const doc = createDoc({
     title: "DP Maths transition 2027 and 2029",
     subject: "IB DP mathematics curriculum change timeline",
     keywords: "IB DP maths 2027, first assessment 2029, transition, AA, AI",
-    quotes: [],
+    quotes: QUOTES.dpTransition,
+    outputPath: outPath,
   });
   doc._meta.noHead = true;
   doc._meta.customChrome = true;

@@ -7,6 +7,7 @@
  */
 import fs from "node:fs";
 import { createDoc, finish, MARGIN, CONTENT_W, COLOR, hr, table, stampFooter, titleBox, heading, para, note, bulletList } from "../lib.mjs";
+import { QUOTES } from "../content.mjs";
 
 export const CRITERIA = [
   {
@@ -44,7 +45,8 @@ export function buildIA(outPath) {
     title: "DP Maths internal assessment criteria 2029",
     subject: "IB DP mathematics exploration criteria from 2029",
     keywords: "IB DP maths IA, internal assessment criteria, exploration, 2029",
-    quotes: [],
+    quotes: QUOTES.dpIA,
+    outputPath: outPath,
   });
   doc._meta.noHead = true;
   doc._meta.customChrome = true;

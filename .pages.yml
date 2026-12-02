@@ -34,7 +34,7 @@ content:
           name: resource,
           label: Download panel,
           type: object,
-          description: "One printable companion, or a list when the post carries several. Set href to a file in public/post-pdfs (or an official external URL with download set to false), plus a title and a one-line meta description.",
+          description: "One printable companion, or a list when the post carries several. Set href to a file in public/post-pdfs. Files follow the post-slug_ibmc.pk.pdf rule (eg. ib-math-ai-sl-content-changes_ibmc.pk.pdf), so the name matches the post and carries the site. Official external URLs are allowed with download set to false. Add a title and a one-line meta description.",
           fields:
             [
               {

@@ -13,7 +13,7 @@ tags:
   - iA
 description: "The four DP Math iA (internal assessment, the exploration) criteria that apply from first assessment 2029: problem specification, abstraction, computation and interpretation, with the 30-hour requirement."
 resource:
-  href: "/post-pdfs/dp-math-ia-criteria-2029.pdf"
+  href: "/post-pdfs/ib-math-ia-criteria-2029_ibmc.pk.pdf"
   title: "DP mathematics — internal assessment criteria"
   meta: "2 pages · four criteria, 20 marks, 30 hours"
 ---

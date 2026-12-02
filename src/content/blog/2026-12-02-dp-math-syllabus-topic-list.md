@@ -11,16 +11,16 @@ tags:
   - Topic list
 description: "Every sub-topic in the current DP maths guides, AA and AI at SL and HL, in the IB's own numbering and wording. Printable PDF per course. Last examination November 2028."
 resourceList:
-  - href: "/post-pdfs/dp-math-aa-sl-syllabus.pdf"
+  - href: "/post-pdfs/ib-dp-math-aa-sl-syllabus-topic-list_ibmc.pk.pdf"
     title: "AA SL — syllabus topic list"
     meta: "2 pages · 51 sub-topics"
-  - href: "/post-pdfs/dp-math-aa-hl-syllabus.pdf"
+  - href: "/post-pdfs/ib-dp-math-aa-hl-syllabus-topic-list_ibmc.pk.pdf"
     title: "AA HL — syllabus topic list"
     meta: "3 pages · 51 SL + 32 AHL"
-  - href: "/post-pdfs/dp-math-ai-sl-syllabus.pdf"
+  - href: "/post-pdfs/ib-dp-math-ai-sl-syllabus-topic-list_ibmc.pk.pdf"
     title: "AI SL — syllabus topic list"
     meta: "2 pages · 39 sub-topics"
-  - href: "/post-pdfs/dp-math-ai-hl-syllabus.pdf"
+  - href: "/post-pdfs/ib-dp-math-ai-hl-syllabus-topic-list_ibmc.pk.pdf"
     title: "AI HL — syllabus topic list"
     meta: "3 pages · 39 SL + 39 AHL"
 ---

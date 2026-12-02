@@ -6,6 +6,7 @@
  */
 import fs from "node:fs";
 import { createDoc, finish, MARGIN, CONTENT_W, COLOR, hr, table, stampFooter, titleBox, heading, para, note, bulletList } from "../lib.mjs";
+import { QUOTES } from "../content.mjs";
 
 /**
  * changes[course][level] = {
@@ -24,7 +25,8 @@ export function buildContentChanges({ course, level, changes, outPath }) {
     title: `DP ${course} ${level} content changes`,
     subject: `IB DP mathematics ${course} ${level}: what leaves the syllabus in 2029`,
     keywords: `IB DP maths ${course} ${level}, 2027 curriculum, content changes`,
-    quotes: [],
+    quotes: course === "AA" ? QUOTES.dpChangesAA : QUOTES.dpChangesAI,
+    outputPath: outPath,
   });
   doc._meta.noHead = true;
   doc._meta.customChrome = true;

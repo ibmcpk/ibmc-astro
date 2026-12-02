@@ -12,7 +12,7 @@ tags:
   - Formula sheet
 description: "Every equation on the official IB MYP physics formula sheet, with what each one means and its SI unit. Free printable PDF."
 resource:
-  href: "/post-pdfs/physics-formula-sheet.pdf"
+  href: "/post-pdfs/myp-physics-formula-sheet_ibmc.pk.pdf"
   title: "MYP Physics Formula Sheet"
   meta: "1 page · A4 · IB equations and SI units"
 ---

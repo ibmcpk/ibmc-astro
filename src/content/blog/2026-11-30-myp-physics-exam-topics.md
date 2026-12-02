@@ -13,7 +13,7 @@ tags:
   - eAssessments
 description: "The six physics topic areas the IB names for MYP on-screen examinations, in full, with what the exam provides. Free printable PDF."
 resource:
-  href: "/post-pdfs/physics-exam-topics.pdf"
+  href: "/post-pdfs/myp-physics-exam-topics_ibmc.pk.pdf"
   title: "MYP Physics Exam Topic List"
   meta: "1 page · A4 · all six topic areas"
 ---

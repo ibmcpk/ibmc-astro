@@ -14,7 +14,7 @@ tags:
   - Exam prep
 description: "Every change to DP Mathematics: analysis and approaches SL in the 2027 curriculum: sigma notation, financial applications, bivariate data and variance all leave before first assessment 2029."
 resource:
-  href: "/post-pdfs/dp-math-aa-sl-content-changes.pdf"
+  href: "/post-pdfs/ib-math-aa-sl-content-changes_ibmc.pk.pdf"
   title: "AA SL — content changes for first assessment 2029"
   meta: "1 page · withdrawn, added and reworded"
 ---

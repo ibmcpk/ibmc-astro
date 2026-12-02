@@ -14,7 +14,7 @@ tags:
   - Exam prep
 description: "Every change to DP Mathematics: applications and interpretation SL in the 2027 curriculum, from the IB's own change tables: what is withdrawn, added and reworded before first assessment 2029."
 resource:
-  href: "/post-pdfs/dp-math-ai-sl-content-changes.pdf"
+  href: "/post-pdfs/ib-math-ai-sl-content-changes_ibmc.pk.pdf"
   title: "AI SL — content changes for first assessment 2029"
   meta: "2 pages · withdrawn, added and reworded"
 ---

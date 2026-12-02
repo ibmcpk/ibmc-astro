@@ -12,7 +12,7 @@ tags:
   - eAssessments
 description: "The official IB MYP integrated sciences equation list, with metric multipliers, and what the paper covers. Free printable PDF."
 resource:
-  href: "/post-pdfs/integrated-sciences-formula-sheet.pdf"
+  href: "/post-pdfs/myp-integrated-science-formula-sheet_ibmc.pk.pdf"
   title: "MYP Integrated Sciences Formula Sheet"
   meta: "1 page · A4 · equations and metric multipliers"
 ---

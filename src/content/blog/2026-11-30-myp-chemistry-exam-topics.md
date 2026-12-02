@@ -13,7 +13,7 @@ tags:
   - eAssessments
 description: "The seven chemistry topic areas the IB names for MYP on-screen examinations, in full, with what the exam provides. Free printable PDF."
 resource:
-  href: "/post-pdfs/chemistry-exam-topics.pdf"
+  href: "/post-pdfs/myp-chemistry-exam-topics_ibmc.pk.pdf"
   title: "MYP Chemistry Exam Topic List"
   meta: "1 page · A4 · all seven topic areas"
 ---

@@ -13,6 +13,9 @@ import path from "node:path";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
+/** Footer credit for the rotating quotes. */
+export const DEFAULT_ATTRIBUTION = "S. Abdul Hakim";
+
 /** Codepoints PT Sans can draw; anything else is set in Libertinus Serif. */
 let LATIN_CMAP = null;
 function latinHas(ch) {
@@ -95,7 +98,7 @@ export function widthOf(cols) {
 }
 
 /** Register fonts once per document and return the doc. */
-export function createDoc({ title, subject, keywords, quotes }) {
+export function createDoc({ title, subject, keywords, quotes, outputPath }) {
   const doc = new PDFDocument({
     size: "A4",
     margins: { ...MARGIN },
@@ -121,7 +124,7 @@ export function createDoc({ title, subject, keywords, quotes }) {
   doc.registerFont("mathbolditalic", path.join(FONT_DIR, "LibertinusSerif-BoldItalic.ttf"));
   doc.registerFont("fallback", path.join(FONT_DIR, "LibertinusSerif-Regular.ttf"));
 
-  doc._meta = { title, quotes: quotes ?? [] };
+  doc._meta = { title, quotes: quotes ?? [], outputPath };
   doc._pageStart = true;
   doc.font("body").fontSize(8.8).fillColor(COLOR.text);
   return doc;
@@ -680,13 +683,36 @@ export function titleBox(doc, y, { lines, size = 8.6 }) {
 
 /** Footer: file name on the left, page x of y on the right. */
 export function stampFooter(doc, pages) {
+  const quotes = doc._meta.quotes ?? [];
+  const attribution = doc._meta.attribution ?? DEFAULT_ATTRIBUTION;
+  // the sheet's own name, kept short enough to sit beside the page number
+  const fileLabel = path.basename(doc._meta.outputPath ?? doc._meta.title ?? "");
+
   for (let i = 0; i < pages; i++) {
     doc.switchToPage(i);
     const saved = doc.page.margins.bottom;
     doc.page.margins.bottom = 0;
     const fy = PAGE.height - 46;
     hr(doc, fy - 10, { color: COLOR.rule, width: 0.5 });
-    doc.font("body").fontSize(6.8).fillColor(COLOR.muted).text(doc._meta.title, MARGIN.left, fy - 5, { width: CONTENT_W - 90, lineBreak: false });
+    const quote = quotes.length ? quotes[i % quotes.length] : null;
+    if (quote) {
+      doc
+        .font("italic")
+        .fontSize(6.9)
+        .fillColor(COLOR.muted)
+        .text(
+          `“${quote}” — ${attribution}`,
+          MARGIN.left,
+          fy - 6,
+          { width: CONTENT_W - 90, lineGap: 1.2, lineBreak: false }
+        );
+    } else {
+      doc
+        .font("body")
+        .fontSize(6.8)
+        .fillColor(COLOR.muted)
+        .text(fileLabel, MARGIN.left, fy - 5, { width: CONTENT_W - 90, lineBreak: false });
+    }
     doc
       .font("body")
       .fontSize(6.8)
@@ -784,6 +810,8 @@ export function stampPages(doc) {
   const total = range.count;
   const quotes = doc._meta.quotes ?? [];
 
+  const attribution = doc._meta.attribution ?? DEFAULT_ATTRIBUTION;
+
   for (let i = 0; i < total; i++) {
     doc.switchToPage(range.start + i);
     // Footer/header text sits outside the normal text box; without lifting the
@@ -817,7 +845,7 @@ export function stampPages(doc) {
         .font("italic")
         .fontSize(6.9)
         .fillColor(COLOR.muted)
-        .text(`“${quote}” — S. Hakim Murad`, MARGIN.left, fy - 6, { width: CONTENT_W - 80, lineGap: 1.2, lineBreak: false });
+        .text(`“${quote}” — ${attribution}`, MARGIN.left, fy - 6, { width: CONTENT_W - 80, lineGap: 1.2, lineBreak: false });
     }
     doc
       .font("bold")

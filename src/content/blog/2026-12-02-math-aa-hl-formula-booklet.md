@@ -12,7 +12,7 @@ tags:
   - Formula booklet
 description: "The official IB Mathematics: analysis and approaches HL formula booklet: compound angles, vectors, complex numbers and Maclaurin series, page by page."
 resource:
-  href: "/post-pdfs/dp-math-aa-hl-formula-booklet.pdf"
+  href: "/post-pdfs/ib-math-aa-hl-formula-booklet_ibmc.pk.pdf"
   title: "Mathematics: analysis and approaches HL formula booklet"
   meta: "13 pages · official IB edition, version 1.0"
 ---

@@ -53,6 +53,8 @@ const socialImageURL = new URL(
     <meta name="description" content={description} />
     <meta name="author" content={author} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- Page-specific head tags (eg. a noindex on a workbench page) -->
+    <slot name="head" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />

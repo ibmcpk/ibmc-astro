@@ -1,0 +1,176 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import { CONTENTIONS, ATTRIBUTION } from "../data/contentions";
+import { SITE } from "@config";
+
+const quoteOfWeek = CONTENTIONS[0];
+const wall = CONTENTIONS.slice(1);
+
+const title = `Quotes | ${SITE.title}`;
+const description =
+  "A wall of quotations from Shaykh Abdal Hakim Murad's Contentions: maxims on work, teaching, attention and conduct, transcribed verbatim.";
+---
+
+<Layout title={title} description={description}>
+  <Header activeNav="quotes" />
+
+  <main id="main-content" class="quotes">
+    <header class="masthead">
+      <p class="kicker">The Contentions</p>
+      <h1>Quotes</h1>
+      <p class="standfirst">
+        Short sayings, kept here because they are worth returning to. Every line
+        is transcribed verbatim from Shaykh Abdal Hakim Murad’s
+        <a
+          href="https://abdalhakimmuradarchive.com/contentions"
+          rel="noopener"
+          target="_blank">Contentions archive</a
+        >, with its number so it can be traced.
+      </p>
+    </header>
+
+    <section class="of-the-week" aria-labelledby="qotw">
+      <p class="kicker" id="qotw">One to carry</p>
+      <blockquote class="display">
+        <p>{quoteOfWeek.text}</p>
+        <footer>
+          <span class="attribution">— {ATTRIBUTION}</span>
+          <span class="ref"
+            >Contentions {quoteOfWeek.ref.set}, {quoteOfWeek.ref.n}</span
+          >
+        </footer>
+      </blockquote>
+    </section>
+
+    <hr class="rule" />
+
+    <section aria-label="All quotes">
+      <ul class="wall">
+        {
+          wall.map(q => (
+            <li class="wall__item">
+              <blockquote>
+                <p>{q.text}</p>
+                <footer>
+                  <span class="attribution">— {ATTRIBUTION}</span>
+                  {q.theme && <span class="theme">{q.theme}</span>}
+                </footer>
+              </blockquote>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="closing">
+      <p>
+        Add a new quote by editing <code>src/data/contentions.ts</code>: one
+        object, its wording and its reference. The page, and the quote that
+        closes each post, both read from that file.
+      </p>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .quotes {
+    @apply mx-auto w-full max-w-3xl px-4 pb-16 pt-10;
+  }
+
+  .kicker {
+    @apply mb-2 text-xs font-medium uppercase tracking-[0.18em];
+    color: rgb(var(--color-accent));
+  }
+
+  .masthead h1 {
+    @apply text-4xl font-semibold sm:text-5xl;
+    letter-spacing: -0.02em;
+  }
+
+  .standfirst {
+    @apply mt-4 max-w-xl text-base leading-relaxed;
+    color: rgb(var(--color-text-base) / 0.75);
+  }
+
+  .standfirst a {
+    @apply underline decoration-dashed underline-offset-4;
+  }
+
+  /* One quote, given the whole width and a lot of air. */
+  .of-the-week {
+    @apply mt-14;
+  }
+
+  .display {
+    @apply mt-4 border-l-2 pl-6 sm:pl-8;
+    border-color: rgb(var(--color-accent));
+  }
+
+  .display p {
+    @apply text-2xl leading-snug sm:text-[2rem];
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+
+  .display footer {
+    @apply mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm;
+  }
+
+  .attribution {
+    @apply font-medium;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+    color: rgb(var(--color-text-base) / 0.85);
+  }
+
+  .ref,
+  .theme {
+    @apply text-xs;
+    color: rgb(var(--color-text-base) / 0.55);
+  }
+
+  .rule {
+    @apply my-14 border-0 border-t;
+    border-color: rgb(var(--color-border));
+  }
+
+  /* The wall: two columns on a wide screen, generous rhythm, no boxes. */
+  .wall {
+    @apply grid gap-x-12 gap-y-10 sm:grid-cols-2;
+    list-style: none;
+    padding: 0;
+  }
+
+  .wall__item {
+    @apply m-0;
+  }
+
+  .wall__item blockquote {
+    @apply m-0;
+  }
+
+  .wall__item p {
+    @apply text-[1.0625rem] leading-relaxed;
+    font-style: italic;
+    text-wrap: pretty;
+  }
+
+  .wall__item footer {
+    @apply mt-2 flex flex-wrap items-baseline gap-x-3;
+  }
+
+  .closing {
+    @apply mt-16 border-t pt-6 text-sm leading-relaxed;
+    border-color: rgb(var(--color-border));
+    color: rgb(var(--color-text-base) / 0.6);
+  }
+
+  .closing code {
+    @apply rounded px-1 py-0.5 text-[0.8em];
+    background: rgb(var(--color-card) / 0.5);
+  }
+</style>

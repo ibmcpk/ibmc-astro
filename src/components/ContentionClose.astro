@@ -1,0 +1,71 @@
+---
+/**
+ * Closing quote for a post: one contention, set quietly after the body.
+ *
+ * The quote is chosen from the post's slug, so a given post always carries the
+ * same line and the site as a whole spreads them evenly. Add quotes in
+ * src/data/contentions.ts; nothing here needs editing.
+ */
+import { CONTENTIONS, ATTRIBUTION } from "../data/contentions";
+
+export interface Props {
+  /** The post slug — used to pick a quote deterministically. */
+  seed: string;
+}
+
+const { seed } = Astro.props;
+
+// small stable hash so the same post always gets the same contention
+const hash = [...seed].reduce(
+  (acc, ch) => (acc * 31 + ch.charCodeAt(0)) % 100003,
+  7
+);
+const quote = CONTENTIONS[hash % CONTENTIONS.length];
+---
+
+<aside class="contention-close" aria-label="Quote">
+  <blockquote>
+    <p>{quote.text}</p>
+    <footer>
+      <span class="attribution">— {ATTRIBUTION}</span>
+      <a class="more" href="/quotes/" title="More quotes">more quotes →</a>
+    </footer>
+  </blockquote>
+</aside>
+
+<style>
+  .contention-close {
+    @apply mt-14 border-t pt-6;
+    border-color: rgb(var(--color-border));
+  }
+
+  .contention-close blockquote {
+    @apply m-0;
+  }
+
+  .contention-close p {
+    @apply text-lg leading-relaxed;
+    font-style: italic;
+    text-wrap: pretty;
+  }
+
+  .contention-close footer {
+    @apply mt-3 flex flex-wrap items-baseline gap-x-4 text-sm;
+  }
+
+  .attribution {
+    @apply font-medium;
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+
+  .more {
+    @apply text-xs no-underline;
+    color: rgb(var(--color-text-base) / 0.55);
+  }
+
+  .more:hover {
+    @apply underline;
+    color: rgb(var(--color-accent));
+  }
+</style>

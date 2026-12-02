@@ -8,6 +8,7 @@ import type { CollectionEntry } from "astro:content";
 import { canonicalTag, slugifyStr } from "@utils/slugify";
 import ShareLinks from "@components/ShareLinks.astro";
 import ResourceDownload from "@components/ResourceDownload.astro";
+import ContentionClose from "@components/ContentionClose.astro";
 import { SITE } from "@config";
 
 export interface Props {
@@ -92,6 +93,12 @@ const layoutProps = {
 
       <Content />
     </article>
+
+    {
+      /* One contention after the body, so each new quote reaches readers
+        without waiting for them to visit the wall. */
+    }
+    <ContentionClose seed={post.slug} />
 
     <ul class="my-8">
       {

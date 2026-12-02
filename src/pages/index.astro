@@ -161,9 +161,13 @@ const socialCount = SOCIALS.filter(social => social.active).length;
     @apply pb-6 pt-12;
   }
   /* section headings as mono section labels with a rule */
+  #featured ul,
+  #recent-posts ul {
+    @apply mt-2;
+  }
   #featured h2,
   #recent-posts h2 {
-    @apply border-b border-skin-line pb-2 font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-skin-muted;
+    @apply border-b border-skin-line pb-2 font-mono text-[0.74rem] font-medium uppercase tracking-[0.16em] text-skin-muted;
   }
   .all-posts-btn-wrapper {
     @apply my-8 text-center;

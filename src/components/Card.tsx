@@ -19,7 +19,8 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
 
   const headerProps = {
     style: { viewTransitionName: slugifyStr(title) },
-    className: "font-serif text-lg font-bold leading-snug tracking-tight",
+    className:
+      "font-serif text-[1.25rem] font-bold leading-[1.3] tracking-[-0.012em] sm:text-[1.35rem]",
   };
 
   return (

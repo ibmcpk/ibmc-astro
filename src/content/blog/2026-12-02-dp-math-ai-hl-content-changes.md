@@ -86,6 +86,6 @@ The report is direct: **no new content has been added to the syllabus**, and top
 
 ## Download
 
-The PDF at the top of this page reproduces the AI HL changes in full. The AI SL page, the AA pages and the transition timeline cover the rest.
+The PDF at the top of this page is the AI HL sheet: every change that applies to AI HL, grouped as withdrawn, added and reworded. Rows the report marks as applying to both SL and HL appear on the SL sheet as well. The AI SL page, the AA pages and the transition timeline cover the rest.
 
 > Source: IB Diploma Programme, *DP mathematics: third curriculum review report* (IB, July 2026), pp. 13–17. Wording follows the report's tables; the grouping and commentary are ours.

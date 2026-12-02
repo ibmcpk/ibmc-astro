@@ -65,6 +65,6 @@ The report states that **no new content has been added** to either course: topic
 
 ## Download
 
-The PDF at the top of this page lists every AA SL change. Read it with the AA HL page if you teach both.
+The PDF at the top of this page is the AA SL sheet: every change that applies to AA SL, grouped as withdrawn, added and reworded. Rows the report marks as applying to both SL and HL appear on the HL sheet as well. Read it with the AA HL page if you teach both.
 
 > Source: IB Diploma Programme, *DP mathematics: third curriculum review report* (IB, July 2026), pp. 11–13 and 17. Wording follows the report's tables; the grouping and commentary are ours.

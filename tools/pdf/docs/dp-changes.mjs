@@ -54,11 +54,13 @@ export function buildContentChanges({ course, level, changes, outPath }) {
     }
     y = heading(doc, label, y, { size: 9.4 });
     if (intro) y = para(doc, intro, y, { size: 7.8, gap: 5, color: COLOR.muted });
+    // one sheet, one level: rows that apply to both levels are stated in the
+    // intro rather than repeated as a column on every line
     y = table(doc, {
       y,
-      cols: [{ w: 112 }, { w: 66 }, { w: CONTENT_W - 178 }],
-      header: ["Area", "Applies to", "Change"],
-      rows: rows.map(r => [r.topic, r.level, r.detail]),
+      cols: [{ w: 112 }, { w: CONTENT_W - 112 }],
+      header: ["Area", "Change"],
+      rows: rows.map(r => [r.topic, r.detail]),
       size: 7.6,
       padY: 3,
       bottom: 690,
@@ -66,11 +68,16 @@ export function buildContentChanges({ course, level, changes, outPath }) {
     y += 12;
   };
 
-  section("Withdrawn", changes.removed, "Content that leaves the syllabus at this level. Rows marked SL apply to the standard level paper.");
-  section("Added", changes.added, "Content that is new at this level.");
-  section("Reworded or clarified", changes.changed, "The content stays, but the guide now words it differently or states it explicitly.");
+  const scope = `Changes the report marks as applying to both SL and HL are included, since they apply to ${level} too.`;
+  section("Withdrawn", changes.removed, `Content that leaves the syllabus at ${level}. ${scope}`);
+  section("Added", changes.added, `Content that is new at ${level}. ${scope}`);
+  section(
+    "Reworded or clarified",
+    changes.changed,
+    `The content stays, but the guide now words it differently or states it explicitly. ${scope}`
+  );
 
-  y = heading(doc, "Assessment", y, { size: 9.4 });
+  y = heading(doc, `Assessment at ${level}`, y, { size: 9.4 });
   y = bulletList(doc, changes.assessment, y, { size: 8, gap: 2.4 });
   y += 8;
 
@@ -78,7 +85,7 @@ export function buildContentChanges({ course, level, changes, outPath }) {
     y = note(
       doc,
       "Source",
-      `IB Diploma Programme, ${title} — third curriculum review report (July 2026). The report's own tables are reproduced in substance; consult it for the exact wording of every row.`,
+      `IB Diploma Programme — ${title}: third curriculum review report (July 2026). The report's own tables are reproduced in substance; consult it for the exact wording of every row.`,
       y,
       { size: 7.6 }
     );

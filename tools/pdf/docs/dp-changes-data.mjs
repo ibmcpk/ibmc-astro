@@ -67,10 +67,10 @@ const AA = {
   ],
   added: [],
   assessment: [
-    "SL papers 1 and 2 will have a maximum of 75 marks each.",
-    "HL papers 1 and 2 will have a maximum of 100 marks each.",
-    "HL paper 3 will have a maximum of 50 marks, and the time for the paper is reduced to 60 minutes.",
-    "SL and HL are graded against the same internal assessment criteria, and a maximum word count replaces a page count.",
+    { level: "SL", text: "Papers 1 and 2 will have a maximum of 75 marks each, 90 minutes each." },
+    { level: "HL", text: "Papers 1 and 2 will have a maximum of 100 marks each, 120 minutes each." },
+    { level: "HL", text: "Paper 3 will have a maximum of 50 marks, and the time for the paper is reduced to 60 minutes." },
+    { level: "SL and HL", text: "SL and HL are graded against the same internal assessment criteria, and a maximum word count replaces a page count." },
   ],
 };
 
@@ -103,13 +103,13 @@ const AI = {
     { topic: "Geometry", level: "HL only", detail: "Kruskal's algorithm (only Prim's remains)." },
     // Probability and statistics (pp. 15-16)
     { topic: "Probability and statistics", level: "SL and HL", detail: "Bias and reliability." },
-    { topic: "Probability and statistics", level: "SL only", detail: "Variance for SL." },
+    { topic: "Probability and statistics", level: "SL only", detail: "Variance." },
     { topic: "Probability and statistics", level: "SL and HL", detail: "Quartiles of discrete data." },
     { topic: "Probability and statistics", level: "SL and HL", detail: "Variance of a binomial distribution." },
     {
       topic: "Probability and statistics",
       level: "SL only",
-      detail: "Notation N(mean, standard deviation squared) removed for SL; parameters, mean and standard deviation will be given to be used with technology.",
+      detail: "The notation N(mean, standard deviation squared) is removed; parameters, mean and standard deviation will be given to be used with technology.",
     },
     {
       topic: "Probability and statistics",
@@ -177,7 +177,7 @@ const AI = {
     {
       topic: "Probability and statistics",
       level: "SL only",
-      detail: "In SL examinations, expected data or the expected proportions in each category will be given for the goodness of fit test.",
+      detail: "In examinations at this level, expected data or the expected proportions in each category will be given for the goodness of fit test.",
     },
     {
       topic: "Probability and statistics",
@@ -214,10 +214,10 @@ const AI = {
     },
   ],
   assessment: [
-    "SL papers 1 and 2 will have a maximum of 75 marks each.",
-    "HL papers 1 and 2 will have a maximum of 100 marks each.",
-    "HL paper 3 will have a maximum of 50 marks, and the time for the paper is reduced to 60 minutes.",
-    "SL and HL are graded against the same internal assessment criteria, and a maximum word count replaces a page count.",
+    { level: "SL", text: "Papers 1 and 2 will have a maximum of 75 marks each, 90 minutes each." },
+    { level: "HL", text: "Papers 1 and 2 will have a maximum of 100 marks each, 120 minutes each." },
+    { level: "HL", text: "Paper 3 will have a maximum of 50 marks, and the time for the paper is reduced to 60 minutes." },
+    { level: "SL and HL", text: "SL and HL are graded against the same internal assessment criteria, and a maximum word count replaces a page count." },
   ],
 };
 
@@ -235,7 +235,9 @@ export function changesFor(course, level) {
     removed: src.removed.filter(keep).map(strip),
     changed: src.changed.filter(keep).map(strip),
     added: src.added.filter(keep).map(strip),
-    assessment: src.assessment,
+    assessment: src.assessment
+      .filter(a => a.level === "SL and HL" || a.level === level)
+      .map(a => a.text),
   };
 }
 

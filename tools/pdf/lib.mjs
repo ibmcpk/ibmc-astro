@@ -618,50 +618,34 @@ export function table(doc, { x = MARGIN.left, y, cols, header, rows, size = 8, p
     cy += headerH;
   };
 
-  const pageEnds = [];
-  let pageTop = y;
-  const pageIndex = () => doc.bufferedPageRange().count - 1;
-  const recordEnd = (top) => {
-    const idx = pageEnds.findIndex(e => e.page === pageIndex());
-    if (idx >= 0) pageEnds[idx].bottom = cy;
-    else pageEnds.push({ page: pageIndex(), top, bottom: cy });
+  /** Vertical column rules for one horizontal band [top, top + h]. */
+  const columnRules = (top, h) => {
+    doc.save().lineWidth(0.4).strokeColor("#e6e9ec");
+    for (let i = 0; i <= widths.length; i++) {
+      doc.moveTo(xOf(i), top).lineTo(xOf(i), top + h).stroke();
+    }
+    doc.restore();
   };
 
   drawHeader();
+  columnRules(y, headerH);
 
   rows.forEach((row, ri) => {
     const h = rowHeight(row, size);
     if (cy + h > bottom) {
-      recordEnd(pageTop);
       doc.addPage();
       cy = MARGIN.top;
-      pageTop = MARGIN.top;
-      if (repeatHeader) drawHeader();
+      if (repeatHeader) {
+        drawHeader();
+        columnRules(cy - headerH, headerH);
+      }
     }
     if (zebra && ri % 2 === 1) doc.save().rect(x, cy, totalW, h).fill("#f7f9fb").restore();
     row.forEach((cell, i) => drawCell(cell, xOf(i), cy + padY, widths[i], size, false));
+    columnRules(cy, h);
     cy += h;
     hr(doc, cy, { color: COLOR.rule, width: 0.45, x, w: totalW });
   });
-  recordEnd(pageTop);
-
-  // vertical rules, drawn page by page so a table that breaks across a page
-  // never draws a column past its last row
-  doc.save().lineWidth(0.4).strokeColor("#e6e9ec");
-  if (pageEnds.length === 1) {
-    for (let i = 0; i <= widths.length; i++) {
-      doc.moveTo(xOf(i), y).lineTo(xOf(i), cy).stroke();
-    }
-  } else {
-    pageEnds.forEach((end, pi) => {
-      const start = pi === 0 ? y : end.top;
-      doc.switchToPage(end.page);
-      for (let i = 0; i <= widths.length; i++) {
-        doc.moveTo(xOf(i), start).lineTo(xOf(i), end.bottom).stroke();
-      }
-    });
-  }
-  doc.restore();
 
   return cy;
 }

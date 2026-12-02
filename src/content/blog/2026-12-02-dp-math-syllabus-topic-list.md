@@ -100,7 +100,7 @@ AI HL adds 39 sub-topics, almost half of them in geometry and trigonometry — w
 | AI SL | 150 | 90 min, 80 marks, technology | 90 min, 80 marks, technology | — |
 | AI HL | 240 | 120 min, 110 marks, technology | 120 min, 110 marks, technology | 75 min, 55 marks |
 
-The 150 and 240 hours both include 30 hours for the exploration, the internal assessment. The exploration is worth a further 20 marks in every course.
+The 150 and 240 hours both include 30 hours for the exploration, the internal assessment, which is worth a further 20 marks in every course.
 
 "Technology" in these guides means a graphic display calculator: it is banned in AA Paper 1, required in AA Paper 2, and required throughout AI.
 

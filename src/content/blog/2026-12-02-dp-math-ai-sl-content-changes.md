@@ -72,10 +72,10 @@ The IB is explicit that **no new content has been added** to either mathematics 
 - SL and HL are graded against the same internal assessment criteria.
 - A **maximum word count** replaces a page count in the exploration.
 
-The paper time for SL is unchanged at 90 minutes each. The exploration remains worth 20 marks.
+The paper time for SL is unchanged at 90 minutes each. The exploration is still marked out of the same total as now; the criteria change, the weighting does not.
 
 ## Download
 
-The PDF at the top of this page lists every change in the report's tables, grouped as withdrawn, added and reworded. For the full picture, read it alongside the AA SL page and the transition timeline.
+The PDF at the top of this page is the AI SL sheet: every change that applies to AI SL, grouped as withdrawn, added and reworded. Rows the report marks as applying to both SL and HL appear on the HL sheet as well. For the full picture, read it alongside the AA SL page and the transition timeline.
 
 > Source: IB Diploma Programme, *DP mathematics: third curriculum review report* (IB, July 2026), pp. 13–16 and 17. Wording follows the report's tables; the grouping and commentary are ours.

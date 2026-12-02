@@ -14,7 +14,7 @@ const { activeNav } = Astro.props;
   <a id="skip-to-content" href="#main-content">Skip to content</a>
   <div class="nav-container">
     <div class="top-nav-wrap">
-      <a href="/" class="logo whitespace-nowrap">
+      <a href="/" class="logo">
         {
           LOGO_IMAGE.enable ? (
             <img
@@ -24,7 +24,16 @@ const { activeNav } = Astro.props;
               height={LOGO_IMAGE.height}
             />
           ) : (
-            SITE.title
+            <>
+              <img
+                class="logo__badge"
+                src="/favicon.svg"
+                alt=""
+                width="30"
+                height="30"
+              />
+              <span class="logo__word">{SITE.title}</span>
+            </>
           )
         }
       </a>
@@ -137,7 +146,13 @@ const { activeNav } = Astro.props;
     @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-8;
   }
   .logo {
-    @apply absolute py-1 text-xl font-semibold sm:static sm:text-2xl;
+    @apply absolute flex items-center gap-2.5 py-1 sm:static;
+  }
+  .logo__badge {
+    @apply block h-[30px] w-[30px] shrink-0;
+  }
+  .logo__word {
+    @apply font-serif text-lg font-bold leading-none tracking-tight text-skin-heading sm:text-xl;
   }
   .hamburger-menu {
     @apply self-end p-2 sm:hidden;
@@ -156,7 +171,7 @@ const { activeNav } = Astro.props;
     @apply col-span-2 flex items-center justify-center;
   }
   nav ul li a {
-    @apply w-full px-4 py-3 text-center font-medium hover:text-skin-accent sm:my-0 sm:px-2 sm:py-1;
+    @apply w-full px-4 py-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] hover:text-skin-accent sm:my-0 sm:px-1.5 sm:py-1;
   }
   nav ul li:nth-last-child(2) a {
     @apply w-auto;
@@ -165,8 +180,10 @@ const { activeNav } = Astro.props;
   nav ul li:nth-last-child(2) {
     @apply col-span-1;
   }
+  /* the current section is marked with a rule under it, not a wavy underline */
   nav a.active {
-    @apply underline decoration-wavy decoration-2 underline-offset-4;
+    @apply text-skin-heading underline decoration-solid decoration-1 underline-offset-[6px];
+    text-decoration-color: rgb(var(--color-heading) / 0.45);
   }
   nav a.active svg {
     @apply fill-skin-accent;

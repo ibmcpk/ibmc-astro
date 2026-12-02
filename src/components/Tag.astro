@@ -8,15 +8,11 @@ export interface Props {
 const { tag, tagName = tag, size = "sm" } = Astro.props;
 ---
 
-<li
-  class={`inline-block ${
-    size === "sm" ? "my-1 underline-offset-4" : "my-3 mx-1 underline-offset-8"
-  }`}
->
+<li class={`inline-block ${size === "sm" ? "my-1" : "mx-1 my-3"}`}>
   <a
     href={`/tags/${tag}/`}
     transition:name={tag}
-    class={`${size === "sm" ? "text-sm" : "text-lg"} pr-2 group`}
+    class={`${size === "sm" ? "text-[0.7rem]" : "text-sm"} group pr-2 font-mono uppercase tracking-[0.1em]`}
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -31,9 +27,9 @@ const { tag, tagName = tag, size = "sm" } = Astro.props;
 
 <style>
   a {
-    @apply relative underline decoration-dashed hover:-top-0.5 hover:text-skin-accent focus-visible:p-1;
+    @apply relative text-skin-muted hover:text-skin-accent focus-visible:p-1;
   }
   a svg {
-    @apply -mr-5 h-6 w-6 scale-95 text-skin-base opacity-80 group-hover:fill-skin-accent;
+    @apply -mr-5 h-6 w-6 scale-75 text-skin-muted opacity-60 group-hover:fill-skin-accent;
   }
 </style>

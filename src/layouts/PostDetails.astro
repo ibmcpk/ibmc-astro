@@ -57,7 +57,7 @@ const layoutProps = {
 <Layout {...layoutProps}>
   <Header />
 
-  <div class="mx-auto flex w-full max-w-3xl justify-start px-2">
+  <div class="mx-auto flex w-full max-w-3xl justify-start px-4">
     <button
       class="focus-outline mb-2 mt-8 flex hover:opacity-75"
       onclick="(() => (history.length === 1) ? window.location = '/' : history.back())()"
@@ -70,14 +70,20 @@ const layoutProps = {
     </button>
   </div>
   <main id="main-content">
-    <h1 transition:name={slugifyStr(title)} class="post-title">{title}</h1>
-    <Datetime
-      pubDatetime={pubDatetime}
-      modDatetime={modDatetime}
-      size="lg"
-      className="my-2"
-    />
-    <article id="article" role="article" class="prose mx-auto mt-8 max-w-3xl">
+    <header class="post-head">
+      <h1 transition:name={slugifyStr(title)} class="post-title">{title}</h1>
+      <Datetime
+        pubDatetime={pubDatetime}
+        modDatetime={modDatetime}
+        size="lg"
+        className="mt-3"
+      />
+    </header>
+    <article
+      id="article"
+      role="article"
+      class="prose mx-auto mt-8 max-w-measure"
+    >
       {
         /* Above the body: a reader who came for the printable file should not
            have to scroll nine screens of reference tables to find it. */
@@ -134,8 +140,12 @@ const layoutProps = {
   main {
     @apply mx-auto w-full max-w-3xl px-4 pb-12;
   }
+  /* the title and date sit in the reading column, above a hairline */
+  .post-head {
+    @apply mx-auto max-w-measure border-b border-skin-line pb-5;
+  }
   .post-title {
-    @apply text-2xl font-semibold text-skin-accent;
+    @apply font-serif text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] text-skin-heading sm:text-[2.15rem];
   }
 </style>
 

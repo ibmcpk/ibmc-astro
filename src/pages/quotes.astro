@@ -65,13 +65,13 @@ const description =
   }
 
   .kicker {
-    @apply mb-2 text-xs font-medium uppercase tracking-[0.18em];
-    color: rgb(var(--color-accent));
+    @apply mb-2 font-mono text-[0.66rem] uppercase tracking-[0.16em];
+    color: rgb(var(--color-muted));
   }
 
   .masthead h1 {
-    @apply text-4xl font-semibold sm:text-5xl;
-    letter-spacing: -0.02em;
+    @apply font-serif text-4xl font-bold sm:text-5xl;
+    letter-spacing: -0.025em;
   }
 
   /* One quote, given the whole width and a lot of air. */
@@ -81,7 +81,7 @@ const description =
 
   .display {
     @apply mt-4 border-l-2 pl-6 sm:pl-8;
-    border-color: rgb(var(--color-accent));
+    border-color: rgb(var(--color-heading) / 0.8);
   }
 
   .display p {
@@ -91,7 +91,7 @@ const description =
   }
 
   .display footer {
-    @apply mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm;
+    @apply mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1;
   }
 
   .attribution {
@@ -103,8 +103,8 @@ const description =
 
   .ref,
   .theme {
-    @apply text-xs;
-    color: rgb(var(--color-text-base) / 0.55);
+    @apply font-mono text-[0.64rem] uppercase tracking-[0.1em];
+    color: rgb(var(--color-muted));
   }
 
   .rule {
@@ -128,7 +128,7 @@ const description =
   }
 
   .wall__item p {
-    @apply text-[1.0625rem] leading-relaxed;
+    @apply text-[1.05rem] leading-[1.65];
     font-style: italic;
     text-wrap: pretty;
   }

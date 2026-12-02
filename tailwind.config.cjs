@@ -23,6 +23,8 @@ module.exports = {
           base: withOpacity("--color-text-base"),
           accent: withOpacity("--color-accent"),
           inverted: withOpacity("--color-fill"),
+          muted: withOpacity("--color-muted"),
+          heading: withOpacity("--color-heading"),
         },
       },
       backgroundColor: {
@@ -54,7 +56,18 @@ module.exports = {
         transparent: "transparent",
       },
       fontFamily: {
-        mono: ["IBM Plex Mono", "monospace"],
+        mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
+        serif: [
+          "Libertinus Serif",
+          "Iowan Old Style",
+          "Palatino",
+          "Georgia",
+          "serif",
+        ],
+      },
+      maxWidth: {
+        // the reading measure: ~68 characters at the body size
+        measure: "34rem",
       },
 
       typography: {

@@ -19,14 +19,14 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
 
   const headerProps = {
     style: { viewTransitionName: slugifyStr(title) },
-    className: "text-lg font-medium decoration-dashed hover:underline",
+    className: "font-serif text-lg font-bold leading-snug tracking-tight",
   };
 
   return (
-    <li className="my-6">
+    <li className="my-7">
       <a
         href={href}
-        className="inline-block text-lg font-medium text-skin-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
+        className="group inline-block text-skin-heading underline-offset-4 hover:underline hover:decoration-solid focus-visible:no-underline"
       >
         {secHeading ? (
           <h2 {...headerProps}>{title}</h2>
@@ -35,7 +35,7 @@ export default function Card({ href, frontmatter, secHeading = true }: Props) {
         )}
       </a>
       <Datetime pubDatetime={pubDatetime} modDatetime={modDatetime} />
-      <p>{description}</p>
+      <p className="mt-1 leading-relaxed text-skin-base/85">{description}</p>
     </li>
   );
 }

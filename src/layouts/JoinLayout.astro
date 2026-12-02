@@ -18,9 +18,13 @@ const { frontmatter } = Astro.props;
 <Layout title={`${frontmatter.title} | ${SITE.title}`}>
   <Header activeNav="join" />
   <Breadcrumbs />
-  <main id="main-content">
-    <section id="join" class="prose mb-28 max-w-3xl prose-img:border-0">
-      <h1 class="text-2xl tracking-wider sm:text-3xl">{frontmatter.title}</h1>
+  <main id="main-content" class="page">
+    <section id="join" class="prose mb-28 prose-img:border-0">
+      <h1
+        class="text-[1.75rem] font-bold tracking-[-0.02em] text-skin-heading sm:text-[2.1rem]"
+      >
+        {frontmatter.title}
+      </h1>
 
       <p>Both forms open in a new tab and take about a minute to complete.</p>
 
@@ -44,6 +48,14 @@ const { frontmatter } = Astro.props;
   </main>
   <Footer />
 </Layout>
+
+<style>
+  /* the page column matches the breadcrumb strip above it, otherwise the
+     heading sits a few pixels left of its own trail */
+  .page {
+    @apply w-full pb-4;
+  }
+</style>
 
 <style is:global>
   /* Call-to-action buttons for the two Tally forms (URLs live in src/config.ts). */

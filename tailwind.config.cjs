@@ -66,8 +66,8 @@ module.exports = {
         ],
       },
       maxWidth: {
-        // the reading measure: ~68 characters at the body size
-        measure: "34rem",
+        // the reading measure: ~72 characters at 19px
+        measure: "38rem",
       },
 
       typography: {

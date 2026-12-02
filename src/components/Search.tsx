@@ -48,8 +48,10 @@ export default function SearchBar({ searchList }: Props) {
     const searchStr = searchUrl.get("q");
     if (searchStr) setInputVal(searchStr);
 
-    // put focus cursor at the end of the string
+    // put the caret in the field (at the end of any query) so the reader can
+    // type straight away rather than hunting for the box
     setTimeout(function () {
+      inputRef.current?.focus();
       inputRef.current!.selectionStart = inputRef.current!.selectionEnd =
         searchStr?.length || 0;
     }, 50);
@@ -83,7 +85,7 @@ export default function SearchBar({ searchList }: Props) {
           <span className="sr-only">Search</span>
         </span>
         <input
-          className="block w-full rounded border border-skin-fill border-opacity-40 bg-skin-fill py-3 pl-10 pr-3 placeholder:italic placeholder:text-opacity-75 focus:border-skin-accent focus:outline-none"
+          className="block w-full rounded border border-skin-line bg-skin-card/40 py-3 pl-10 pr-3 text-[1.0625rem] placeholder:italic placeholder:text-skin-muted focus:border-skin-accent focus:outline-none focus:ring-1 focus:ring-skin-accent"
           placeholder="Search for anything..."
           type="text"
           name="search"

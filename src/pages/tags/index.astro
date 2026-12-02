@@ -11,14 +11,87 @@ import { SITE } from "@config";
 const posts = await getCollection("blog");
 
 let tags = getUniqueTags(posts);
+
+/**
+ * Tags answer three different questions, so they are grouped rather than
+ * listed alphabetically: which programme, which subject, and what kind of
+ * resource it is. The groups are a reading aid only — the tag URLs themselves
+ * are unchanged.
+ */
+const PROGRAMMES = ["MYP", "IBDP", "SAT"];
+const SUBJECTS = [
+  "Math",
+  "Math AI",
+  "Math AA",
+  "Sciences",
+  "Physics",
+  "Chemistry",
+  "Biology",
+];
+const TYPES = [
+  "Topic list",
+  "eAssessments",
+  "Formula booklet",
+  "Formula sheet",
+  "Data booklet",
+  "iA",
+  "Exam prep",
+  "Safety",
+  "Vocabulary",
+  "Apps",
+];
+
+const byName = new Map(tags.map(t => [t.tagName, t]));
+const pick = (names: string[]) =>
+  names
+    .map(n => byName.get(n))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+const groups = [
+  {
+    title: "Programme",
+    note: "The qualification the resource is written for.",
+    tags: pick(PROGRAMMES),
+  },
+  {
+    title: "Subject",
+    note: "Math AI and Math AA are the two DP mathematics courses; Sciences covers all three MYP sciences.",
+    tags: pick(SUBJECTS),
+  },
+  {
+    title: "Type",
+    note: "A syllabus topic list, a formula or data booklet, internal assessment support, an exam, and so on.",
+    tags: pick(TYPES),
+  },
+  {
+    title: "Other",
+    note: "Anything that does not fit the three groups above.",
+    tags: tags.filter(
+      t => ![...PROGRAMMES, ...SUBJECTS, ...TYPES].includes(t.tagName)
+    ),
+  },
+].filter(g => g.tags.length > 0);
 ---
 
 <Layout title={`Tags | ${SITE.title}`}>
   <Header activeNav="tags" />
-  <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
-    <ul>
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} size="lg" />)}
-    </ul>
+  <Main
+    pageTitle="Tags"
+    pageDesc="Every tag used on the site, grouped by what it tells you: the programme, the subject, and the kind of resource."
+  >
+    {
+      groups.map(g => (
+        <section class="mb-8">
+          <h2 class="mb-1 text-lg font-medium">{g.title}</h2>
+          <p class="mb-3 text-sm opacity-70">{g.note}</p>
+          <ul>
+            {g.tags.map(({ tag, tagName }) => (
+              <Tag {tag} {tagName} size="lg" />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </Main>
   <Footer />
 </Layout>

@@ -10,7 +10,6 @@ description: maps used for surface area and volume of a lake or reservoir using
   coordinates, area volume formulas
 tags:
   - iA
-  - Investigation
   - Math
 
 ---

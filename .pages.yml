@@ -32,14 +32,31 @@ content:
         }
       - {
           name: resource,
-          label: Downloadable PDF,
+          label: Download panel,
           type: object,
-          description: "Optional printable companion. Set href to a file in public/post-pdfs, plus a title and a one-line meta description.",
+          description: "One printable companion, or a list when the post carries several. Set href to a file in public/post-pdfs (or an official external URL with download set to false), plus a title and a one-line meta description."
           fields:
             [
-              { name: href, label: File path, type: string, required: true },
+              { name: href, label: File path or URL, type: string, required: true },
               { name: title, label: Panel title, type: string, required: true },
               { name: meta, label: Meta line, type: string },
+              { name: label, label: Badge label (default PDF), type: string },
+              { name: download, label: Download instead of opening in a new tab, type: boolean },
+            ],
+        }
+      - {
+          name: resourceList,
+          label: Download panel (several files),
+          type: object,
+          list: true,
+          description: "Use instead of a single download when the post offers more than one file, eg. all four DP maths topic lists. Leave the single download field empty in that case.",
+          fields:
+            [
+              { name: href, label: File path or URL, type: string, required: true },
+              { name: title, label: Panel title, type: string, required: true },
+              { name: meta, label: Meta line, type: string },
+              { name: label, label: Badge label (default PDF), type: string },
+              { name: download, label: Download instead of opening in a new tab, type: boolean },
             ],
         }
       - {

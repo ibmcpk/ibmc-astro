@@ -9,7 +9,6 @@ draft: false
 tags:
   - MYP
   - Math
-  - Circle theorems
 description: A quick revision sheet of the MYP circle theorem rules, from the perpendicular from the centre to angles subtended by the same arc.
 ---
 ![MYP circle theorem notes covering chord, semi-circle, tangent and same-arc angle rules](/post-img/circle-theorem.webp)

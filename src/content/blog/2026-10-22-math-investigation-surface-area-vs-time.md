@@ -8,7 +8,6 @@ featured: false
 draft: false
 tags:
   - iA
-  - Investigation
   - Math
 description: use surface area and time to run a math investigation
 ---

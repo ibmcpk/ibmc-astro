@@ -8,7 +8,6 @@ featured: true
 draft: false
 tags:
   - IBDP
-  - Checklist
   - iA
 description: ibdp math internal assessment (iA) checklist for each of the criteria
 ---

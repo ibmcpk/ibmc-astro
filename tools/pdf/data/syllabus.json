@@ -1,0 +1,811 @@
+{
+ "AA": [
+  {
+   "level": "SL",
+   "code": "1.1",
+   "title": "Operations with numbers in the form a × 10ᵏ"
+  },
+  {
+   "level": "SL",
+   "code": "1.2",
+   "title": "Arithmetic sequences and series"
+  },
+  {
+   "level": "SL",
+   "code": "1.3",
+   "title": "Geometric sequences and series"
+  },
+  {
+   "level": "SL",
+   "code": "1.4",
+   "title": "Financial applications of geometric sequences"
+  },
+  {
+   "level": "SL",
+   "code": "1.5",
+   "title": "Laws of exponents with integer exponents"
+  },
+  {
+   "level": "SL",
+   "code": "1.6",
+   "title": "Simple deductive proof, numerical and algebraic"
+  },
+  {
+   "level": "SL",
+   "code": "1.7",
+   "title": "Laws of exponents with rational exponents"
+  },
+  {
+   "level": "SL",
+   "code": "1.8",
+   "title": "Sum of infinite convergent geometric sequences"
+  },
+  {
+   "level": "SL",
+   "code": "1.9",
+   "title": "The binomial theorem"
+  },
+  {
+   "level": "AHL",
+   "code": "1.10",
+   "title": "Counting principles, including permutations"
+  },
+  {
+   "level": "AHL",
+   "code": "1.11",
+   "title": "Partial fractions"
+  },
+  {
+   "level": "AHL",
+   "code": "1.12",
+   "title": "Complex numbers: the number i, where i² = − 1"
+  },
+  {
+   "level": "AHL",
+   "code": "1.13",
+   "title": "Modulus–argument (polar) form"
+  },
+  {
+   "level": "AHL",
+   "code": "1.14",
+   "title": "Complex conjugate roots of quadratic"
+  },
+  {
+   "level": "AHL",
+   "code": "1.15",
+   "title": "Proof by mathematical induction"
+  },
+  {
+   "level": "AHL",
+   "code": "1.16",
+   "title": "Solutions of systems of linear equations"
+  },
+  {
+   "level": "SL",
+   "code": "2.1",
+   "title": "Different forms of the equation of a straight line"
+  },
+  {
+   "level": "SL",
+   "code": "2.2",
+   "title": "Concept of a function, domain, range and graph"
+  },
+  {
+   "level": "SL",
+   "code": "2.3",
+   "title": "The graph of a function"
+  },
+  {
+   "level": "SL",
+   "code": "2.4",
+   "title": "Determine key features of graphs"
+  },
+  {
+   "level": "SL",
+   "code": "2.5",
+   "title": "Composite functions"
+  },
+  {
+   "level": "SL",
+   "code": "2.6",
+   "title": "The quadratic function f (x) = ax² + bx + c"
+  },
+  {
+   "level": "SL",
+   "code": "2.7",
+   "title": "Solution of quadratic equations and inequalities"
+  },
+  {
+   "level": "SL",
+   "code": "2.8",
+   "title": "The reciprocal function f (x) = 1 x , x ≠ 0: its graph"
+  },
+  {
+   "level": "SL",
+   "code": "2.9",
+   "title": "Exponential functions and their graphs"
+  },
+  {
+   "level": "SL",
+   "code": "2.10",
+   "title": "Solving equations, both graphically and analytically"
+  },
+  {
+   "level": "SL",
+   "code": "2.11",
+   "title": "Transformations of graphs"
+  },
+  {
+   "level": "AHL",
+   "code": "2.12",
+   "title": "Polynomial functions, their graphs and equations"
+  },
+  {
+   "level": "AHL",
+   "code": "2.13",
+   "title": "Rational functions of the form"
+  },
+  {
+   "level": "AHL",
+   "code": "2.14",
+   "title": "Odd and even functions"
+  },
+  {
+   "level": "AHL",
+   "code": "2.15",
+   "title": "Solutions of g(x) ≥ f (x), both graphically"
+  },
+  {
+   "level": "AHL",
+   "code": "2.16",
+   "title": "The graphs of the functions, y = | f (x)|"
+  },
+  {
+   "level": "SL",
+   "code": "3.1",
+   "title": "The distance between two points in three"
+  },
+  {
+   "level": "SL",
+   "code": "3.2",
+   "title": "Use of sine, cosine and tangent ratios to find"
+  },
+  {
+   "level": "SL",
+   "code": "3.3",
+   "title": "Applications of right and non-right angled"
+  },
+  {
+   "level": "SL",
+   "code": "3.4",
+   "title": "The circle: radian measure of angles"
+  },
+  {
+   "level": "SL",
+   "code": "3.5",
+   "title": "Definition of cosθ , sinθ in terms of the unit circle"
+  },
+  {
+   "level": "SL",
+   "code": "3.6",
+   "title": "The Pythagorean identity cos²θ + sin²θ = 1"
+  },
+  {
+   "level": "SL",
+   "code": "3.7",
+   "title": "The circular functions sinx, cosx, and tanx"
+  },
+  {
+   "level": "SL",
+   "code": "3.8",
+   "title": "Solving trigonometric equations in a finite interval"
+  },
+  {
+   "level": "AHL",
+   "code": "3.9",
+   "title": "Definition of the reciprocal trigonometric ratios secθ"
+  },
+  {
+   "level": "AHL",
+   "code": "3.10",
+   "title": "Compound angle identities"
+  },
+  {
+   "level": "AHL",
+   "code": "3.11",
+   "title": "Relationships between trigonometric functions"
+  },
+  {
+   "level": "AHL",
+   "code": "3.12",
+   "title": "Concept of a vector"
+  },
+  {
+   "level": "AHL",
+   "code": "3.13",
+   "title": "The definition of the scalar product of two vectors"
+  },
+  {
+   "level": "AHL",
+   "code": "3.14",
+   "title": "Vector equation of a line in two and three"
+  },
+  {
+   "level": "AHL",
+   "code": "3.15",
+   "title": "Coincident, parallel, intersecting and skew lines"
+  },
+  {
+   "level": "AHL",
+   "code": "3.16",
+   "title": "The definition of the vector product of two vectors"
+  },
+  {
+   "level": "AHL",
+   "code": "3.17",
+   "title": "Vector equations of a plane"
+  },
+  {
+   "level": "AHL",
+   "code": "3.18",
+   "title": "Intersections of: a line with a plane"
+  },
+  {
+   "level": "SL",
+   "code": "4.1",
+   "title": "Concepts of population, sample, random sample"
+  },
+  {
+   "level": "SL",
+   "code": "4.2",
+   "title": "Presentation of data (discrete and continuous)"
+  },
+  {
+   "level": "SL",
+   "code": "4.3",
+   "title": "Measures of central tendency mean, median"
+  },
+  {
+   "level": "SL",
+   "code": "4.4",
+   "title": "Linear correlation of bivariate data"
+  },
+  {
+   "level": "SL",
+   "code": "4.5",
+   "title": "Concepts of trial, outcome, equally likely outcomes"
+  },
+  {
+   "level": "SL",
+   "code": "4.6",
+   "title": "Use of Venn diagrams, tree diagrams, sample space"
+  },
+  {
+   "level": "SL",
+   "code": "4.7",
+   "title": "Concept of discrete random variables"
+  },
+  {
+   "level": "SL",
+   "code": "4.8",
+   "title": "Binomial distribution"
+  },
+  {
+   "level": "SL",
+   "code": "4.9",
+   "title": "The normal distribution and curve"
+  },
+  {
+   "level": "SL",
+   "code": "4.10",
+   "title": "Equation of the regression line of x on y"
+  },
+  {
+   "level": "SL",
+   "code": "4.11",
+   "title": "Formal definition and use of the formulae"
+  },
+  {
+   "level": "SL",
+   "code": "4.12",
+   "title": "Standardization of normal variables (z- values)"
+  },
+  {
+   "level": "AHL",
+   "code": "4.13",
+   "title": "Use of Bayes’ theorem for a maximum of three events"
+  },
+  {
+   "level": "AHL",
+   "code": "4.14",
+   "title": "Variance of a discrete random variable"
+  },
+  {
+   "level": "SL",
+   "code": "5.1",
+   "title": "Introduction to the concept of a limit"
+  },
+  {
+   "level": "SL",
+   "code": "5.2",
+   "title": "Increasing and decreasing functions"
+  },
+  {
+   "level": "SL",
+   "code": "5.3",
+   "title": "Derivative of f (x) = axn is f ′(x) = anxn − 1, n ∈ ℤ"
+  },
+  {
+   "level": "SL",
+   "code": "5.4",
+   "title": "Tangents and normals at a given point"
+  },
+  {
+   "level": "SL",
+   "code": "5.5",
+   "title": "Introduction to integration as anti-differentiation"
+  },
+  {
+   "level": "SL",
+   "code": "5.6",
+   "title": "Derivative of xⁿ (n ∈ ℚ), sin x, cos x, eˣ and ln x"
+  },
+  {
+   "level": "SL",
+   "code": "5.7",
+   "title": "The second derivative"
+  },
+  {
+   "level": "SL",
+   "code": "5.8",
+   "title": "Local maximum and minimum points"
+  },
+  {
+   "level": "SL",
+   "code": "5.9",
+   "title": "Kinematic problems involving displacement s"
+  },
+  {
+   "level": "SL",
+   "code": "5.10",
+   "title": "Indefinite integral of xⁿ, sin x, cos x, 1/x and eˣ"
+  },
+  {
+   "level": "SL",
+   "code": "5.11",
+   "title": "Definite integrals, including analytical approach"
+  },
+  {
+   "level": "AHL",
+   "code": "5.12",
+   "title": "Informal understanding of continuity"
+  },
+  {
+   "level": "AHL",
+   "code": "5.13",
+   "title": "The evaluation of limits of the form 0/0 and ∞/∞"
+  },
+  {
+   "level": "AHL",
+   "code": "5.14",
+   "title": "Implicit differentiation"
+  },
+  {
+   "level": "AHL",
+   "code": "5.15",
+   "title": "Derivatives of tan x, sec x, cosec x, cot x, aˣ, logₐx"
+  },
+  {
+   "level": "AHL",
+   "code": "5.16",
+   "title": "Integration by substitution"
+  },
+  {
+   "level": "AHL",
+   "code": "5.17",
+   "title": "Area of the region enclosed by a curve and the y-axis"
+  },
+  {
+   "level": "AHL",
+   "code": "5.18",
+   "title": "First order differential equations"
+  },
+  {
+   "level": "AHL",
+   "code": "5.19",
+   "title": "Maclaurin series to obtain expansions"
+  }
+ ],
+ "AI": [
+  {
+   "level": "SL",
+   "code": "1.1",
+   "title": "Operations with numbers in the form a × 10ᵏ"
+  },
+  {
+   "level": "SL",
+   "code": "1.2",
+   "title": "Arithmetic sequences and series"
+  },
+  {
+   "level": "SL",
+   "code": "1.3",
+   "title": "Geometric sequences and series"
+  },
+  {
+   "level": "SL",
+   "code": "1.4",
+   "title": "Financial applications of geometric sequences and series"
+  },
+  {
+   "level": "SL",
+   "code": "1.5",
+   "title": "Laws of exponents with integer exponents"
+  },
+  {
+   "level": "SL",
+   "code": "1.6",
+   "title": "Approximation: decimal places, significant figures"
+  },
+  {
+   "level": "SL",
+   "code": "1.7",
+   "title": "Amortization and annuities using technology"
+  },
+  {
+   "level": "SL",
+   "code": "1.8",
+   "title": "Use technology to solve"
+  },
+  {
+   "level": "AHL",
+   "code": "1.9",
+   "title": "Laws of logarithms"
+  },
+  {
+   "level": "AHL",
+   "code": "1.10",
+   "title": "Simplifying expressions, both numerically"
+  },
+  {
+   "level": "AHL",
+   "code": "1.11",
+   "title": "The sum of infinite geometric sequences"
+  },
+  {
+   "level": "AHL",
+   "code": "1.12",
+   "title": "Complex numbers: the number i such that i² = − 1"
+  },
+  {
+   "level": "AHL",
+   "code": "1.13",
+   "title": "Modulus–argument (polar) form"
+  },
+  {
+   "level": "AHL",
+   "code": "1.14",
+   "title": "Definition of a matrix: the terms element, row"
+  },
+  {
+   "level": "AHL",
+   "code": "1.15",
+   "title": "Eigenvalues and eigenvectors"
+  },
+  {
+   "level": "SL",
+   "code": "2.1",
+   "title": "Different forms of the equation of a straight line"
+  },
+  {
+   "level": "SL",
+   "code": "2.2",
+   "title": "Concept of a function, domain, range and graph"
+  },
+  {
+   "level": "SL",
+   "code": "2.3",
+   "title": "The graph of a function"
+  },
+  {
+   "level": "SL",
+   "code": "2.4",
+   "title": "Determine key features of graphs"
+  },
+  {
+   "level": "SL",
+   "code": "2.5",
+   "title": "Modelling with the following functions"
+  },
+  {
+   "level": "SL",
+   "code": "2.6",
+   "title": "Modelling skills"
+  },
+  {
+   "level": "AHL",
+   "code": "2.7",
+   "title": "Composite functions in context"
+  },
+  {
+   "level": "AHL",
+   "code": "2.8",
+   "title": "Transformations of graphs"
+  },
+  {
+   "level": "AHL",
+   "code": "2.9",
+   "title": "In addition to the models covered in the SL content"
+  },
+  {
+   "level": "AHL",
+   "code": "2.10",
+   "title": "Scaling very large or small numbers using"
+  },
+  {
+   "level": "SL",
+   "code": "3.1",
+   "title": "The distance between two points in three"
+  },
+  {
+   "level": "SL",
+   "code": "3.2",
+   "title": "Use of sine, cosine and tangent ratios to find"
+  },
+  {
+   "level": "SL",
+   "code": "3.3",
+   "title": "Applications of right and non-right angled"
+  },
+  {
+   "level": "SL",
+   "code": "3.4",
+   "title": "The circle: length of an arc"
+  },
+  {
+   "level": "SL",
+   "code": "3.5",
+   "title": "Equations of perpendicular bisectors"
+  },
+  {
+   "level": "SL",
+   "code": "3.6",
+   "title": "Voronoi diagrams: sites, vertices, edges, cells"
+  },
+  {
+   "level": "AHL",
+   "code": "3.7",
+   "title": "The definition of a radian and conversion between"
+  },
+  {
+   "level": "AHL",
+   "code": "3.8",
+   "title": "The definitions of cosθ and sinθ in terms of the unit"
+  },
+  {
+   "level": "AHL",
+   "code": "3.9",
+   "title": "Geometric transformations of points in two"
+  },
+  {
+   "level": "AHL",
+   "code": "3.10",
+   "title": "Concept of a vector and a scalar"
+  },
+  {
+   "level": "AHL",
+   "code": "3.11",
+   "title": "Vector equation of a line in two and three"
+  },
+  {
+   "level": "AHL",
+   "code": "3.12",
+   "title": "Vector applications to kinematics"
+  },
+  {
+   "level": "AHL",
+   "code": "3.13",
+   "title": "Definition and calculation of the scalar product"
+  },
+  {
+   "level": "AHL",
+   "code": "3.14",
+   "title": "Graph theory: Graphs, vertices, edges, adjacent"
+  },
+  {
+   "level": "AHL",
+   "code": "3.15",
+   "title": "Adjacency matrices"
+  },
+  {
+   "level": "AHL",
+   "code": "3.16",
+   "title": "Tree and cycle algorithms with undirected graphs"
+  },
+  {
+   "level": "SL",
+   "code": "4.1",
+   "title": "Concepts of population, sample, random sample"
+  },
+  {
+   "level": "SL",
+   "code": "4.2",
+   "title": "Presentation of data (discrete and continuous)"
+  },
+  {
+   "level": "SL",
+   "code": "4.3",
+   "title": "Measures of central tendency mean, median"
+  },
+  {
+   "level": "SL",
+   "code": "4.4",
+   "title": "Linear correlation of bivariate data"
+  },
+  {
+   "level": "SL",
+   "code": "4.5",
+   "title": "Concepts of trial, outcome, equally likely outcomes"
+  },
+  {
+   "level": "SL",
+   "code": "4.6",
+   "title": "Use of Venn diagrams, tree diagrams, sample space"
+  },
+  {
+   "level": "SL",
+   "code": "4.7",
+   "title": "Concept of discrete random variables"
+  },
+  {
+   "level": "SL",
+   "code": "4.8",
+   "title": "Binomial distribution"
+  },
+  {
+   "level": "SL",
+   "code": "4.9",
+   "title": "The normal distribution and curve"
+  },
+  {
+   "level": "SL",
+   "code": "4.10",
+   "title": "Spearman’s rank correlation coefficient, rs"
+  },
+  {
+   "level": "SL",
+   "code": "4.11",
+   "title": "Formulation of null and alternative hypotheses"
+  },
+  {
+   "level": "AHL",
+   "code": "4.12",
+   "title": "Design of valid data collection methods, such as"
+  },
+  {
+   "level": "AHL",
+   "code": "4.13",
+   "title": "Regression with non-linear functions"
+  },
+  {
+   "level": "AHL",
+   "code": "4.14",
+   "title": "Linear transformation of a single random variable"
+  },
+  {
+   "level": "AHL",
+   "code": "4.15",
+   "title": "A linear combination of n independent normal"
+  },
+  {
+   "level": "AHL",
+   "code": "4.16",
+   "title": "Confidence intervals for the mean of a normal"
+  },
+  {
+   "level": "AHL",
+   "code": "4.17",
+   "title": "Poisson distribution, its mean and variance"
+  },
+  {
+   "level": "AHL",
+   "code": "4.18",
+   "title": "Critical values and critical regions"
+  },
+  {
+   "level": "AHL",
+   "code": "4.19",
+   "title": "Transition matrices"
+  },
+  {
+   "level": "SL",
+   "code": "5.1",
+   "title": "Introduction to the concept of a limit"
+  },
+  {
+   "level": "SL",
+   "code": "5.2",
+   "title": "Increasing and decreasing functions"
+  },
+  {
+   "level": "SL",
+   "code": "5.3",
+   "title": "Derivative of f (x) = axn is f ′(x) = anxn − 1, n ∈ ℤ"
+  },
+  {
+   "level": "SL",
+   "code": "5.4",
+   "title": "Tangents and normals at a given point"
+  },
+  {
+   "level": "SL",
+   "code": "5.5",
+   "title": "Introduction to integration as anti-differentiation"
+  },
+  {
+   "level": "SL",
+   "code": "5.6",
+   "title": "Values of x where the gradient of a curve is zero"
+  },
+  {
+   "level": "SL",
+   "code": "5.7",
+   "title": "Optimisation problems in context"
+  },
+  {
+   "level": "SL",
+   "code": "5.8",
+   "title": "Approximating areas using the trapezoidal rule"
+  },
+  {
+   "level": "AHL",
+   "code": "5.9",
+   "title": "The derivatives of sin x , cos x , tan x , ex , ln x , xn"
+  },
+  {
+   "level": "AHL",
+   "code": "5.10",
+   "title": "The second derivative"
+  },
+  {
+   "level": "AHL",
+   "code": "5.11",
+   "title": "Definite and indefinite integration of xn"
+  },
+  {
+   "level": "AHL",
+   "code": "5.12",
+   "title": "Area of the region enclosed by a curve and the x"
+  },
+  {
+   "level": "AHL",
+   "code": "5.13",
+   "title": "Kinematic problems involving displacement s"
+  },
+  {
+   "level": "AHL",
+   "code": "5.14",
+   "title": "Setting up a model/differential equation from"
+  },
+  {
+   "level": "AHL",
+   "code": "5.15",
+   "title": "Slope fields and their diagrams"
+  },
+  {
+   "level": "AHL",
+   "code": "5.16",
+   "title": "Euler’s method for finding the approximate solution"
+  },
+  {
+   "level": "AHL",
+   "code": "5.17",
+   "title": "Phase portrait for the solutions of coupled"
+  },
+  {
+   "level": "AHL",
+   "code": "5.18",
+   "title": "Solutions of second-order differential equations by Euler’s method"
+  }
+ ]
+}

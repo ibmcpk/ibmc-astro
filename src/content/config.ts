@@ -1,6 +1,16 @@
 import { SITE } from "@config";
 import { defineCollection, z } from "astro:content";
 
+/** A printable companion file, or an external link when `download: false`. */
+const resourceLink = () =>
+  z.object({
+    href: z.string(),
+    title: z.string(),
+    meta: z.string().optional(),
+    label: z.string().optional(),
+    download: z.boolean().optional(),
+  });
+
 const blog = defineCollection({
   type: "content",
   schema: ({ image }) =>
@@ -23,14 +33,17 @@ const blog = defineCollection({
         .optional(),
       description: z.string(),
       canonicalURL: z.string().optional(),
-      /** Printable companion file, offered at the end of a resource post. */
+      /**
+       * Printable companion file(s), offered above the body of a resource post.
+       * One link, or an array when the post carries several files (eg. all four
+       * DP maths topic lists). `download: false` marks an external link, which
+       * opens in a new tab instead of being fetched.
+       */
       resource: z
-        .object({
-          href: z.string(),
-          title: z.string(),
-          meta: z.string().optional(),
-        })
+        .union([resourceLink(), z.array(resourceLink()).min(1)])
         .optional(),
+      /** The same panel as a list, for the CMS field that holds several files. */
+      resourceList: z.array(resourceLink()).min(1).optional(),
     }),
 });
 

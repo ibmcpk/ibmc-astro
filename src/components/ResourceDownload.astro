@@ -1,44 +1,118 @@
 ---
-export interface Props {
+export interface ResourceItem {
   href: string;
   title: string;
   meta?: string;
   label?: string;
+  download?: boolean;
+  lang?: string;
 }
 
-const { href, title, meta = "A4 PDF · ibmc.pk", label = "PDF" } = Astro.props;
+export interface Props {
+  /** A single item, or several when one post carries more than one file. */
+  items?: ResourceItem[];
+  href?: string;
+  title?: string;
+  meta?: string;
+  label?: string;
+  download?: boolean;
+  /** Heading above the list, shown only when there is more than one item. */
+  heading?: string;
+}
+
+const {
+  items,
+  href,
+  title,
+  meta = "A4 PDF · ibmc.pk",
+  label = "PDF",
+  download = true,
+  heading = "Download",
+} = Astro.props;
+
+const all: ResourceItem[] = items?.length
+  ? items
+  : href && title
+    ? [{ href, title, meta, label, download }]
+    : [];
+
+const many = all.length > 1;
 ---
 
-<aside class="resource-download" aria-label="Download this resource">
-  <a href={href} download class="resource-download__link">
-    <span class="resource-download__badge" aria-hidden="true">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        width="20"
-        height="20"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 3v12"></path>
-        <path d="m7 11 5 5 5-5"></path>
-        <path d="M4 20h16"></path>
-      </svg>
-      <span class="resource-download__label">{label}</span>
-    </span>
-    <span class="resource-download__text">
-      <span class="resource-download__title">{title}</span>
-      <span class="resource-download__meta">{meta}</span>
-    </span>
-  </a>
-</aside>
+{
+  all.length > 0 && (
+    <aside class="resource-download" aria-label="Download this resource">
+      {many && <p class="resource-download__heading">{heading}</p>}
+      <ul class="resource-download__list">
+        {all.map(item => (
+          <li>
+            <a
+              href={item.href}
+              download={item.download === false ? undefined : true}
+              rel={item.download === false ? "noopener" : undefined}
+              target={item.download === false ? "_blank" : undefined}
+              hreflang={item.lang}
+              class="resource-download__link"
+            >
+              <span class="resource-download__badge" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12" />
+                  <path d="m7 11 5 5 5-5" />
+                  <path d="M4 20h16" />
+                </svg>
+                <span class="resource-download__label">
+                  {item.label ?? label}
+                </span>
+              </span>
+              <span class="resource-download__text">
+                <span class="resource-download__title">{item.title}</span>
+                {item.meta && (
+                  <span class="resource-download__meta">{item.meta}</span>
+                )}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
 
 <style>
   .resource-download {
     margin: 0.35rem 0 1.9rem;
+  }
+
+  .resource-download__heading {
+    margin: 0 0 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--color-text-base) / 0.6);
+  }
+
+  .resource-download__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .resource-download__list li {
+    margin: 0;
   }
 
   .resource-download__link {

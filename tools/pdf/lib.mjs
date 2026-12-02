@@ -7,10 +7,21 @@
  * colour, hairlines, and PT Sans throughout.
  */
 import PDFDocument from "pdfkit";
+import fontkit from "fontkit";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+
+/** Codepoints PT Sans can draw; anything else is set in Libertinus Serif. */
+let LATIN_CMAP = null;
+function latinHas(ch) {
+  if (!LATIN_CMAP) {
+    const f = fontkit.openSync(path.join(HERE, "fonts", "PT_Sans-Web-Regular.ttf"));
+    LATIN_CMAP = f.characterSet;
+  }
+  return LATIN_CMAP.includes(ch.codePointAt(0));
+}
 const FONT_DIR = path.join(HERE, "fonts");
 
 export const PAGE = { width: 595.28, height: 841.89 };
@@ -27,26 +38,31 @@ export const COLOR = {
   wash: "#f4f6f8",
 };
 
-const SERIF_FALLBACK = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
+
 
 const SYMBOLS = {
-  rho: "ρ",
-  lambda: "λ",
-  mu: "μ",
-  Delta: "Δ",
-  Omega: "Ω",
-  pi: "π",
-  times: "×",
-  cdot: "·",
-  div: "÷",
-  deg: "°",
-  le: "≤",
-  ge: "≥",
-  pm: "±",
-  approx: "≈",
-  minus: "−",
-  emdash: "—",
-  endash: "–",
+  // Greek
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε",
+  zeta: "ζ", eta: "η", theta: "θ", iota: "ι", kappa: "κ", lambda: "λ", mu: "μ",
+  nu: "ν", xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", upsilon: "υ",
+  phi: "φ", chi: "χ", psi: "ψ", omega: "ω",
+  Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π",
+  Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω",
+  // operators and relations
+  times: "×", cdot: "·", div: "÷", pm: "±", mp: "∓",
+  le: "≤", ge: "≥", neq: "≠", approx: "≈", equiv: "≡", sim: "∼",
+  propto: "∝", infty: "∞", partial: "∂", nabla: "∇",
+  rightarrow: "→", to: "→", leftarrow: "←", Rightarrow: "⇒", Leftarrow: "⇐",
+  Leftrightarrow: "⇔", leftrightarrow: "↔",
+  in: "∈", notin: "∉", cup: "∪", cap: "∩", subset: "⊂", subseteq: "⊆",
+  emptyset: "∅", forall: "∀", exists: "∃", therefore: "∴",
+  int: "∫", sum: "∑", prod: "∏", sqrt: "√", angle: "∠", perp: "⊥",
+  parallel: "∥", degree: "°", prime: "′", mid: "|", vert: "|",
+  // number sets
+  mathbbR: "ℝ", mathbbN: "ℕ", mathbbZ: "ℤ", mathbbQ: "ℚ", mathbbC: "ℂ",
+  mathbbP: "ℙ", mathbbE: "𝔼",
+  // dashes and marks
+  emdash: "—", endash: "–", minus: "−", ldots: "…", dots: "…",
 };
 
 const GLYPH_CACHE = new Map();
@@ -97,7 +113,13 @@ export function createDoc({ title, subject, keywords, quotes }) {
   doc.registerFont("bold", path.join(FONT_DIR, "PT_Sans-Web-Bold.ttf"));
   doc.registerFont("italic", path.join(FONT_DIR, "PT_Sans-Web-Italic.ttf"));
   doc.registerFont("bolditalic", path.join(FONT_DIR, "PT_Sans-Web-BoldItalic.ttf"));
-  doc.registerFont("fallback", SERIF_FALLBACK);
+  // Libertinus Serif carries the full maths inventory (Greek, ∫ ∑ √ ∈ ℕ ℚ ⇒),
+  // which PT Sans does not, so expressions are set in it rather than patched.
+  doc.registerFont("math", path.join(FONT_DIR, "LibertinusSerif-Regular.ttf"));
+  doc.registerFont("mathitalic", path.join(FONT_DIR, "LibertinusSerif-Italic.ttf"));
+  doc.registerFont("mathbold", path.join(FONT_DIR, "LibertinusSerif-Bold.ttf"));
+  doc.registerFont("mathbolditalic", path.join(FONT_DIR, "LibertinusSerif-BoldItalic.ttf"));
+  doc.registerFont("fallback", path.join(FONT_DIR, "LibertinusSerif-Regular.ttf"));
 
   doc._meta = { title, quotes: quotes ?? [] };
   doc._pageStart = true;
@@ -108,107 +130,258 @@ export function createDoc({ title, subject, keywords, quotes }) {
 /* ------------------------------------------------------------------ *
  * Inline maths
  *
- * Source syntax:  _x  subscript      ^2  superscript      \rho  symbol
- * Latin letters are set in italic, digits and operators upright.
+ * Syntax:  _x or _{..} subscript     ^2 or ^{..} superscript
+ *          \frac{a}{b}  \sqrt{x}  \mathbb{R}  \rho  \theta  \int  \le ...
+ *
+ * Everything is drawn in Libertinus Serif, because PT Sans has no Greek and no
+ * maths operators. Latin letters are italic, digits and operators upright.
  * ------------------------------------------------------------------ */
 
-const MATH_RE = /\\[a-zA-Z]+|[_^]\{[^}]*\}|\s+|./gu;
+const MATHBB = { R: "ℝ", N: "ℕ", Z: "ℤ", Q: "ℚ", C: "ℂ", P: "ℙ", E: "𝔼" };
+
+const TOKEN_RE = /\\mathbb\{[A-Za-z]\}|\\[a-zA-Z]+|\\.|[_^]|[{}]|\s+|./gsu;
 
 function classify(ch) {
   if (/[A-Za-z]/.test(ch)) return "var";
-  if (/[\u0370-\u03ff\u2200-\u22ff]/.test(ch)) return "var";
+  if (/[\u0370-\u03ff\u2100-\u214f\u1d400-\u1d7ff]/.test(ch)) return "var";
   return "op";
 }
 
-export function parseMath(src) {
-  const runs = [];
-  const push = (text, kind, shift = null) => {
-    if (!text) return;
-    const last = runs[runs.length - 1];
-    if (last && last.kind === kind && last.shift === shift) last.text += text;
-    else runs.push({ text, kind, shift });
-  };
-
-  let m;
-  while ((m = MATH_RE.exec(src))) {
-    const tok = m[0];
-    if (tok.startsWith("\\") && SYMBOLS[tok.slice(1)]) {
-      push(SYMBOLS[tok.slice(1)], "var");
-    } else if (tok.startsWith("\\")) {
-      push(tok.slice(1), "op");
-    } else if (/^[_^]\{/.test(tok)) {
-      push(tok.slice(2, -1), classify(tok.slice(2, -1)[0]) === "var" ? "var" : "op", tok[0] === "_" ? "sub" : "sup");
-    } else if (tok === " ") {
-      push(" ", "op");
-    } else {
-      push(tok, classify(tok));
-    }
-  }
-  return runs;
-}
-
-const SHIFT_SIZE = 0.72;
-
-function runFont(doc, kind, bold) {
-  doc.font(kind === "var" ? (bold ? "bolditalic" : "italic") : bold ? "bold" : "body");
-}
-
-/** Total width of an inline maths string at `size`. */
-export function mathWidth(doc, src, size = 8.8) {
-  let w = 0;
-  for (const run of parseMath(src)) {
-    const s = run.shift ? size * SHIFT_SIZE : size;
-    runFont(doc, run.kind, false);
-    doc.fontSize(s);
-    w += doc.widthOfString(run.text, { characterSpacing: 0 });
-  }
-  return w;
-}
-
-/** ρ, λ and ν are absent from PT Sans: borrow the DejaVu glyphs, sheared. */
-const FALLBACK_GLYPHS = new Set(["ρ", "λ", "ν"]);
-
-function drawFallbackGlyph(doc, ch, x, baseline, size, color) {
-  doc.save();
-  doc.transform(1, 0, -0.18, 1, 0.18 * baseline, 0);
-  doc.font("fallback").fontSize(size).fillColor(color).text(ch, x, baseline, { lineBreak: false, baseline: "alphabetic" });
-  doc.restore();
-  doc.font("fallback").fontSize(size).fillColor(color);
-  const w = doc.widthOfString(ch);
-  doc.font("body").fontSize(size);
-  return w;
+function tokenize(src) {
+  return src.match(TOKEN_RE) ?? [];
 }
 
 /**
- * Draw inline maths with `baseline` as the text baseline.
- * Letters are italic, digits and operators upright, and sub/superscripts are
- * drawn at 72% size nudged off the baseline.
+ * Recursive-descent parse into a node list:
+ *   run    { text, kind }
+ *   script { shift: 'sub'|'sup', nodes }
+ *   frac   { num, den }
+ *   sqrt   { nodes }
  */
-export function mathText(doc, src, x, baseline, { size = 8.8, color = COLOR.text } = {}) {
-  let cx = x;
-  for (const run of parseMath(src)) {
-    const s = run.shift ? size * SHIFT_SIZE : size;
-    const y = baseline + (run.shift === "sup" ? -size * 0.34 : run.shift === "sub" ? size * 0.18 : 0);
-    if (/[\u0370-\u03ff]/.test(run.text) && Array.from(run.text).some(c => FALLBACK_GLYPHS.has(c))) {
-      for (const ch of run.text) {
-        if (FALLBACK_GLYPHS.has(ch)) {
-          cx += drawFallbackGlyph(doc, ch, cx, y, s, color);
-        } else {
-          doc.font(s === size ? "body" : "body").fontSize(s).fillColor(color).text(ch, cx, y, { lineBreak: false, baseline: "alphabetic" });
-          cx += doc.widthOfString(ch);
-        }
+export function parseMath(src) {
+  const tokens = tokenize(src);
+  let i = 0;
+
+  const group = (closing) => {
+    const nodes = [];
+    while (i < tokens.length) {
+      const tok = tokens[i];
+      if (closing && tok === closing) {
+        i++;
+        return nodes;
       }
+      if (tok === "{" || tok === "}") {
+        i++;
+        continue;
+      }
+      const atom = readAtom();
+      if (!atom) continue;
+      nodes.push(atom);
+      // attach any following sub/superscripts to this atom
+      while (i < tokens.length && (tokens[i] === "_" || tokens[i] === "^")) {
+        const shift = tokens[i] === "_" ? "sub" : "sup";
+        i++;
+        nodes.push({ type: "script", shift, nodes: readArgument() });
+      }
+    }
+    return nodes;
+  };
+
+  const readAtom = () => {
+    const tok = tokens[i++];
+    if (tok === undefined) return null;
+    if (tok === "\\frac") {
+      return { type: "frac", num: readArgument(), den: readArgument() };
+    }
+    if (tok === "\\sqrt") {
+      return { type: "sqrt", nodes: readArgument() };
+    }
+    if (tok.startsWith("\\mathbb{")) {
+      return { type: "run", text: MATHBB[tok.slice(8, 9)] ?? tok.slice(8, 9), kind: "var" };
+    }
+    if (tok === "\\," || tok === "\\;" || tok === "\\!") {
+      return { type: "run", text: " ", kind: "op" };
+    }
+    if (tok.startsWith("\\") && SYMBOLS[tok.slice(1)] !== undefined) {
+      return { type: "run", text: SYMBOLS[tok.slice(1)], kind: "sym" };
+    }
+    if (tok.startsWith("\\")) {
+      return { type: "run", text: tok.slice(1), kind: "op" };
+    }
+    if (tok === " ") return { type: "run", text: " ", kind: "op" };
+    return { type: "run", text: tok, kind: classify(tok) };
+  };
+
+  const readArgument = () => {
+    if (tokens[i] === "{") {
+      i++;
+      return group("}");
+    }
+    const atom = readAtom();
+    return atom ? [atom] : [];
+  };
+
+  return group(null);
+}
+
+const SHIFT_SIZE = 0.7;
+const FRAC_SIZE = 0.84;
+
+function fontFor(kind, bold) {
+  if (kind === "var") return bold ? "mathbolditalic" : "mathitalic";
+  return bold ? "mathbold" : "math";
+}
+
+/** Measure a node list: width plus ascent/descent about the baseline. */
+export function measureMath(doc, nodes, size = 8.8) {
+  let w = 0;
+  let asc = size * 0.72;
+  let desc = size * 0.22;
+
+  for (const node of nodes) {
+    if (node.type === "run") {
+      doc.font(fontFor(node.kind)).fontSize(size);
+      w += doc.widthOfString(node.text);
+      // a trailing space should not add height
       continue;
     }
-    runFont(doc, run.kind, false);
-    doc.fontSize(s).fillColor(color).text(run.text, cx, y, { lineBreak: false, baseline: "alphabetic" });
-    cx += doc.widthOfString(run.text);
+    if (node.type === "script") {
+      const inner = measureMath(doc, node.nodes, size * SHIFT_SIZE);
+      w += inner.w;
+      if (node.shift === "sup") asc = Math.max(asc, size * 0.34 + inner.asc + inner.desc * 0.6);
+      else desc = Math.max(desc, size * 0.2 + inner.desc);
+      continue;
+    }
+    if (node.type === "frac") {
+      const inner = size * FRAC_SIZE;
+      const n = measureMath(doc, node.num, inner);
+      const d = measureMath(doc, node.den, inner);
+      w += Math.max(n.w, d.w) + size * 0.28;
+      asc = Math.max(asc, size * 0.42 + n.asc + n.desc);
+      desc = Math.max(desc, size * 0.3 + d.asc + d.desc);
+      continue;
+    }
+    if (node.type === "sqrt") {
+      const inner = measureMath(doc, node.nodes, size);
+      w += inner.w + size * 0.62;
+      asc = Math.max(asc, inner.asc + size * 0.08);
+      desc = Math.max(desc, inner.desc);
+    }
   }
+  return { w, asc, desc };
+}
+
+export function mathWidth(doc, src, size = 8.8) {
+  return measureMath(doc, parseMath(src), size).w;
+}
+
+/** Draw a node list at (x, baseline); returns the advance width. */
+export function drawMath(doc, nodes, x, baseline, size = 8.8, color = COLOR.text) {
+  let cx = x;
+
+  for (const node of nodes) {
+    if (node.type === "run") {
+      doc
+        .font(fontFor(node.kind))
+        .fontSize(size)
+        .fillColor(color)
+        .text(node.text, cx, baseline, { lineBreak: false, baseline: "alphabetic" });
+      cx += doc.widthOfString(node.text);
+      continue;
+    }
+
+    if (node.type === "script") {
+      const s = size * SHIFT_SIZE;
+      const dy = node.shift === "sup" ? -size * 0.38 : size * 0.16;
+      cx += drawMath(doc, node.nodes, cx, baseline + dy, s, color);
+      continue;
+    }
+
+    if (node.type === "frac") {
+      const inner = size * FRAC_SIZE;
+      const n = measureMath(doc, node.num, inner);
+      const d = measureMath(doc, node.den, inner);
+      const barW = Math.max(n.w, d.w);
+      const pad = size * 0.14;
+      const barY = baseline - size * 0.26;
+      drawMath(doc, node.num, cx + pad + (barW - n.w) / 2, barY - size * 0.14 - n.desc, inner, color);
+      drawMath(doc, node.den, cx + pad + (barW - d.w) / 2, barY + size * 0.14 + d.asc, inner, color);
+      doc
+        .save()
+        .moveTo(cx + pad, barY)
+        .lineTo(cx + pad + barW, barY)
+        .lineWidth(Math.max(0.45, size * 0.05))
+        .strokeColor(color)
+        .stroke()
+        .restore();
+      cx += barW + pad * 2;
+      continue;
+    }
+
+    if (node.type === "sqrt") {
+      const inner = measureMath(doc, node.nodes, size);
+      const top = baseline - inner.asc - size * 0.06;
+      const bottom = baseline + inner.desc;
+      const w = inner.w;
+      // radical sign, drawn as a stroked path so it meets the overbar exactly
+      doc.save().lineWidth(Math.max(0.5, size * 0.06)).strokeColor(color);
+      doc
+        .moveTo(cx + size * 0.06, baseline - size * 0.12)
+        .lineTo(cx + size * 0.22, baseline + size * 0.06)
+        .lineTo(cx + size * 0.42, top)
+        .stroke();
+      doc.moveTo(cx + size * 0.42, top).lineTo(cx + size * 0.42 + w + size * 0.2, top).stroke();
+      doc.restore();
+      drawMath(doc, node.nodes, cx + size * 0.5, baseline, size, color);
+      cx += w + size * 0.62;
+    }
+  }
+
   doc.font("body").fontSize(size);
   return cx - x;
 }
 
-/** Height of one line of text at `size`. */
+/** Measure-and-draw a source string at a baseline. */
+export function mathText(doc, src, x, baseline, { size = 8.8, color = COLOR.text } = {}) {
+  return drawMath(doc, parseMath(src), x, baseline, size, color);
+}
+
+const NON_LATIN_RE = /[^\x00-\x7F\u00A0-\u00FF\u2010-\u201F\u2020-\u2027]/;
+
+/**
+ * Draw a prose string that may contain Greek letters, switching face for those
+ * characters only. Used for syllabus rows such as "Definition of cosθ, sinθ".
+ */
+export function mixedText(doc, text, x, y, { size = 8, width, color = COLOR.text, lineGap = 1.3, align = "left" } = {}) {
+  const needsFallback = ch => NON_LATIN_RE.test(ch) && !latinHas(ch);
+  if (![...String(text)].some(needsFallback)) {
+    doc.font("body").fontSize(size).fillColor(color).text(text, x, y, { width, lineGap, align });
+    return;
+  }
+  // split into runs of characters PT Sans has and characters it does not
+  const parts = [];
+  for (const ch of String(text)) {
+    const fb = needsFallback(ch);
+    const last = parts[parts.length - 1];
+    if (last && last.fb === fb) last.text += ch;
+    else parts.push({ text: ch, fb });
+  }
+  let cx = x;
+  let cy = y;
+  for (const part of parts) {
+    doc.font(part.fb ? "math" : "body").fontSize(size).fillColor(color);
+    const w = doc.widthOfString(part.text);
+    if (width && cx + w > x + width && cx > x) {
+      cx = x;
+      cy += doc.currentLineHeight() + lineGap;
+    }
+    doc.text(part.text, cx, cy, { lineBreak: false });
+    cx += w;
+  }
+  doc.font("body").fontSize(size);
+  doc.y = cy + doc.currentLineHeight() + lineGap;
+}
+
 /** Draw upright text with sub/superscripts: m s^{−2}, dm^{3}, J g^{−1} °C^{−1}. */
 export function unitText(doc, src, x, baseline, { size = 8, color = COLOR.text } = {}) {
   let cx = x;
@@ -359,10 +532,11 @@ export function note(doc, label, text, y, { x = MARGIN.left, width = CONTENT_W, 
  * ------------------------------------------------------------------ */
 
 /**
- * Draw a table with automatic pagination and a repeated header.
+ * Table with automatic pagination and a repeated header.
  *
  * A cell may be a string, or `{ math }`, `{ unit }`, `{ bold }` or
- * `{ lines: [...] }`. Returns the y position after the last row.
+ * `{ lines: [...] }`. Maths rows are measured from the real expression so a
+ * fraction or root never collides with the row above.
  */
 export function table(doc, { x = MARGIN.left, y, cols, header, rows, size = 8, padY = 4, padX = 7, zebra = true, bottom = CONTENT_BOTTOM, repeatHeader = true }) {
   const widths = cols.map(c => (typeof c === "number" ? c : c.w));
@@ -370,23 +544,31 @@ export function table(doc, { x = MARGIN.left, y, cols, header, rows, size = 8, p
   const xOf = (i) => x + widthOf(widths.slice(0, i));
   let cy = y;
 
-  const cellH = (cell, w, sz) => {
+  const cellMetrics = (cell, w, sz) => {
     const inner = w - padX * 2;
-    if (cell == null) return sz + 2;
+    if (cell == null) return { h: sz + 2, asc: sz * 0.72, desc: sz * 0.22 };
     if (typeof cell === "object" && cell.lines) {
       doc.font("body").fontSize(sz);
-      return cell.lines.reduce((h, l) => h + doc.heightOfString(l, { width: inner - 7, lineGap: 1.3 }) + 1.5, 0);
+      const h = cell.lines.reduce((a, l) => a + doc.heightOfString(l, { width: inner - 7, lineGap: 1.3 }) + 1.5, 0);
+      return { h, asc: h, desc: 0 };
     }
-    if (typeof cell === "object" && cell.math) return Math.max(sz + 4, mathWidth(doc, cell.math, sz) > inner - 2 ? sz + 14 : sz + 4);
-    if (typeof cell === "object" && cell.unit) return mathWidth(doc, cell.unit, sz) > inner ? sz + 16 : sz + 4;
+    if (typeof cell === "object" && cell.math) {
+      const m = measureMath(doc, parseMath(cell.math), sz);
+      return { h: m.asc + m.desc + 2, asc: m.asc, desc: m.desc };
+    }
+    if (typeof cell === "object" && cell.unit) {
+      const h = unitWidth(doc, cell.unit, sz) > inner ? sz + 16 : sz + 4;
+      return { h, asc: h, desc: 0 };
+    }
     const text = typeof cell === "object" ? (cell.text ?? "") : String(cell);
     doc.font(typeof cell === "object" && cell.bold ? "bold" : "body").fontSize(sz);
-    return doc.heightOfString(text, { width: inner, lineGap: 1.3 });
+    const h = doc.heightOfString(text, { width: inner, lineGap: 1.3 });
+    // Greek in a prose cell needs a slightly taller row than the Latin measure
+    return { h, asc: h, desc: 0 };
   };
 
   const drawCell = (cell, cx, cy, w, sz, isHeader) => {
     const inner = w - padX * 2;
-    const center = (typeof cell === "object" && (cell.math || cell.unit)) || (isHeader && cell.align === "center");
     if (cell == null) return;
     if (typeof cell === "object" && cell.lines) {
       let ly = cy;
@@ -399,9 +581,8 @@ export function table(doc, { x = MARGIN.left, y, cols, header, rows, size = 8, p
       return;
     }
     if (typeof cell === "object" && cell.math) {
-      const w2 = mathWidth(doc, cell.math, sz);
-      const bx = cx + padX + Math.max(0, (inner - w2) / 2);
-      mathText(doc, cell.math, bx, cy + sz * 0.92, { size: sz });
+      const m = measureMath(doc, parseMath(cell.math), sz);
+      mathText(doc, cell.math, cx + padX + Math.max(0, (inner - m.w) / 2), cy + padY + m.asc, { size: sz });
       return;
     }
     if (typeof cell === "object" && cell.unit) {
@@ -412,14 +593,22 @@ export function table(doc, { x = MARGIN.left, y, cols, header, rows, size = 8, p
     }
     const text = typeof cell === "object" ? (cell.text ?? "") : String(cell);
     const bold = isHeader || (typeof cell === "object" && cell.bold);
-    doc
-      .font(bold ? "bold" : "body")
-      .fontSize(sz)
-      .fillColor(isHeader ? COLOR.muted : COLOR.text)
-      .text(text, cx + padX, cy, { width: inner, lineGap: 1.3, align: center ? "center" : (cell?.align ?? "left") });
+    const centre = isHeader && cell.align === "center";
+    if (isHeader) {
+      doc
+        .font(bold ? "bold" : "body")
+        .fontSize(sz)
+        .fillColor(COLOR.muted)
+        .text(text, cx + padX, cy, { width: inner, lineGap: 1.3, align: centre ? "center" : (cell?.align ?? "left") });
+    } else if (bold) {
+      doc.font("bold").fontSize(sz).fillColor(COLOR.text).text(text, cx + padX, cy, { width: inner, lineGap: 1.3 });
+    } else {
+      mixedText(doc, text, cx + padX, cy, { size: sz, width: inner, lineGap: 1.3, align: cell?.align ?? "left" });
+    }
   };
 
-  const headerH = header ? Math.max(...header.map((c, i) => cellH(c, widths[i], size - 0.3))) + padY * 2 : 0;
+  const rowHeight = (row, sz) => Math.max(...row.map((c, i) => cellMetrics(c, widths[i], sz).h)) + padY * 2;
+  const headerH = header ? rowHeight(header, size - 0.3) : 0;
 
   const drawHeader = () => {
     if (!header) return;
@@ -429,13 +618,24 @@ export function table(doc, { x = MARGIN.left, y, cols, header, rows, size = 8, p
     cy += headerH;
   };
 
+  const pageEnds = [];
+  let pageTop = y;
+  const pageIndex = () => doc.bufferedPageRange().count - 1;
+  const recordEnd = (top) => {
+    const idx = pageEnds.findIndex(e => e.page === pageIndex());
+    if (idx >= 0) pageEnds[idx].bottom = cy;
+    else pageEnds.push({ page: pageIndex(), top, bottom: cy });
+  };
+
   drawHeader();
 
   rows.forEach((row, ri) => {
-    const h = Math.max(...row.map((c, i) => cellH(c, widths[i], size))) + padY * 2;
+    const h = rowHeight(row, size);
     if (cy + h > bottom) {
+      recordEnd(pageTop);
       doc.addPage();
       cy = MARGIN.top;
+      pageTop = MARGIN.top;
       if (repeatHeader) drawHeader();
     }
     if (zebra && ri % 2 === 1) doc.save().rect(x, cy, totalW, h).fill("#f7f9fb").restore();
@@ -443,14 +643,73 @@ export function table(doc, { x = MARGIN.left, y, cols, header, rows, size = 8, p
     cy += h;
     hr(doc, cy, { color: COLOR.rule, width: 0.45, x, w: totalW });
   });
+  recordEnd(pageTop);
 
+  // vertical rules, drawn page by page so a table that breaks across a page
+  // never draws a column past its last row
   doc.save().lineWidth(0.4).strokeColor("#e6e9ec");
-  for (let i = 0; i <= widths.length; i++) {
-    doc.moveTo(xOf(i) === x ? x : xOf(i), y).lineTo(xOf(i) === x ? x : xOf(i), cy).stroke();
+  if (pageEnds.length === 1) {
+    for (let i = 0; i <= widths.length; i++) {
+      doc.moveTo(xOf(i), y).lineTo(xOf(i), cy).stroke();
+    }
+  } else {
+    pageEnds.forEach((end, pi) => {
+      const start = pi === 0 ? y : end.top;
+      doc.switchToPage(end.page);
+      for (let i = 0; i <= widths.length; i++) {
+        doc.moveTo(xOf(i), start).lineTo(xOf(i), end.bottom).stroke();
+      }
+    });
   }
   doc.restore();
 
   return cy;
+}
+
+/* ------------------------------------------------------------------ *
+ * Word-style furniture: a hairline box under the head, and a plain footer
+ * ------------------------------------------------------------------ */
+
+/** Hairline box used at the top of every page: title, course line, site. */
+export function titleBox(doc, y, { lines, size = 8.6 }) {
+  const padX = 8;
+  const padY = 6;
+  const inner = CONTENT_W - padX * 2;
+  const measured = lines.map((l, i) => {
+    doc.font(i === 0 ? "bold" : "body").fontSize(i === 0 ? size + 1.6 : size);
+    return doc.heightOfString(l.text, { width: inner, lineGap: 1.4 });
+  });
+  const h = measured.reduce((a, b) => a + b, 0) + padY * 2 + (lines.length - 1) * 1.6;
+
+  doc.save().lineWidth(0.6).strokeColor(COLOR.headRule).rect(MARGIN.left, y, CONTENT_W, h).stroke().restore();
+  let cy = y + padY;
+  lines.forEach((l, i) => {
+    doc
+      .font(i === 0 ? "bold" : "body")
+      .fontSize(i === 0 ? size + 1.6 : size)
+      .fillColor(i === 0 ? COLOR.text : COLOR.muted)
+      .text(l.text, MARGIN.left + padX, cy, { width: inner, lineGap: 1.4 });
+    cy = doc.y + 1.6;
+  });
+  return y + h;
+}
+
+/** Footer: file name on the left, page x of y on the right. */
+export function stampFooter(doc, pages) {
+  for (let i = 0; i < pages; i++) {
+    doc.switchToPage(i);
+    const saved = doc.page.margins.bottom;
+    doc.page.margins.bottom = 0;
+    const fy = PAGE.height - 46;
+    hr(doc, fy - 10, { color: COLOR.rule, width: 0.5 });
+    doc.font("body").fontSize(6.8).fillColor(COLOR.muted).text(doc._meta.title, MARGIN.left, fy - 5, { width: CONTENT_W - 90, lineBreak: false });
+    doc
+      .font("body")
+      .fontSize(6.8)
+      .fillColor(COLOR.muted)
+      .text(`Page ${i + 1} of ${pages}`, MARGIN.left + CONTENT_W - 70, fy - 5, { width: 70, align: "right", lineBreak: false });
+    doc.page.margins.bottom = saved;
+  }
 }
 
 /* ------------------------------------------------------------------ *
@@ -549,7 +808,8 @@ export function stampPages(doc) {
     doc.page.margins.bottom = 0;
     const pageNo = i + 1;
 
-    // running head
+    // running head (skipped when the document draws its own title box)
+    if (!doc._meta.noHead) {
     doc
       .font("bold")
       .fontSize(7)
@@ -561,6 +821,7 @@ export function stampPages(doc) {
       .fillColor(COLOR.accent)
       .text("ibmc.pk", MARGIN.left, 40, { width: CONTENT_W, align: "right", lineBreak: false });
     hr(doc, 53, { color: COLOR.accent, width: 0.8 });
+    }
 
     // footer
     const fy = PAGE.height - 44;
@@ -586,7 +847,8 @@ export function stampPages(doc) {
 }
 
 export function finish(doc, outPath) {
-  stampPages(doc);
+  // documents that draw their own head/footer set `customChrome`
+  if (!doc._meta.customChrome) stampPages(doc);
   doc.end();
   return outPath;
 }

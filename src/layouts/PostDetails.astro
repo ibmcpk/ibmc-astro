@@ -26,7 +26,11 @@ const {
   modDatetime,
   tags,
   resource,
+  resourceList,
 } = post.data;
+
+/** One panel, however the post stores it: a single link or a list of links. */
+const panel = resource ?? resourceList;
 
 const { Content } = await post.render();
 
@@ -76,11 +80,12 @@ const layoutProps = {
       {
         /* Above the body: a reader who came for the printable file should not
            have to scroll nine screens of reference tables to find it. */
-        resource && (
+        panel && (
           <ResourceDownload
-            href={resource.href}
-            title={resource.title}
-            meta={resource.meta}
+            items={Array.isArray(panel) ? panel : [panel]}
+            heading={
+              Array.isArray(panel) && panel.length > 1 ? "Download" : undefined
+            }
           />
         )
       }

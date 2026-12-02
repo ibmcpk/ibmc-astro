@@ -13,7 +13,7 @@ resource:
   meta: standard and extended mathematics
 tags:
   - Math
-  - Syllabus
+  - Topic list
   - MYP
 featured: false
 draft: false

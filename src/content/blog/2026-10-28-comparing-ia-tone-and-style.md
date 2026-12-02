@@ -9,7 +9,6 @@ draft: false
 tags:
   - iA
   - IBDP
-  - Writing style
 description: comparing ibdp iA writing style using qorma cooking videos as comparison
 ---
 If you are looking to cook qorma, for any random reason, then Pyaz (onion) is an essential part of the process. 

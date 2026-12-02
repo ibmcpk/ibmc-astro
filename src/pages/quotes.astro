@@ -20,15 +20,6 @@ const description =
     <header class="masthead">
       <p class="kicker">The Contentions</p>
       <h1>Quotes</h1>
-      <p class="standfirst">
-        Short sayings, kept here because they are worth returning to. Every line
-        is transcribed verbatim from Shaykh Abdal Hakim Murad’s
-        <a
-          href="https://abdalhakimmuradarchive.com/contentions"
-          rel="noopener"
-          target="_blank">Contentions archive</a
-        >, with its number so it can be traced.
-      </p>
     </header>
 
     <section class="of-the-week" aria-labelledby="qotw">
@@ -63,14 +54,6 @@ const description =
         }
       </ul>
     </section>
-
-    <section class="closing">
-      <p>
-        Add a new quote by editing <code>src/data/contentions.ts</code>: one
-        object, its wording and its reference. The page, and the quote that
-        closes each post, both read from that file.
-      </p>
-    </section>
   </main>
 
   <Footer />
@@ -89,15 +72,6 @@ const description =
   .masthead h1 {
     @apply text-4xl font-semibold sm:text-5xl;
     letter-spacing: -0.02em;
-  }
-
-  .standfirst {
-    @apply mt-4 max-w-xl text-base leading-relaxed;
-    color: rgb(var(--color-text-base) / 0.75);
-  }
-
-  .standfirst a {
-    @apply underline decoration-dashed underline-offset-4;
   }
 
   /* One quote, given the whole width and a lot of air. */
@@ -161,16 +135,5 @@ const description =
 
   .wall__item footer {
     @apply mt-2 flex flex-wrap items-baseline gap-x-3;
-  }
-
-  .closing {
-    @apply mt-16 border-t pt-6 text-sm leading-relaxed;
-    border-color: rgb(var(--color-border));
-    color: rgb(var(--color-text-base) / 0.6);
-  }
-
-  .closing code {
-    @apply rounded px-1 py-0.5 text-[0.8em];
-    background: rgb(var(--color-card) / 0.5);
   }
 </style>

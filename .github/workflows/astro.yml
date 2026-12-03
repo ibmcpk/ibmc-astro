@@ -90,7 +90,10 @@ jobs:
           # logs or the artifact cannot be downloaded
           # the last lines, whatever they are: a crash prints a stack trace and
           # no report, and that has to be visible too
-          tail -n 12 checklist-report.txt | sed 's/^ */::error::/' || true
+          # a fixed, grep-able marker: annotations are capped, this is not
+          {
+            echo "::error title=Checklist report::$(tail -n 10 checklist-report.txt | tr '\n' ' ' | cut -c1-600)"
+          } || true
           {
             echo "### Checklist report"
             echo '```'

@@ -29,6 +29,9 @@ reason is in the run's summary. Two consequences worth knowing:
   are. Check the live page after publishing rather than after saving.
 - Publishing always rebuilds from `main`, so it includes every save so far, not
   only the one you were editing.
+- Pages CMS saves markdown as typed, and `prettier --check` runs in CI, so a
+  save with odd spacing can turn the build red. If that happens, run
+  `npm run format` and push; the check will pass again.
 
 If the check fails, the deploy does not happen. Do not "fix" a failure by
 changing the rule unless the rule is genuinely wrong — say why in the commit.

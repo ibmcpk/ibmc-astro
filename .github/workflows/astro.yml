@@ -88,7 +88,9 @@ jobs:
           status=$?
           # surface each failure as an annotation, which survives even when job
           # logs or the artifact cannot be downloaded
-          grep -E "^  ✗|^      " checklist-report.txt | sed 's/^ */::error::/' || true
+          # the last lines, whatever they are: a crash prints a stack trace and
+          # no report, and that has to be visible too
+          tail -n 12 checklist-report.txt | sed 's/^ */::error::/' || true
           exit $status
         working-directory: ${{ env.BUILD_PATH }}
       - name: Keep the checklist report

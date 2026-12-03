@@ -91,6 +91,12 @@ jobs:
           # the last lines, whatever they are: a crash prints a stack trace and
           # no report, and that has to be visible too
           tail -n 12 checklist-report.txt | sed 's/^ */::error::/' || true
+          {
+            echo "### Checklist report"
+            echo '```'
+            cat checklist-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
           exit $status
         working-directory: ${{ env.BUILD_PATH }}
       - name: Keep the checklist report

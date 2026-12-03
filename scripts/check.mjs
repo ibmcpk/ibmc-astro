@@ -402,16 +402,17 @@ try {
     .map(f => path.join(wfDir, f))
     .find(f => /astro (build|check)/.test(read(f)));
   const wf = read(wfFile);
+  // prettier is deliberately absent: the CMS writes markdown as typed, so a
+  // formatting check in CI would block a save. pre-commit still formats.
   const steps = [
     [/astro check/, "astro check"],
     [/eslint/, "eslint"],
-    [/prettier --check/, "prettier --check"],
     [/npm run check|manager }} run check/, "npm run check"],
   ];
   const absent = steps.filter(([re]) => !re.test(wf)).map(([, name]) => name);
   absent.length
     ? fail("ci", `deploy workflow does not run: ${absent.join(", ")}`)
-    : pass("ci", "deploy workflow runs type check, lint, format, the checklist, then builds");
+    : pass("ci", "deploy workflow runs type check, lint, the checklist, then builds and deploys");
 }
 
 // --- 9. house rules that have specific reasons ------------------------

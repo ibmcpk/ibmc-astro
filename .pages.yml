@@ -43,28 +43,6 @@ content:
               },
             ],
         }
-  - name: publish
-    label: Publish
-    type: file
-    path: src/pages/publish.md
-    actions:
-      - name: publish-page
-        label: Publish the live site
-        icon: Rocket01
-        workflow: astro.yml
-        confirm:
-          title: Publish the live site?
-          message: Rebuilds from main and puts every pending save live.
-          button: Publish
-    fields:
-      - {
-          name: layout,
-          type: string,
-          hidden: true,
-          default: "../layouts/Base.astro",
-        }
-      - { name: title, type: string, hidden: true, default: "Publish" }
-      - { name: body, label: Body, type: rich-text }
   - name: posts
     label: Posts
     type: collection
@@ -191,16 +169,3 @@ content:
         label: Body
         type: rich-text
         description: "The two form buttons above the body are set in the layout; edit their URLs in src/config.ts (LINKS)."
-
-# The publish button. Top-level actions appear in the sidebar (and the
-# Overview quick links), so it is reachable from anywhere in the CMS.
-actions:
-  - name: publish
-    label: Publish the live site
-    icon: Rocket01
-    workflow: astro.yml
-    ref: main
-    confirm:
-      title: Publish the live site?
-      message: Rebuilds the site from main and puts every pending save live. Takes about a minute.
-      button: Publish

@@ -15,23 +15,22 @@ The check runs in three places, so a rule cannot quietly stop being true:
 | --- | --- | --- |
 | `pre-commit` (husky) | every commit | formatting; the checklist runs before a push |
 | `prebuild` (`npm run build`) | every local build | a broken page or PDF leaving your machine |
-| CI (`astro.yml`) | every push to `main` | a broken page or PDF being published later |
+| CI (`astro.yml`) | every push to `main` | a broken page or PDF going live |
 
-**Publishing is deliberate.** A save in Pages CMS commits, and a commit only
-runs the checks and builds. The live site changes when someone presses
-**Publish the live site** — on the Publish page, on Site settings, or via
-*Run workflow* in the Actions tab. That button dispatches `astro.yml`, whose
-deploy job only runs for a dispatched run (`if: github.event_name ==
-'workflow_dispatch'`). If a check fails, the publish does nothing and the
-reason is in the run's summary. Two consequences worth knowing:
+**Saving is publishing.** A save in Pages CMS commits to `main`, CI runs the
+checks and the build, and if they pass the site deploys — usually within a
+minute or two. There is no publish button and nothing to remember to press.
+Two consequences worth knowing:
 
-- If nobody presses publish, the site stays as it was, however many saves there
-  are. Check the live page after publishing rather than after saving.
-- Publishing always rebuilds from `main`, so it includes every save so far, not
-  only the one you were editing.
-- Pages CMS saves markdown as typed, and `prettier --check` runs in CI, so a
-  save with odd spacing can turn the build red. If that happens, run
-  `npm run format` and push; the check will pass again.
+- The live site changes as soon as a save passes the checks. Check the live page
+  a few minutes after saving, not before.
+- A failing check stops the deploy but does not undo the save: the commit is in
+  `main`, so the next save that passes will take both changes live. If a save
+  fails, fix it — don't save again over the top.
+
+Formatting is not checked in CI. Pages CMS writes markdown as it was typed, and
+a save that is only oddly spaced should not hold the site back; `pre-commit`
+still formats whatever you commit locally.
 
 If the check fails, the deploy does not happen. Do not "fix" a failure by
 changing the rule unless the rule is genuinely wrong — say why in the commit.
@@ -116,16 +115,16 @@ page's type scale is deliberately outside Tailwind's layers so the typography
 plugin's own `.prose` defaults cannot override the theme (this is what made dark
 mode unreadable once — grey `#374151` on indigo, 1.17:1).
 
-**4.4 The publish page is a control, not content.** `/publish` exists so the CMS
-has a place for its publish button. It carries `noindex` and is left out of the
-sitemap, like any other workbench page.
+**4.4 No publish button.** The CMS save is the publish. A separate button was
+tried and removed: it made every save a two-step job that was easy to forget,
+and its workflow dispatch could fail in ways the editor could not see or fix.
 
 **4.5 Phones first.** The header must not wrap its wordmark; tables scroll
 horizontally rather than overflowing; the search field takes focus on arrival.
 
 ---
 
-## [manual] Before you publish
+## [manual] Before you save
 
 A script cannot check these, so they are part of the routine:
 

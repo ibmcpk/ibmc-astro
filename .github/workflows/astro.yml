@@ -5,24 +5,14 @@
 name: Deploy Astro site to Pages
 
 on:
-  # A push runs the checks and the build, so a mistake is caught early, but it
-  # does NOT publish: editing a post or a setting in Pages CMS leaves the live
-  # site alone.
+  # A push is a save in Pages CMS, and it goes live. There is no publish button:
+  # saving is publishing.
   push:
     branches: ["main"]
 
-  # This is the publish action. Pages CMS's "Publish the live site" button
-  # dispatches it; so does "Run workflow" in the Actions tab.
-  #
-  # Pages CMS always sends its context as a JSON string in `payload`. The input
-  # does not have to be filled in by hand, but it must be declared, or the
-  # dispatch is rejected.
+  # Kept so a run can be started by hand from the Actions tab (a redeploy
+  # without a commit). No inputs: nothing dispatches this with a payload.
   workflow_dispatch:
-    inputs:
-      payload:
-        description: "Pages CMS context (JSON); leave empty for a manual run"
-        required: false
-        type: string
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -89,9 +79,10 @@ jobs:
       - name: Lint
         run: ${{ steps.detect-package-manager.outputs.runner }} eslint .
         working-directory: ${{ env.BUILD_PATH }}
-      - name: Format
-        run: ${{ steps.detect-package-manager.outputs.runner }} prettier --check .
-        working-directory: ${{ env.BUILD_PATH }}
+      # No prettier check here. Pages CMS writes markdown as it was typed, and a
+      # save that is merely oddly spaced must not stop the site going out.
+      # Formatting is still enforced on the way in: pre-commit runs it on the
+      # staged files of every local commit.
       - name: Checklist
         # an npm script, not a package: `npx check` looks for a package by that
         # name and fails before running anything. Written to a file and echoed
@@ -141,9 +132,6 @@ jobs:
           path: ${{ env.BUILD_PATH }}/dist
 
   deploy:
-    # saving in the CMS commits, and a commit only builds. Publishing is
-    # deliberate: it needs the button (or Run workflow in the Actions tab).
-    if: github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

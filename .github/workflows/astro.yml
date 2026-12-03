@@ -71,6 +71,7 @@ jobs:
           ${{ steps.detect-package-manager.outputs.runner }} astro check
           ${{ steps.detect-package-manager.outputs.runner }} eslint .
           ${{ steps.detect-package-manager.outputs.runner }} prettier --check .
+          ${{ steps.detect-package-manager.outputs.runner }} check
         working-directory: ${{ env.BUILD_PATH }}
 
       - name: Build with Astro

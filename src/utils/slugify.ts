@@ -31,6 +31,7 @@ const TAG_LABELS: Record<string, string> = {
   safety: "Safety",
   app: "Apps",
   apps: "Apps",
+  vocabulary: "Vocabulary",
 };
 
 export const slugifyStr = (str: string) => slugger(str);

@@ -14,7 +14,9 @@
     "format": "prettier --write . --plugin=prettier-plugin-astro",
     "cz": "cz",
     "prepare": "husky install",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check": "node scripts/check.mjs",
+    "prebuild": "npm run check"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
@@ -30,7 +32,8 @@
     "satori": "^0.64.1",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3",
-    "unist-util-visit": "^5.0.0"
+    "unist-util-visit": "^5.0.0",
+    "unpdf": "^1.4.0"
   },
   "devDependencies": {
     "@astrojs/react": "^3.6.3",

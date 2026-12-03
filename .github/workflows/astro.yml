@@ -85,6 +85,11 @@ jobs:
         run: |
           set -o pipefail
           ${{ steps.detect-package-manager.outputs.manager }} run check 2>&1 | tee checklist-report.txt
+          status=$?
+          # surface each failure as an annotation, which survives even when job
+          # logs or the artifact cannot be downloaded
+          grep -E "^  ✗|^      " checklist-report.txt | sed 's/^ */::error::/' || true
+          exit $status
         working-directory: ${{ env.BUILD_PATH }}
       - name: Keep the checklist report
         if: always()

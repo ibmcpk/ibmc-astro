@@ -352,7 +352,7 @@ try {
     [/astro check/, "astro check"],
     [/eslint/, "eslint"],
     [/prettier --check/, "prettier --check"],
-    [/npm run check|runner }} check/, "npm run check"],
+    [/npm run check|manager }} run check/, "npm run check"],
   ];
   const absent = steps.filter(([re]) => !re.test(wf)).map(([, name]) => name);
   absent.length

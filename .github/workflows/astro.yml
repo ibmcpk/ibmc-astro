@@ -71,7 +71,9 @@ jobs:
           ${{ steps.detect-package-manager.outputs.runner }} astro check
           ${{ steps.detect-package-manager.outputs.runner }} eslint .
           ${{ steps.detect-package-manager.outputs.runner }} prettier --check .
-          ${{ steps.detect-package-manager.outputs.runner }} check
+          # the checklist is an npm script, not a package: `npx check` would
+          # look for a package by that name and fail
+          ${{ steps.detect-package-manager.outputs.manager }} run check
         working-directory: ${{ env.BUILD_PATH }}
 
       - name: Build with Astro

@@ -297,8 +297,13 @@ try {
     const { text } = await extractText(doc, { mergePages: true });
     return text;
   };
-} catch {
+} catch (error) {
   extractPdfText = null;
+  record(
+    "warn",
+    "pdf-footers",
+    `unpdf could not be loaded (${error.code ?? error.message})`
+  );
 }
 
 {
@@ -421,9 +426,20 @@ for (const r of results) {
 
 const failures = results.filter(r => r.level === "fail").length;
 const passes = results.filter(r => r.level === "pass").length;
+const warnings = results.filter(r => r.level === "warn").length;
 console.log(
-  `\n${failures ? "FAILED" : "OK"} — ${passes} checks passed, ${failures} failed, ${
-    results.filter(r => r.level === "warn").length
-  } for you to look at.\n`
+  `\n${failures ? "FAILED" : "OK"} — ${passes} checks passed, ${failures} failed, ${warnings} for you to look at.\n`
 );
+
+if (failures) {
+  console.log(
+    "These must be fixed before the site goes out. See docs/POLICY.md for why each rule exists.\n"
+  );
+  for (const r of results.filter(x => x.level === "fail")) {
+    console.log(`  ${r.area}: ${r.message}`);
+    for (const line of r.extra ?? []) console.log(`    ${line}`);
+  }
+  console.log("");
+}
+
 process.exit(failures ? 1 : 0);

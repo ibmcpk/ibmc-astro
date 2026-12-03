@@ -57,7 +57,9 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          # .nvmrc pins 22: unpdf (pdf.js) uses the iterator helpers Node 20
+          # does not have, and the checklist needs to read the PDF text layer
+          node-version-file: ".nvmrc"
           cache: ${{ steps.detect-package-manager.outputs.manager }}
           cache-dependency-path: ${{ env.BUILD_PATH }}/${{ steps.detect-package-manager.outputs.lockfile }}
       - name: Setup Pages

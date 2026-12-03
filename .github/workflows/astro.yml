@@ -66,16 +66,23 @@ jobs:
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
         working-directory: ${{ env.BUILD_PATH }}
-      - name: Type and format check
-        run: |
-          ${{ steps.detect-package-manager.outputs.runner }} astro check
-          ${{ steps.detect-package-manager.outputs.runner }} eslint .
-          ${{ steps.detect-package-manager.outputs.runner }} prettier --check .
-          # the checklist is an npm script, not a package: `npx check` would
-          # look for a package by that name and fail
-          ${{ steps.detect-package-manager.outputs.manager }} run check
+      - name: Toolchain
+        run: node -v && npm -v
         working-directory: ${{ env.BUILD_PATH }}
-
+      - name: Type check
+        run: ${{ steps.detect-package-manager.outputs.runner }} astro check
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Lint
+        run: ${{ steps.detect-package-manager.outputs.runner }} eslint .
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Format
+        run: ${{ steps.detect-package-manager.outputs.runner }} prettier --check .
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Checklist
+        # an npm script, not a package: `npx check` looks for a package by that
+        # name and fails before running anything
+        run: ${{ steps.detect-package-manager.outputs.manager }} run check
+        working-directory: ${{ env.BUILD_PATH }}
       - name: Build with Astro
         # Same two steps as `npm run build`, but with the Pages site/base passed
         # to Astro directly (npm would append extra args to the end of the

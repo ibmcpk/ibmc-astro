@@ -80,27 +80,28 @@ jobs:
         working-directory: ${{ env.BUILD_PATH }}
       - name: Checklist
         # an npm script, not a package: `npx check` looks for a package by that
-        # name and fails before running anything. The report is kept as an
-        # artifact as well as in the log.
+        # name and fails before running anything. Written to a file and echoed
+        # back, so the output survives whatever the shell does.
         run: |
-          set -o pipefail
-          ${{ steps.detect-package-manager.outputs.manager }} run check 2>&1 | tee checklist-report.txt
-          status=$?
-          # surface each failure as an annotation, which survives even when job
-          # logs or the artifact cannot be downloaded
-          # the last lines, whatever they are: a crash prints a stack trace and
-          # no report, and that has to be visible too
-          # a fixed, grep-able marker: annotations are capped, this is not
-          {
-            echo "::error title=Checklist report::$(tail -n 10 checklist-report.txt | tr '\n' ' ' | cut -c1-600)"
-          } || true
+          set +e
+          ${{ steps.detect-package-manager.outputs.manager }} run check > checklist-report.txt 2>&1
+          echo "exit-code=$?" >> "$GITHUB_OUTPUT"
+          echo "--- report ---"
+          cat checklist-report.txt
+          echo "--- end report ---"
           {
             echo "### Checklist report"
             echo '```'
             cat checklist-report.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          exit $status
+        id: checklist
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Fail if the checklist did not pass
+        if: steps.checklist.outputs.exit-code != '0'
+        run: |
+          echo "::error title=Checklist failed::$(tail -n 10 checklist-report.txt | tr '\n' ' ' | cut -c1-600)"
+          exit 1
         working-directory: ${{ env.BUILD_PATH }}
       - name: Keep the checklist report
         if: always()

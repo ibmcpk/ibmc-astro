@@ -80,9 +80,20 @@ jobs:
         working-directory: ${{ env.BUILD_PATH }}
       - name: Checklist
         # an npm script, not a package: `npx check` looks for a package by that
-        # name and fails before running anything
-        run: ${{ steps.detect-package-manager.outputs.manager }} run check
+        # name and fails before running anything. The report is kept as an
+        # artifact as well as in the log.
+        run: |
+          set -o pipefail
+          ${{ steps.detect-package-manager.outputs.manager }} run check 2>&1 | tee checklist-report.txt
         working-directory: ${{ env.BUILD_PATH }}
+      - name: Keep the checklist report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checklist-report
+          path: ${{ env.BUILD_PATH }}/checklist-report.txt
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Build with Astro
         # Same two steps as `npm run build`, but with the Pages site/base passed
         # to Astro directly (npm would append extra args to the end of the

@@ -21,7 +21,10 @@ export default defineConfig({
     sitemap({
       // Canonical page-1 URLs only: /posts/ and /tags/<tag>/ (not /posts/1/).
       filter: page =>
-        !/\/posts\/1\/$/.test(page) && !/\/tags\/[^/]+\/1\/$/.test(page),
+        !/\/posts\/1\/$/.test(page) &&
+        !/\/tags\/[^/]+\/1\/$/.test(page) &&
+        // the publish page is a CMS control, not content
+        !/\/publish\/$/.test(page),
       // Tell crawlers when each resource last changed, using the frontmatter
       // dates (file mtimes are not meaningful in CI, which checks out fresh).
       serialize: item => {

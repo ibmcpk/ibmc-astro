@@ -344,7 +344,56 @@ try {
   }
 }
 
-// --- 7. repo hygiene ---------------------------------------------------
+// --- 7. social links (edited in Pages CMS) ----------------------------
+{
+  const file = path.join(ROOT, "src/data/socials.ts");
+  const src = read(file);
+  const icons = read(path.join(ROOT, "src/assets/socialIcons.ts"));
+  const iconNames = new Set(
+    [...icons.matchAll(/^\s{2}([A-Z][A-Za-z]+):\s*`/gm)].map(m => m[1])
+  );
+
+  const entries = [];
+  let current = null;
+  for (const line of src.split("\n")) {
+    const name = line.match(/name:\s*"([^"]+)"/);
+    const href = line.match(/href:\s*"([^"]+)"/);
+    if (name) current = { name: name[1] };
+    if (href && current) {
+      current.href = href[1];
+      entries.push(current);
+      current = null;
+    }
+    // one entry per object; a name without an href is a half-written row
+    if (/^\s*\{\s*$/.test(line)) current = null;
+  }
+
+  if (!entries.length) {
+    fail("socials", "no social links found in src/data/socials.ts");
+  } else {
+    const badIcon = entries.filter(e => !iconNames.has(e.name)).map(e => e.name);
+    const badHref = entries.filter(
+      e => !/^(https?:\/\/|mailto:|tel:)[^\s]+$/.test(e.href)
+    );
+
+    badIcon.length
+      ? fail("socials", `${badIcon.length} network(s) with no icon`, [
+          ...new Set(badIcon),
+          `icons available: ${[...iconNames].join(", ")}`,
+        ])
+      : pass("socials", `all ${entries.length} networks have an icon`);
+
+    badHref.length
+      ? fail(
+          "socials",
+          `${badHref.length} social link(s) that are not a full URL`,
+          badHref.map(e => `${e.name}: ${e.href}`)
+        )
+      : pass("socials", "every social link is an absolute URL or mailto:");
+  }
+}
+
+// --- 8. repo hygiene ---------------------------------------------------
 {
   const wfDir = path.join(ROOT, ".github/workflows");
   const wfFile = fs
@@ -365,7 +414,7 @@ try {
     : pass("ci", "deploy workflow runs type check, lint, format, the checklist, then builds");
 }
 
-// --- 8. house rules that have specific reasons ------------------------
+// --- 9. house rules that have specific reasons ------------------------
 {
   // religious terminology is kept off the resource templates
   const QUOTES = read(path.join(ROOT, "src/data/contentions.ts"));
@@ -396,7 +445,7 @@ try {
   bad.length ? fail("house-rules", "download links must point at a .pdf", bad) : pass("house-rules", "download links point at PDFs");
 }
 
-// --- 9. things that are decisions, not errors -------------------------
+// --- 10. things that are decisions, not errors -------------------------
 {
   warn(
     "manual",
@@ -410,7 +459,18 @@ try {
 
 // ---------------------------------------------------------------- report
 
-const order = ["posts", "tags", "pdfs", "pdf-names", "pdf-metadata", "pdf-footers", "ci", "house-rules", "manual"];
+const order = [
+  "posts",
+  "tags",
+  "pdfs",
+  "pdf-names",
+  "pdf-metadata",
+  "pdf-footers",
+  "socials",
+  "ci",
+  "house-rules",
+  "manual",
+];
 results.sort((a, b) => order.indexOf(a.area) - order.indexOf(b.area));
 
 const icon = { pass: "✓", fail: "✗", warn: "!" };

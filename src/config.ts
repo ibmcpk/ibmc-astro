@@ -1,4 +1,4 @@
-import type { Site, SocialObjects } from "./types";
+import type { Site } from "./types";
 
 export const SITE: Site = {
   website: "https://ibmc.pk/",
@@ -29,35 +29,5 @@ export const LOGO_IMAGE = {
   height: 46,
 };
 
-export const SOCIALS: SocialObjects = [
-  {
-    name: "Instagram",
-    href: "https://instagram.com/ibmc.pk",
-    linkTitle: `${SITE.title} on Instagram`,
-    active: true,
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/rashid-khalid-b212ba113/",
-    linkTitle: `${SITE.title} on LinkedIn`,
-    active: true,
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/@IBMCpk",
-    linkTitle: `${SITE.title} on YouTube`,
-    active: true,
-  },
-  {
-    name: "WhatsApp",
-    href: "https://wa.me/923399999050",
-    linkTitle: `${SITE.title} on WhatsApp`,
-    active: true,
-  },
-  {
-    name: "Mail",
-    href: "mailto:ibmc.pk@gmail.com",
-    linkTitle: `Send an email to ${SITE.title}`,
-    active: false,
-  },
-];
+/* Social links live in src/data/socials.ts so they can be edited in Pages CMS.
+   Import SOCIAL_LINKS from "@data/socials" rather than defining them here. */

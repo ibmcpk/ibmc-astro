@@ -5,11 +5,14 @@
 name: Deploy Astro site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # A push runs the checks and the build, so a mistake is caught early, but it
+  # does NOT publish: editing a post or a setting in Pages CMS leaves the live
+  # site alone.
   push:
     branches: ["main"]
 
-  # Allows you to run this workflow manually from the Actions tab
+  # This is the publish action. Pages CMS's "Publish the live site" button
+  # dispatches it; so does "Run workflow" in the Actions tab.
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -129,6 +132,9 @@ jobs:
           path: ${{ env.BUILD_PATH }}/dist
 
   deploy:
+    # saving in the CMS commits, and a commit only builds. Publishing is
+    # deliberate: it needs the button (or Run workflow in the Actions tab).
+    if: github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

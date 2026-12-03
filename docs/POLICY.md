@@ -15,7 +15,20 @@ The check runs in three places, so a rule cannot quietly stop being true:
 | --- | --- | --- |
 | `pre-commit` (husky) | every commit | formatting; the checklist runs before a push |
 | `prebuild` (`npm run build`) | every local build | a broken page or PDF leaving your machine |
-| CI (`astro.yml`, before the build) | every push to `main` | a broken page or PDF reaching ibmc.pk |
+| CI (`astro.yml`) | every push to `main` | a broken page or PDF being published later |
+
+**Publishing is deliberate.** A save in Pages CMS commits, and a commit only
+runs the checks and builds. The live site changes when someone presses
+**Publish the live site** — on the Publish page, on Site settings, or via
+*Run workflow* in the Actions tab. That button dispatches `astro.yml`, whose
+deploy job only runs for a dispatched run (`if: github.event_name ==
+'workflow_dispatch'`). If a check fails, the publish does nothing and the
+reason is in the run's summary. Two consequences worth knowing:
+
+- If nobody presses publish, the site stays as it was, however many saves there
+  are. Check the live page after publishing rather than after saving.
+- Publishing always rebuilds from `main`, so it includes every save so far, not
+  only the one you were editing.
 
 If the check fails, the deploy does not happen. Do not "fix" a failure by
 changing the rule unless the rule is genuinely wrong — say why in the commit.
@@ -59,7 +72,13 @@ names (`download.pdf`, `final`, `v2`, a date).
 `tools/pdf/names.mjs`, so `npm run pdf:resources` can regenerate it. A post may
 only offer a file that exists, and a file that no post offers is a mistake.
 
-**2.3 Official files keep their own metadata.** The four IB formula booklets are
+**2.3 Social links are content, not code.** They live in `src/data/socials.ts`
+and are edited under *Site settings* in the CMS. A network name must match an
+icon in `src/assets/socialIcons.ts`, the link must be an absolute `https://`,
+`mailto:` or `tel:` URL, and `active: false` hides a row without deleting it.
+The checklist stops the build if a name has no icon or a URL is not absolute.
+
+**2.4 Official files keep their own metadata.** The four IB formula booklets are
 served exactly as issued: their title stays the IB's, their author stays blank,
 their text is untouched. Renaming the file is allowed; editing the document is
 not. Everything we generate ourselves is authored `IBMC — ibmc.pk`.
@@ -94,7 +113,11 @@ page's type scale is deliberately outside Tailwind's layers so the typography
 plugin's own `.prose` defaults cannot override the theme (this is what made dark
 mode unreadable once — grey `#374151` on indigo, 1.17:1).
 
-**4.4 Phones first.** The header must not wrap its wordmark; tables scroll
+**4.4 The publish page is a control, not content.** `/publish` exists so the CMS
+has a place for its publish button. It carries `noindex` and is left out of the
+sitemap, like any other workbench page.
+
+**4.5 Phones first.** The header must not wrap its wordmark; tables scroll
 horizontally rather than overflowing; the search field takes focus on arrival.
 
 ---

@@ -2,6 +2,65 @@ media:
   input: public
   output: /
 content:
+  - name: settings
+    label: Site settings
+    type: file
+    path: src/data/socials.ts
+    fields:
+      - {
+          name: socials,
+          label: Social links,
+          type: object,
+          list: true,
+          description: "One row per network. Switch 'active' off to hide a link without deleting it. Icons come from the site: Github, Facebook, Instagram, LinkedIn, Mail, Twitter, Twitch, YouTube, WhatsApp, Snapchat, Pinterest, TikTok, CodePen, Discord, GitLab, Reddit, Skype, Steam, Telegram, Mastodon.",
+          fields:
+            [
+              {
+                name: name,
+                label: Network,
+                type: string,
+                required: true,
+                description: "Must match an icon exactly, e.g. Instagram (capital I).",
+              },
+              {
+                name: href,
+                label: Link,
+                type: string,
+                required: true,
+                description: "Full URL, including https://, or mailto:",
+              },
+              {
+                name: linkTitle,
+                label: Description (for screen readers and the tooltip),
+                type: string,
+                description: "Leave empty to get 'IB Math Center on <network>'.",
+              },
+              {
+                name: active,
+                label: Show on the site,
+                type: boolean,
+                default: true,
+              },
+            ],
+        }
+  - name: publish
+    label: Publish
+    type: file
+    path: src/pages/publish.md
+    actions:
+      - name: publish
+        label: Publish the live site
+        workflow: astro.yml
+        ref: refs/heads/main
+    fields:
+      - {
+          name: layout,
+          type: string,
+          hidden: true,
+          default: "../layouts/Base.astro",
+        }
+      - { name: title, type: string, hidden: true, default: "Publish" }
+      - { name: body, label: Body, type: rich-text }
   - name: posts
     label: Posts
     type: collection

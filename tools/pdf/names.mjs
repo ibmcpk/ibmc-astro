@@ -21,6 +21,13 @@ export const NAMES = {
   "clp-hazard-symbols": "clp-hazard-symbols_ibmc.pk.pdf",
   "lab-safety-guidelines": "lab-safety-guidelines_ibmc.pk.pdf",
 
+  // MYP mathematics — topical practice, Set A (IBMC-written, not IB papers)
+  "myp-math-practice-number-set-a": "myp-math-practice-number-set-a_ibmc.pk.pdf",
+  "myp-math-practice-algebra-set-a": "myp-math-practice-algebra-set-a_ibmc.pk.pdf",
+  "myp-math-practice-geometry-set-a": "myp-math-practice-geometry-set-a_ibmc.pk.pdf",
+  "myp-math-practice-statistics-set-a": "myp-math-practice-statistics-set-a_ibmc.pk.pdf",
+  "myp-math-practice-probability-set-a": "myp-math-practice-probability-set-a_ibmc.pk.pdf",
+
   // DP mathematics — current guides
   "dp-math-syllabus-topic-list": {
     "aa-sl": "ib-dp-math-aa-sl-syllabus-topic-list_ibmc.pk.pdf",

@@ -22,6 +22,8 @@ import { buildTransition } from "./docs/dp-transition.mjs";
 import { buildIA } from "./docs/dp-ia.mjs";
 import { buildContentChanges } from "./docs/dp-changes.mjs";
 import { changesFor } from "./docs/dp-changes-data.mjs";
+import { buildPracticePaper } from "./docs/myp-math-practice.mjs";
+import { SETS, TOPICS } from "./docs/myp-math-practice-data.mjs";
 import { NAMES } from "./names.mjs";
 
 
@@ -43,6 +45,11 @@ const JOBS = [
   [NAMES["myp-biology-exam-topics"], out => buildTopicList("biology", out)],
   [NAMES["clp-hazard-symbols"], buildClp],
   [NAMES["lab-safety-guidelines"], buildSafety],
+  // MYP mathematics — topical practice, Set A
+  ...TOPICS.map(topic => [
+    NAMES[SETS[topic].slug],
+    out => buildPracticePaper({ set: SETS[topic], outPath: out }),
+  ]),
   // DP mathematics (current guides, first assessment 2021)
   [NAMES["dp-math-syllabus-topic-list"]["aa-sl"], out => buildSyllabusList({ course: "aa-sl", rows: SYLLABUS.AA, outPath: out })],
   [NAMES["dp-math-syllabus-topic-list"]["aa-hl"], out => buildSyllabusList({ course: "aa-hl", rows: SYLLABUS.AA, outPath: out })],

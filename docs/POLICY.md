@@ -40,9 +40,14 @@ changing the rule unless the rule is genuinely wrong — say why in the commit.
 ## 1. Content
 
 **1.1 Official IB material only.** Every resource reproduces the guide being
-used: wording, numbering and tables as the IB prints them. The single labelled
-exception is the CLP hazard pictograms post, which is Regulation (EC) No
-1272/2008 Annex V and says so on the page and in the PDF.
+used: wording, numbering and tables as the IB prints them. Two exceptions, both
+labelled on the page and in the PDF:
+
+- the CLP hazard pictograms post, which is Regulation (EC) No 1272/2008 Annex V;
+- the MYP mathematics practice papers, whose questions are written here in the
+  shape and marking style of an MYP examination. MYP past papers are not
+  released by the IB, so nothing in them is reproduced from one, and every one
+  of those posts says so in its last paragraph.
 
 **1.2 Quotes are verbatim and credited.** Wording, set and item number come from
 the Contentions archive; the attribution is always `S. Abdul Hakim`. A quote

@@ -233,7 +233,7 @@ export const SETS = {
             label: "a",
             text: "Write a formula for the fare [m F], in rupees, for a journey of [m d] kilometres.",
             marks: 2,
-            answer: ["F = 250 + 60d (M1 for 60d, A1 for the whole formula)"],
+            answer: ["F = 250 + 60d (M1 for 60d)", "the whole formula correct, with F and d (A1)"],
           },
           {
             label: "b",
@@ -270,7 +270,7 @@ export const SETS = {
             label: "a",
             text: "[m 3(2x − 5) − 2(x − 7)]",
             marks: 3,
-            answer: ["[m 6x − 15 − 2x + 14] (M1 for each expansion)", "[m 4x − 1] (A1)"],
+            answer: ["[m 6x − 15 − 2x + 14] (M1)", "both brackets expanded correctly, signs included (M1)", "[m 4x − 1] (A1)"],
           },
           {
             label: "b",
@@ -326,7 +326,7 @@ export const SETS = {
             label: "a",
             text: "Taking the width as [m w] metres, write an equation in [m w].",
             marks: 2,
-            answer: ["[m w(w + 3) = 54] (M1 for [m w + 3], A1 for the equation)"],
+            answer: ["the width is [m w] so the length is [m w + 3] (M1)", "[m w(w + 3) = 54] (A1)"],
           },
           {
             label: "b",
@@ -756,8 +756,8 @@ export const SETS = {
             marks: 2,
             answer: [
               "1 - P(same colour) (M1)",
-              "P(same) = [frac 6 / 15]×[frac 5 / 14] + [frac 4 / 15]×[frac 3 / 14] + [frac 5 / 15]×[frac 4 / 14] = [frac 62 / 210] (M1)",
-              "1 - [frac 62 / 210] = [frac 148 / 210] = [frac 74 / 105] (A1)"],
+              "P(same colour) = [frac 6 / 15]×[frac 5 / 14] + [frac 4 / 15]×[frac 3 / 14] + [frac 5 / 15]×[frac 4 / 14] = [frac 62 / 210]",
+              "1 - [frac 62 / 210] = [frac 148 / 210] = [frac 74 / 105] (A1)",],
           },
         ],
       },

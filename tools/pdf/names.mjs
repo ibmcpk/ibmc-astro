@@ -28,6 +28,11 @@ export const NAMES = {
   "myp-math-practice-statistics-set-a": "myp-math-practice-statistics-set-a_ibmc.pk.pdf",
   "myp-math-practice-probability-set-a": "myp-math-practice-probability-set-a_ibmc.pk.pdf",
 
+  // Study posters — one A4 sheet each, greyscale, line art
+  "myp-data-reading-graphs-poster": "myp-data-reading-graphs-poster_ibmc.pk.pdf",
+  "dp-quadratics-three-forms-poster": "dp-quadratics-three-forms-poster_ibmc.pk.pdf",
+  "sat-geometry-given-or-known-poster": "sat-geometry-given-or-known-poster_ibmc.pk.pdf",
+
   // DP mathematics — current guides
   "dp-math-syllabus-topic-list": {
     "aa-sl": "ib-dp-math-aa-sl-syllabus-topic-list_ibmc.pk.pdf",

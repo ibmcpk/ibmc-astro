@@ -24,6 +24,9 @@ import { buildContentChanges } from "./docs/dp-changes.mjs";
 import { changesFor } from "./docs/dp-changes-data.mjs";
 import { buildPracticePaper } from "./docs/myp-math-practice.mjs";
 import { SETS, TOPICS } from "./docs/myp-math-practice-data.mjs";
+import { buildPosterMypData } from "./posters/myp-data.mjs";
+import { buildPosterDpQuadratics } from "./posters/dp-quadratics.mjs";
+import { buildPosterSatGeometry } from "./posters/sat-geometry.mjs";
 import { NAMES } from "./names.mjs";
 
 
@@ -50,6 +53,10 @@ const JOBS = [
     NAMES[SETS[topic].slug],
     out => buildPracticePaper({ set: SETS[topic], outPath: out }),
   ]),
+  // Study posters: one sheet each, greyscale line art
+  [NAMES["myp-data-reading-graphs-poster"], buildPosterMypData],
+  [NAMES["dp-quadratics-three-forms-poster"], buildPosterDpQuadratics],
+  [NAMES["sat-geometry-given-or-known-poster"], buildPosterSatGeometry],
   // DP mathematics (current guides, first assessment 2021)
   [NAMES["dp-math-syllabus-topic-list"]["aa-sl"], out => buildSyllabusList({ course: "aa-sl", rows: SYLLABUS.AA, outPath: out })],
   [NAMES["dp-math-syllabus-topic-list"]["aa-hl"], out => buildSyllabusList({ course: "aa-hl", rows: SYLLABUS.AA, outPath: out })],

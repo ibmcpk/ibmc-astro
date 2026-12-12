@@ -40,14 +40,18 @@ changing the rule unless the rule is genuinely wrong — say why in the commit.
 ## 1. Content
 
 **1.1 Official IB material only.** Every resource reproduces the guide being
-used: wording, numbering and tables as the IB prints them. Two exceptions, both
+used: wording, numbering and tables as the IB prints them. Three exceptions, all
 labelled on the page and in the PDF:
 
 - the CLP hazard pictograms post, which is Regulation (EC) No 1272/2008 Annex V;
 - the MYP mathematics practice papers, whose questions are written here in the
   shape and marking style of an MYP examination. MYP past papers are not
   released by the IB, so nothing in them is reproduced from one, and every one
-  of those posts says so in its last paragraph.
+  of those posts says so in its last paragraph;
+- the study posters, which are our own summaries of course content rather than
+  reproductions of a page of any guide. Every poster says on its foot line and
+  in its post that it is not an IB, College Board or other publisher's
+  document.
 
 **1.2 Quotes are verbatim and credited.** Wording, set and item number come from
 the Contentions archive; the attribution is always `S. Abdul Hakim`. A quote
@@ -62,11 +66,17 @@ redirects.
 
 **1.4 Tags come from the taxonomy.** Programme (`MYP`, `IBDP`, `SAT`), Subject
 (`Math`, `Math AI`, `Math AA`, `Sciences`, `Physics`, `Chemistry`, `Biology`),
-Type (`Topic list`, `eAssessments`, `Formula booklet`, `Formula sheet`,
+Type (`Topic list`, `Posters`, `eAssessments`, `Formula booklet`, `Formula sheet`,
 `Data booklet`, `iA`, `Exam prep`, `Safety`, `Vocabulary`, `Apps`). Labels live
 in `TAG_LABELS` in `src/utils/slugify.ts` — an unlabelled tag is invisible to
 readers, so add the label before using the tag. Spell it **Math**, not Maths;
 **iA**, not IA.
+
+**1.5 Study posters are one sheet.** A poster is a single A4 page, portrait,
+greyscale, drawn in strokes rather than filled blocks so it prints on a laser
+printer without smearing, and set no smaller than 7 pt on a figure. It carries
+the house footer (quote left, page number right) like every other resource. The
+poster builders live in `tools/pdf/posters/` and share `kit.mjs`.
 
 ## 2. Files
 

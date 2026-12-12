@@ -29,6 +29,7 @@ const TAG_LABELS: Record<string, string> = {
   sciences: "Sciences",
   "formula-sheet": "Formula sheet",
   practice: "Practice",
+  posters: "Posters",
   safety: "Safety",
   app: "Apps",
   apps: "Apps",

@@ -146,6 +146,29 @@ for (const p of posts) slugCounts.set(p.slug, (slugCounts.get(p.slug) ?? 0) + 1)
     : pass("posts", `${posts.length} posts have slug, title, description, date, tags and a body`);
 }
 
+// --- 1b. a future-dated post is a queue, not a pile --------------------
+// Posts are scheduled by giving them a future `pubDatetime`; the site hides
+// them until that date. Two on the same date is how a queue turns into a pile
+// published in one morning by accident.
+{
+  // only the queue matters: posts already published may share a backfilled date
+  const today = new Date().toISOString().slice(0, 10);
+  const dated = posts
+    .filter(p => p.data.pubDatetime)
+    .map(p => ({ file: p.file, date: String(p.data.pubDatetime).slice(0, 10) }))
+    .filter(p => p.date >= today);
+  const seen = new Map();
+  for (const p of dated) seen.set(p.date, [...(seen.get(p.date) ?? []), p.file]);
+  const collisions = [...seen.entries()].filter(([, files]) => files.length > 1);
+  collisions.length
+    ? fail(
+        "schedule",
+        `${collisions.length} date(s) carry more than one post`,
+        collisions.map(([d, files]) => `${d}: ${files.join(", ")}`)
+      )
+    : pass("schedule", `${dated.length} queued post(s), no two on one date`);
+}
+
 // --- 2. tags are in the taxonomy ---------------------------------------
 {
   let labels = {};

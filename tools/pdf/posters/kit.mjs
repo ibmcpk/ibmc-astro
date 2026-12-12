@@ -295,6 +295,11 @@ function drawRunInline(doc, src, x, baseline, size, color) {
   return cx - x;
 }
 
+/** The width a plain string would occupy in the body face. */
+export function textWidth(doc, str, size = FACE.body) {
+  return runWidth(doc, String(str), size, "body");
+}
+
 /** A bulleted list at poster scale; the bullet is a small stroked square. */
 export function bullets(doc, items, y, { x = PAD.left, width = W, size = FACE.body, gap = 3.4, mark = "square" } = {}) {
   const indent = 13;

@@ -24,6 +24,7 @@ import { buildContentChanges } from "./docs/dp-changes.mjs";
 import { changesFor } from "./docs/dp-changes-data.mjs";
 import { buildPracticePaper } from "./docs/myp-math-practice.mjs";
 import { SETS, TOPICS } from "./docs/myp-math-practice-data.mjs";
+import { buildIduPaper, buildIduPoints, TASKS_A, TASKS_B } from "./docs/idu-mock.mjs";
 import { buildPosterMypData } from "./posters/myp-data.mjs";
 import { buildPosterDpQuadratics } from "./posters/dp-quadratics.mjs";
 import { buildPosterSatGeometry } from "./posters/sat-geometry.mjs";
@@ -53,6 +54,10 @@ const JOBS = [
     NAMES[SETS[topic].slug],
     out => buildPracticePaper({ set: SETS[topic], outPath: out }),
   ]),
+  // MYP interdisciplinary learning: two mock papers, one response-points booklet
+  [NAMES["myp-idu-mock-set-a-nov-2026"], out => buildIduPaper({ set: "A", tasks: TASKS_A, outPath: out })],
+  [NAMES["myp-idu-mock-set-b-nov-2026"], out => buildIduPaper({ set: "B", tasks: TASKS_B, outPath: out })],
+  [NAMES["myp-idu-mock-nov-2026-points"], buildIduPoints],
   // Study posters: one sheet each, greyscale line art
   [NAMES["myp-data-reading-graphs-poster"], buildPosterMypData],
   [NAMES["dp-quadratics-three-forms-poster"], buildPosterDpQuadratics],

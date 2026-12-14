@@ -28,6 +28,11 @@ export const NAMES = {
   "myp-math-practice-statistics-set-a": "myp-math-practice-statistics-set-a_ibmc.pk.pdf",
   "myp-math-practice-probability-set-a": "myp-math-practice-probability-set-a_ibmc.pk.pdf",
 
+  // MYP interdisciplinary learning — mock paper and response points
+  "myp-idu-mock-set-a-nov-2026": "myp-idu-mock-set-a-nov-2026_ibmc.pk.pdf",
+  "myp-idu-mock-set-b-nov-2026": "myp-idu-mock-set-b-nov-2026_ibmc.pk.pdf",
+  "myp-idu-mock-nov-2026-points": "myp-idu-mock-nov-2026-points_ibmc.pk.pdf",
+
   // Study posters — one A4 sheet each, greyscale, line art
   "myp-data-reading-graphs-poster": "myp-data-reading-graphs-poster_ibmc.pk.pdf",
   "dp-quadratics-three-forms-poster": "dp-quadratics-three-forms-poster_ibmc.pk.pdf",

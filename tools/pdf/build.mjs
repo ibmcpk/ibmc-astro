@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { buildPhysicsFormulas } from "./docs/physics-formulas.mjs";
 import { buildIntegrated } from "./docs/integrated.mjs";
 import { buildUnits } from "./docs/units.mjs";
+import { buildIgcseMypScience } from "./docs/igcse-myp-science.mjs";
 import { buildTopicList } from "./docs/topic-list.mjs";
 import { buildClp } from "./docs/clp.mjs";
 import { buildSafety } from "./docs/safety.mjs";
@@ -47,6 +48,7 @@ const JOBS = [
   [NAMES["myp-chemistry-exam-topics"], out => buildTopicList("chemistry", out)],
   [NAMES["myp-physics-exam-topics"], out => buildTopicList("physics", out)],
   [NAMES["myp-biology-exam-topics"], out => buildTopicList("biology", out)],
+  ...["biology", "chemistry", "physics"].map(subject => [NAMES[`myp-igcse-${subject}-checklist`], out => buildIgcseMypScience(subject, out)]),
   [NAMES["clp-hazard-symbols"], buildClp],
   [NAMES["lab-safety-guidelines"], buildSafety],
   // MYP mathematics — topical practice, Set A

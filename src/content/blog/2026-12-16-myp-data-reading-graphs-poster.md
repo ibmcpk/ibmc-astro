@@ -1,6 +1,6 @@
 ---
 author: M.
-pubDatetime: 2026-12-15
+pubDatetime: 2026-12-16
 title: "MYP Standard Math: reading data and reading graphs (study poster)"
 slug: myp-data-reading-graphs-poster
 featured: false

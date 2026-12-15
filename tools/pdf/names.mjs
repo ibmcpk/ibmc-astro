@@ -21,6 +21,10 @@ export const NAMES = {
   "clp-hazard-symbols": "clp-hazard-symbols_ibmc.pk.pdf",
   "lab-safety-guidelines": "lab-safety-guidelines_ibmc.pk.pdf",
 
+  "myp-igcse-biology-checklist": "myp-igcse-biology-checklist_ibmc.pk.pdf",
+  "myp-igcse-chemistry-checklist": "myp-igcse-chemistry-checklist_ibmc.pk.pdf",
+  "myp-igcse-physics-checklist": "myp-igcse-physics-checklist_ibmc.pk.pdf",
+
   // MYP mathematics — topical practice, Set A (IBMC-written, not IB papers)
   "myp-math-practice-number-set-a": "myp-math-practice-number-set-a_ibmc.pk.pdf",
   "myp-math-practice-algebra-set-a": "myp-math-practice-algebra-set-a_ibmc.pk.pdf",

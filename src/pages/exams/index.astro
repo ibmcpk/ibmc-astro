@@ -1,0 +1,12 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Exam from "@components/Exam";
+import access from "@data/exam-settings/access.json";
+import practice from "@data/exams/practice.json";
+const exams = Object.values(import.meta.glob<typeof practice>("../../data/exams/*.json", { eager: true, import: "default" }));
+---
+<Layout title="Exams | IB Math Center" description="Practise original MYP mathematics questions.">
+  <Header activeNav="exams" />
+  <Exam client:load exams={exams} access={access} />
+</Layout>

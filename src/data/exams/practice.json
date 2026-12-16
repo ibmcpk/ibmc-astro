@@ -1,0 +1,34 @@
+{
+  "id": "sample-mathematics",
+  "title": "Mathematics practice",
+  "subtitle": "Original sample questions · Standard level",
+  "questions": [
+    {
+      "id": "algebra",
+      "title": "Question 1",
+      "context": "A school café sells fruit cups and juice boxes. Two fruit cups and one juice box cost 11 dollars. Three fruit cups and two juice boxes cost 18 dollars.",
+      "parts": [
+        { "id": "a", "marks": 2, "prompt": "Let $x$ be the price of a fruit cup and $y$ the price of a juice box. Write two equations to represent the information." },
+        { "id": "b", "marks": 3, "prompt": "Hence, find the values of $x$ and $y$. Show your working." }
+      ]
+    },
+    {
+      "id": "rectangle",
+      "title": "Question 2",
+      "context": "A rectangle has a width of $(x+2)$ cm and a length of $3x$ cm. Its area is $120$ cm².",
+      "parts": [
+        { "id": "a", "marks": 4, "prompt": "Find the positive value of $x$. Show your working." },
+        { "id": "b", "marks": 2, "prompt": "Hence, determine the length and width of the rectangle." }
+      ]
+    },
+    {
+      "id": "sector",
+      "title": "Question 3",
+      "context": "A circular garden has radius $12$ m. A sector of the garden has an angle of $75^\\circ$ at the centre.",
+      "parts": [
+        { "id": "a", "marks": 3, "prompt": "Calculate the area of the sector. Give your answer to three significant figures." },
+        { "id": "b", "marks": 2, "prompt": "Calculate the length of the arc of the sector." }
+      ]
+    }
+  ]
+}

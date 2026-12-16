@@ -169,3 +169,53 @@ content:
         label: Body
         type: rich-text
         description: "The two form buttons above the body are set in the layout; edit their URLs in src/config.ts (LINKS)."
+  - name: exam-access
+    label: Exam access key
+    type: file
+    path: src/data/exam-settings/access.json
+    fields:
+      - name: key
+        label: Current access key
+        type: string
+        required: true
+        description: "Public deterrent only. Change this key and increase the version together when rotating."
+      - name: version
+        label: Key version
+        type: number
+        required: true
+        description: "Increase this whole number every time the key changes."
+  - name: practice-exam
+    label: Mathematics practice exams
+    type: collection
+    path: src/data/exams
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [title, id]
+      primary: title
+    fields:
+      - { name: id, label: Exam ID, type: string, required: true, description: "Keep stable to preserve student answers." }
+      - { name: title, label: Exam title, type: string, required: true }
+      - { name: subtitle, label: Subtitle, type: string }
+      - name: questions
+        label: Questions
+        type: object
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: id, label: Question ID, type: string, required: true, description: "Unique within the exam; keep stable after publication." }
+          - { name: title, label: Question title, type: string, required: true }
+          - { name: context, label: Question text, type: text, description: "Use $...$ for mathematical notation." }
+          - { name: image, label: Optional diagram, type: image }
+          - name: parts
+            label: Question parts
+            type: object
+            list:
+              min: 1
+              collapsible: { collapsed: true, summary: "Part {id} ({marks} marks)" }
+            fields:
+              - { name: id, label: Part ID, type: string, required: true, description: "Unique within the question; keep stable after publication." }
+              - { name: marks, label: Marks, type: number, required: true }
+              - { name: prompt, label: Prompt, type: text, required: true, description: "Use $...$ for mathematical notation." }
+              - { name: image, label: Optional part diagram, type: image }

@@ -4,7 +4,7 @@ import Hr from "./Hr.astro";
 import LinkButton from "./LinkButton.astro";
 
 export interface Props {
-  activeNav?: "join" | "posts" | "quotes" | "tags" | "about" | "search";
+  activeNav?: "exams" | "join" | "posts" | "quotes" | "tags" | "about" | "search";
 }
 
 const { activeNav } = Astro.props;
@@ -64,6 +64,7 @@ const { activeNav } = Astro.props;
           </svg>
         </button>
         <ul id="menu-items" class="display-none sm:flex">
+          <li><a href="/exams/" data-astro-reload class={activeNav === "exams" ? "active" : ""}>Exams</a></li>
           <li>
             <a href="/join/" class={activeNav === "join" ? "active" : ""}>
               Join

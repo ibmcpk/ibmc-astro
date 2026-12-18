@@ -208,6 +208,7 @@ content:
           - { name: title, label: Question title, type: string, required: true }
           - { name: context, label: Question text, type: text, description: "Use $...$ for mathematical notation." }
           - { name: image, label: Optional diagram, type: image }
+          - { name: imageAlt, label: Diagram description, type: string }
           - name: parts
             label: Question parts
             type: object
@@ -218,4 +219,6 @@ content:
               - { name: id, label: Part ID, type: string, required: true, description: "Unique within the question; keep stable after publication." }
               - { name: marks, label: Marks, type: number, required: true }
               - { name: prompt, label: Prompt, type: text, required: true, description: "Use $...$ for mathematical notation." }
+              - { name: markscheme, label: Marking points, type: text, list: true, description: "One concise point per mark; use $...$ for maths. Draft guidance, not an official markscheme." }
               - { name: image, label: Optional part diagram, type: image }
+              - { name: imageAlt, label: Part diagram description, type: string }

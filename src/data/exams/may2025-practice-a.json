@@ -1,0 +1,386 @@
+{
+  "id": "may2025-practice-a",
+  "title": "May 2025 practice A",
+  "subtitle": "Practice paper · adapted interactive tasks · unofficial marking guidance",
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Question 1",
+      "context": "",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 1,
+          "prompt": "Determine the value of $a$ if $256=4^a$.",
+          "markscheme": [
+            "$a=4$."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Determine the values of $b$ and $c$ if $\\frac{3}{8}\\times\\frac{32}{9}=2^b\\times3^c$.",
+          "markscheme": [
+            "Simplify to $\\frac{4}{3}$.",
+            "$b=2$ and $c=-1$."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 3,
+          "prompt": "Find $d$ and $e$ if $\\sqrt{45}-d\\sqrt{e}=\\sqrt{5}$, where the surd is in its simplest form.",
+          "markscheme": [
+            "$\\sqrt{45}=3\\sqrt5$.",
+            "$d\\sqrt e=2\\sqrt5$.",
+            "$d=2$, $e=5$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Question 2",
+      "context": "Ingrid and Étienne went to a supermarket. Ingrid bought two watermelons and three pineapples for 11.50 dollars. Étienne bought three watermelons and two pineapples for 13.50 dollars. Let $x$ be the price of one watermelon and $y$ the price of one pineapple.",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 2,
+          "prompt": "Complete the equations $2x+\\square y=11.5$ and $\\square x+2y=\\square$.",
+          "markscheme": [
+            "$2x+3y=11.5$.",
+            "$3x+2y=13.5$."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 4,
+          "prompt": "Hence, find the values of $x$ and $y$.",
+          "markscheme": [
+            "Eliminate one variable using a valid method.",
+            "$x=3.5$.",
+            "Substitute into an equation.",
+            "$y=1.5$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Question 3",
+      "context": "Four balls numbered 2, 3, 5 and 11 are placed in a bag. With replacement, two balls are randomly selected one after the other. The sum of their numbers is recorded.",
+      "image": "/exam-diagrams/sums-table-a.svg",
+      "imageAlt": "A four by four addition table using 2, 3, 5 and 11, with four cells marked as missing.",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 1,
+          "prompt": "Write down the missing values in the sample space table.",
+          "markscheme": [
+            "The missing values are 5, 5, 16 and 16 in the corresponding cells."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Determine the probability that the sum is a prime number.",
+          "markscheme": [
+            "Identify 6 prime-sum outcomes out of 16.",
+            "$\\frac{6}{16}=\\frac38$."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "Determine the probability that the sum is a prime number or a square number.",
+          "markscheme": [
+            "Identify 6 prime-sum and 3 square-sum outcomes.",
+            "$\\frac9{16}$."
+          ]
+        },
+        {
+          "id": "d",
+          "marks": 1,
+          "prompt": "Let event $R$ be a prime sum and event $S$ a square sum. Complete: $P(R\\cap S)=0$ because $R$ and $S$ are _____ events.",
+          "markscheme": [
+            "Mutually exclusive (or disjoint)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Question 4",
+      "context": "The cumulative-frequency graphs show the weights of female and male Persian cats, in kilograms. Each group contains 800 cats. Read values from the curves. The curves are approximate vector reconstructions of the source graphs; accept reasonable reading variation.",
+      "image": "/exam-diagrams/cat-cumulative-a.svg",
+      "imageAlt": "Cumulative frequency curves for female and male cats, each ending at 800 cats; weights are in kilograms.",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 3,
+          "prompt": "Calculate the percentage of female cats that weigh at least $4$ kg.",
+          "markscheme": [
+            "Read approximately $650$ female cats below $4$ kg.",
+            "$800-650=150$ cats.",
+            "$150/800\\times100=18.75\\%$; allow reasonable graph-reading tolerance."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 4,
+          "prompt": "Complete the missing values in the table: female lower quartile $2.4$ kg, median $3.1$ kg; male upper quartile $5.9$ kg. Find the female upper quartile, male lower quartile and median, and the interquartile range for each group.",
+          "markscheme": [
+            "Female upper quartile approximately $3.7$ kg.",
+            "Male lower quartile approximately $1$ kg and median approximately $4$ kg.",
+            "Female IQR $\\approx 3.7-2.4=1.3$ kg.",
+            "Male IQR $\\approx 5.9-1=4.9$ kg. Accept graph-reading tolerance and consistent subtraction."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "Complete the statements: The _____ is larger for male cats, so male cats tend to be heavier. The _____ is larger for male cats, so their weights are more dispersed.",
+          "markscheme": [
+            "Median.",
+            "Interquartile range."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Question 5",
+      "context": "The diagram shows a rectangle.",
+      "image": "/exam-diagrams/rectangle-a.svg",
+      "imageAlt": "Rectangle of area 140 square units, with horizontal side 5x and vertical side x plus 3.",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 4,
+          "prompt": "Find the value of $x$.",
+          "markscheme": [
+            "$5x(x+3)=140$.",
+            "$x^2+3x-28=0$.",
+            "$(x+7)(x-4)=0$.",
+            "$x=4$ (reject $x=-7$)."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 1,
+          "prompt": "Hence, determine the lengths of both sides.",
+          "markscheme": [
+            "$20$ units and $7$ units."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 3,
+          "prompt": "The rectangle is enlarged. The area of the enlarged rectangle is 1260 square units. Find its side lengths.",
+          "markscheme": [
+            "Area scale factor $1260/140=9$.",
+            "Length scale factor $3$.",
+            "$60$ units and $21$ units."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Question 6",
+      "context": "Two tidal lagoon designs are shown. Design T is an isosceles triangle with base 2200 m and base angles 70°. Design S is a sector of radius 3400 m and central angle 40°. The energy produced is $E=\\frac{1}{700}Ad^2$, where $E$ is in kWh, $A$ is the lagoon seabed area in square metres, and $d$ is the tidal range in metres.",
+      "image": "/exam-diagrams/lagoon-a.svg",
+      "imageAlt": "Design T: isosceles triangle, base 2200 m, base angles 70 degrees. Design S: sector, radius 3400 m, angle 40 degrees.",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 3,
+          "prompt": "Show that the height $h$ of design T is 3022 m to the nearest metre.",
+          "markscheme": [
+            "Half the base is $1100$ m.",
+            "$h=1100\\tan(70^\\circ)$.",
+            "$h\\approx 3022$ m."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Hence, determine the area of the triangular lagoon.",
+          "markscheme": [
+            "$A=\\frac12(2200)h$.",
+            "Using the rounded height, $A=3 324 200$ m²; accept a consistent unrounded result."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 3,
+          "prompt": "Show that the area of sector S is 4 040 000 m², correct to three significant figures.",
+          "markscheme": [
+            "$A=\\frac{40}{360}\\pi(3400)^2$.",
+            "Evaluate the sector area.",
+            "$4 040 000$ m² to three significant figures."
+          ]
+        },
+        {
+          "id": "d",
+          "marks": 2,
+          "prompt": "For design T, use the area from part (b) and $d=15$ m. Determine $E$.",
+          "markscheme": [
+            "Substitute $E=\\frac1{700} A(15)^2$.",
+            "Using the rounded area from (b), $E\\approx 1 068 493$ kWh; accept consistent carried-forward values."
+          ]
+        },
+        {
+          "id": "e",
+          "marks": 3,
+          "prompt": "For design S, $E=1 500 000$ kWh and $A=4 040 000$ m². Calculate $d$.",
+          "markscheme": [
+            "Rearrange to $d^2=700E/A$.",
+            "Substitute the given values.",
+            "$d\\approx 16.1$ m."
+          ]
+        },
+        {
+          "id": "f",
+          "marks": 2,
+          "prompt": "Due to a storm, $d$ increases by 10%. Determine the percentage increase of $E$, with $A$ unchanged.",
+          "markscheme": [
+            "The energy multiplier is $1.1^2=1.21$.",
+            "The increase is $21\\%$."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Question 7",
+      "context": "A warehouse is 32 m long and 16 m wide. Robots start at $A=(0,0)$, collect an item at $P=(16,12)$, and drop it at $B=(32,16)$. Robot 1 moves parallel to the walls along the dashed route; Robot 2 travels along straight segments $AP$ and $PB$. Let $D_1$ and $D_2$ be their distances.",
+      "image": "/exam-diagrams/warehouse-route-a.svg",
+      "imageAlt": "Rectangular warehouse with A at origin, B at (32, 16), and P at (16, 12); dashed route parallel to walls and straight route through P.",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 1,
+          "prompt": "Determine $D_1$.",
+          "markscheme": [
+            "$D_1=32+16=48$ m."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 4,
+          "prompt": "Robot 2 travels from $A$ to $P$ along $y=\\frac{3}{4}x$. Find the equation of its straight path from $P$ to $B$.",
+          "markscheme": [
+            "Find gradient $(16-12)/(32-16)$.",
+            "Gradient $0.25$.",
+            "Substitute either point into $y=mx+c$.",
+            "$y=0.25x+8$."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 3,
+          "prompt": "Robot 2 travels 20 m from $A$ to $P$. Calculate $D_2$ correct to two decimal places.",
+          "markscheme": [
+            "$AP=\\sqrt{16^2+12^2}=20$ m.",
+            "$PB=\\sqrt{(32-16)^2+(16-12)^2}$.",
+            "$D_2=36.49$ m."
+          ]
+        },
+        {
+          "id": "d",
+          "marks": 2,
+          "prompt": "Let $K=\\frac{|D_2-D_1|}{D_1}\\times100$. Determine $K$ for the given point $P$.",
+          "markscheme": [
+            "Substitute $D_1=48$ and their $D_2$.",
+            "$K\\approx23.97\\%$, allowing consistent rounding."
+          ]
+        },
+        {
+          "id": "e",
+          "marks": 10,
+          "prompt": "For any point $P$ in the warehouse, Robot 1 costs 1000 dollars and travels at 0.75 m/s; Robot 2 costs 1200 dollars and travels at 0.5 m/s. Analyse which robot to buy. State three relevant factors, determine the minimum and maximum possible $K$, calculate the minimum travel time for each robot, and justify a recommendation.",
+          "markscheme": [
+            "2 marks: Identify three relevant factors such as price, speed and distance.",
+            "2 marks: $D_1=48$ m for a route through $P$, while $D_2$ ranges from $\\sqrt{32^2+16^2}$ to $48$ m.",
+            "2 marks: $K_{\\min}=0\\%$ and $K_{\\max}\\approx25.46\\%$.",
+            "2 marks: Minimum times are $48/0.75=64.00$ s and $\\sqrt{32^2+16^2}/0.5=71.55$ s.",
+            "2 marks: Recommend Robot 1 with a reasoned comparison of price and time, noting assumptions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Question 8",
+      "context": "A structure is created from cubes. The plan views show the first four stages; let $C$ be the number of cubes and $n$ the stage number.",
+      "image": "/exam-diagrams/cube-stages-a.svg",
+      "imageAlt": "Plan views of cross-shaped patterns of square cube tops at stages one to four.",
+      "parts": [
+        {
+          "id": "a",
+          "marks": 1,
+          "prompt": "Describe how to construct stage 5 and state its number of cubes.",
+          "markscheme": [
+            "Four arms of $5$ cubes and one centre, giving $21$ cubes."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 1,
+          "prompt": "The numbers of cubes at stages 1–4 are $5,9,13,17$. Write the values at stages 5 and 6.",
+          "markscheme": [
+            "$21$ and $25$."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "Describe two patterns in the numbers of cubes.",
+          "markscheme": [
+            "The number increases by $4$ at each stage.",
+            "The number is $4$ times the stage number plus $1$."
+          ]
+        },
+        {
+          "id": "d",
+          "marks": 2,
+          "prompt": "Write a general rule for $C$ in terms of $n$.",
+          "markscheme": [
+            "Use a constant difference of $4$.",
+            "$C=4n+1$."
+          ]
+        },
+        {
+          "id": "e",
+          "marks": 3,
+          "prompt": "Verify your general rule for $C$.",
+          "markscheme": [
+            "The four arms contain $4(n+0)$ cubes in total.",
+            "The central cube is counted once.",
+            "$C=4(n+0)+1=4n+1$."
+          ]
+        },
+        {
+          "id": "f",
+          "marks": 1,
+          "prompt": "A new structure has the same cross-shaped base, with cubes stacked along one straight line through the centre as shown. The other two arms remain one cube high. Its totals $V$ at stages 1–4 are $6,13,22,33$. How many cubes are added from stage 4 to stage 5?",
+          "markscheme": [
+            "$13$ cubes."
+          ],
+          "image": "/exam-diagrams/cube-elevations-a.svg",
+          "imageAlt": "Elevations along the raised line of the structure at stages one to four, with column heights forming a staircase up to the centre and down again."
+        },
+        {
+          "id": "g",
+          "marks": 20,
+          "prompt": "Investigate the total $V$ in terms of $n$: predict values for stages 5 and 6, describe two patterns, find a general rule, test and verify it, and justify it.",
+          "markscheme": [
+            "Predict $V(5)=46$ and $V(6)=61$; the first differences increase by 2.",
+            "A rule is $V=n^2+4n+1$. Check it against the displayed stages.",
+            "For a justification, the cross-shaped base has $4n+1$ cubes; the extra columns have heights $1,2,\\ldots,n-1,n,n-1,\\ldots,2,1$, whose total is $n^2$."
+          ]
+        }
+      ]
+    }
+  ]
+}

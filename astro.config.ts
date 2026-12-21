@@ -19,6 +19,19 @@ export default defineConfig({
     }),
     react(),
     sitemap({
+      // PDFs cannot contain an HTML canonical link. Listing these downloadable
+      // booklets in the sitemap is a hint that our URLs are preferred; Google
+      // may still select another copy when it finds the same IB document.
+      customPages: [
+        new URL(
+          "post-pdfs/ib-math-aa-sl-formula-booklet_ibmc.pk.pdf",
+          SITE.website
+        ).href,
+        new URL(
+          "post-pdfs/ib-math-aa-hl-formula-booklet_ibmc.pk.pdf",
+          SITE.website
+        ).href,
+      ],
       // Canonical page-1 URLs only: /posts/ and /tags/<tag>/ (not /posts/1/).
       filter: page =>
         !/\/posts\/1\/$/.test(page) && !/\/tags\/[^/]+\/1\/$/.test(page),
